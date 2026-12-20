@@ -1,0 +1,4 @@
+interface:
+  display_name: "LinkToClimb"
+  short_description: "AI SEO audits, content planning and link exchange"
+  default_prompt: "Use $linktoclimb-seo to help my website: offer complete SEO optimization, free backlinks or both, and show me what to do next."

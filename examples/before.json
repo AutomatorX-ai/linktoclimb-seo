@@ -1,0 +1,4 @@
+[
+  {"url":"https://garden.example/", "status":200, "html":"<title>Garden guides</title><meta name='description' content='Grow food at home'><h1>Garden guides</h1><a href='/compost'>Composting</a>"},
+  {"url":"https://garden.example/compost", "status":200, "html":"<title>Compost in a small garden</title><h1>Make compost</h1>"}
+]
