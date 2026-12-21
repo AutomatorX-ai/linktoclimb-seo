@@ -82,7 +82,7 @@ Pick from the [thirteen modules](references/modules.md) that fit the site.
   [report-template.md](references/report-template.md). For broad audits sample key templates and business-critical
   URLs, name the sample and its limits, and check robots.txt and sitemaps separately.
 - **History, insights and roadmap.** In a writable repository keep [local history](references/local-history.md)
-  using the folder returned by history init (new sites use `.linktoclimb/`, existing sites may use `.linkloopx/`): repeat audits, weekly insights on return (urgent issues at once) and a content roadmap.
+  using the folder returned by history init (`.linktoclimb/`): repeat audits, weekly insights on return (urgent issues at once) and a content roadmap.
 - **Releases and repeat audits.** Use [repeat-audits.md](references/repeat-audits.md) and
   [site-audit.mjs](scripts/site-audit.mjs). Distinguish new, persistent, cleared and unverified issues.
 - **Traffic loss or monthly review.** Use [search-performance.md](references/search-performance.md): an authorized

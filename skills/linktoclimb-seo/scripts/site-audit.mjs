@@ -105,11 +105,11 @@ export function snapshot(pages) {
     if (p.status >= 400 && refs.length) add(p, "Links to failed URL", refs.join(", "), "First");
   }
   findings.sort((a, b) => a.priority.localeCompare(b.priority));
-  return { format: "llx-audit-1", pages, findings };
+  return { format: "ltc-audit-1", pages, findings };
 }
 
 export function compare(before, after) {
-  if (before.format !== "llx-audit-1" || !Array.isArray(before.pages))
+  if (before.format !== "ltc-audit-1" || !Array.isArray(before.pages))
     throw Error("Expected a site-audit JSON baseline");
   const eligible = (s) => new Set(s.pages.filter(usable).map((p) => p.url));
   const old = eligible(before),

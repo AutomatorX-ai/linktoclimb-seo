@@ -8,15 +8,15 @@ import { check, compareLatest, due, init, list, save, shown } from "../skills/li
 import { collect, snapshot } from "../skills/linktoclimb-seo/scripts/site-audit.mjs";
 
 const repo = async () => {
-  const root = await mkdtemp(join(tmpdir(), "llx-history-"));
+  const root = await mkdtemp(join(tmpdir(), "ltc-history-"));
   await mkdir(join(root, ".git"));
   return root;
 };
 const page = (url, html) => ({ url, status: 200, html });
 const audit = (pages) => collect(pages).then(snapshot);
 
-test("LLX-040: history needs a repository, stays out of Git and keeps sites apart", async () => {
-  const bare = await mkdtemp(join(tmpdir(), "llx-nogit-"));
+test("LTC-040: history needs a repository, stays out of Git and keeps sites apart", async () => {
+  const bare = await mkdtemp(join(tmpdir(), "ltc-nogit-"));
   await assert.rejects(init(bare, "example.com"), /No repository/);
   const root = await repo();
   assert.deepEqual((await init(root, "example.com")).gitignore_updated, true);
@@ -30,7 +30,7 @@ test("LLX-040: history needs a repository, stays out of Git and keeps sites apar
   assert.equal((await list(root, "other.org")).length, 1);
 });
 
-test("LLX-040: repeat runs show new, persistent, resolved and unverified issues and strip private URLs", async () => {
+test("LTC-040: repeat runs show new, persistent, resolved and unverified issues and strip private URLs", async () => {
   const root = await repo();
   const before = await audit([
     page("https://example.com/", "<title>Home</title><h1>Home</h1>"),
@@ -52,7 +52,7 @@ test("LLX-040: repeat runs show new, persistent, resolved and unverified issues 
   assert.equal((await compareLatest(root, "example.com", "local")).baseline_only, true);
 });
 
-test("LLX-068: routine summaries at most once a week per site", async () => {
+test("LTC-068: routine summaries at most once a week per site", async () => {
   const root = await repo();
   assert.equal((await due(root, "example.com", new Date("2026-03-01T00:00:00Z"))).due, true);
   await shown(root, "example.com", new Date("2026-03-01T00:00:00Z"));
@@ -61,7 +61,7 @@ test("LLX-068: routine summaries at most once a week per site", async () => {
   assert.equal((await due(root, "other.org", new Date("2026-03-05T00:00:00Z"))).due, true);
 });
 
-test("LLX-070: roadmap items need a topic, priority and one of four statuses, without duplicates", async () => {
+test("LTC-070: roadmap items need a topic, priority and one of four statuses, without duplicates", async () => {
   const root = await repo();
   const { dir } = await init(root, "example.com");
   await writeFile(join(dir, "roadmap.json"), JSON.stringify({ items: [
@@ -74,7 +74,7 @@ test("LLX-070: roadmap items need a topic, priority and one of four statuses, wi
   assert.ok(r.problems.some((p) => /repeated/.test(p)));
 });
 
-test("LLX-041: client reports escape content, validate branding and compare only comparable metrics", () => {
+test("LTC-041: client reports escape content, validate branding and compare only comparable metrics", () => {
   const html = renderReport({
     title: "Monthly SEO report",
     site: "example.com",
@@ -97,24 +97,13 @@ test("LLX-041: client reports escape content, validate branding and compare only
   assert.match(empty, /No performance data was supplied/);
 });
 
-test("upgrades reuse the old site's reports without copying or hiding them", async () => {
+test("history lives in .linktoclimb and is kept out of Git", async () => {
   const root = await repo();
-  const legacy = join(root, ".linkloopx", "sites", "example.com");
-  const reports = join(legacy, "reports");
-  await mkdir(reports, { recursive: true });
   const before = await audit([page("https://example.com/", "<title>Original</title>")]);
-  await writeFile(join(reports, "2026-01-01-old.json"), JSON.stringify({
-    format: "llx-history-1", domain: "example.com", saved_at: "2026-01-01T00:00:00Z",
-    label: "baseline", environment: "production", audit: before
-  }));
-  assert.equal((await init(root, "example.com")).dir, legacy);
-  assert.equal((await list(root, "example.com"))[0].label, "baseline");
+  assert.equal((await init(root, "example.com")).dir, join(root, ".linktoclimb", "sites", "example.com"));
+  await save(root, "example.com", before, { label: "baseline" });
   await save(root, "example.com", before, { label: "follow-up" });
   assert.equal((await list(root, "example.com")).length, 2);
-  assert.equal((await init(root, "new.org")).dir, join(root, ".linktoclimb", "sites", "new.org"));
   const ignore = await readFile(join(root, ".gitignore"), "utf8");
-  for (const name of [".linkloopx/", ".linktoclimb/"]) assert.ok(ignore.split("\n").includes(name));
-  await mkdir(join(root, ".linktoclimb", "sites", "example.com"), { recursive: true });
-  await assert.rejects(init(root, "example.com"), /Two history folders/);
-  assert.ok(await readFile(join(reports, "2026-01-01-old.json"), "utf8"));
+  assert.ok(ignore.split("\n").includes(".linktoclimb/"));
 });

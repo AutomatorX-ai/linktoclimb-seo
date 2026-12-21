@@ -1,6 +1,6 @@
 LinkToClimb Team · v0.5.0
 
-New standalone skill ID: `linktoclimb-seo`. New sites use `.linktoclimb/`; existing LinkLoopX history remains compatible. A new server requires separate authorization. The old repository is unchanged.
+New standalone skill ID: `linktoclimb-seo`. Sites keep local history in `.linktoclimb/`. A new server requires separate authorization. The old repository is unchanged.
 
 Start with a choice: complete SEO optimization, free backlinks, or both.
 

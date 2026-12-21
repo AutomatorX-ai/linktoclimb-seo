@@ -11,7 +11,7 @@ npx skills add AutomatorX-ai/linktoclimb-seo
 ```
 
 Ask: **“Use LinkToClimb to audit my site and show me the first three things worth fixing.”**
-See the [standalone SEO workflows](#seo-workflows) or [try the offline demo](#try-the-offline-demo). For a manual install or an upgrade from LinkLoopX, see the [Claude](integrations/claude.md) or [Codex](integrations/codex.md) guide.
+See the [standalone SEO workflows](#seo-workflows) or [try the offline demo](#try-the-offline-demo). For a manual install, see the [Claude](integrations/claude.md) or [Codex](integrations/codex.md) guide.
 
 ## Multi-site backlink exchange
 
@@ -61,7 +61,7 @@ These work without a LinkToClimb account, API key or paid SEO service, independe
 |---|---|
 | [Complete optimization](skills/linktoclimb-seo/references/optimization.md) | A prioritized plan you approve once; the agent implements and verifies the agreed fixes and brings new findings back as one follow-up |
 | [SEO protection](skills/linktoclimb-seo/references/optimization.md#protect-search-value-before-risky-changes) | Automatic checks before URL changes, removals and redesigns, a pre-deployment redesign comparison and a live check after each approved deployment |
-| [Local history](skills/linktoclimb-seo/references/local-history.md) | Audit snapshots, weekly insights and a content roadmap per site, kept out of Git (existing LinkLoopX history is supported) |
+| [Local history](skills/linktoclimb-seo/references/local-history.md) | Audit snapshots, weekly insights and a content roadmap per site, kept out of Git |
 | [Brand voice](skills/linktoclimb-seo/references/brand-voice.md) | An editable profile so drafts sound like your site, learning lasting preferences from your feedback |
 | [Client reports](skills/linktoclimb-seo/references/client-reports.md) | A chat summary, or interactive HTML and print-ready PDF with optional agency branding |
 | [Thirteen modules](skills/linktoclimb-seo/references/modules.md) | Technical, on-page, content, internal linking, structured data, images, performance, local, e-commerce, international, AI search, competitors (on request) and monitoring |
