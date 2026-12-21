@@ -21,16 +21,17 @@ Settings → Capabilities → Skills.
 
 ## 2. Connect your account for backlink exchange
 
+Use these instructions only after the LinkToClimb dashboard confirms the endpoint is available. Until then, standalone SEO works without a connection.
+
 **Claude Code**
 
 ```bash
-claude mcp add --transport http linktoclimb https://llx-mcp.automatorx.ai/mcp
+claude mcp add --transport http linktoclimb https://mcp.linktoclimb.com/mcp
 ```
 
-Then run `/mcp`, choose `linktoclimb` and sign in. The current exchange sign-in page may still show LinkLoopX: sign in and approve the
-permissions. Claude never sees your password.
+Then run `/mcp`, choose `linktoclimb` and sign in. Check the LinkToClimb domain and review the requested permissions before signing in. Claude never sees your password.
 
-**Claude apps**: Settings → Connectors → Add custom connector, URL `https://llx-mcp.automatorx.ai/mcp`, then Connect.
+**Claude apps**: Settings → Connectors → Add custom connector, URL `https://mcp.linktoclimb.com/mcp`, then Connect.
 
 ## Permissions you approve
 
@@ -61,4 +62,4 @@ such as site audits, content planning or Search Console analysis, step 1 is enou
 
 ## Upgrading from LinkLoopX
 
-Install the new skill under its own ID. Existing marketplace connections named `linkloopx` still point to the same server; reuse a working connection rather than adding a duplicate. For a new connection, use the `linktoclimb` name in the examples above. New sites use `.linktoclimb/` for local history; existing site folders in `.linkloopx/` are reused in place. Neither skill is automatically removed.
+Install the new skill under its own ID. Legacy connections may use a different service. Check the server URL and authorize the new service separately. Never transfer credentials. For a new connection, use the `linktoclimb` name in the examples above. New sites use `.linktoclimb/` for local history; existing site folders in `.linkloopx/` are reused in place. Neither skill is automatically removed.

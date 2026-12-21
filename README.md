@@ -17,7 +17,7 @@ See the [standalone SEO workflows](#seo-workflows) or [try the offline demo](#tr
 
 Earn credits by publishing relevant placements and use them to request links from eligible publishers. You review proposed edits before anything goes live.
 
-Connect your LinkToClimb account using the [Claude setup](integrations/claude.md) or
+When the dashboard confirms exchange access is available, connect your LinkToClimb account using the [Claude setup](integrations/claude.md) or
 [Codex setup](integrations/codex.md). Use Google or an email code when offered. Approve the connection in your browser,
 then finish website setup in chat. Try “Show my credits, the cost of two more backlinks and higher-tier offers”
 or “If there’s no direct match, suggest a useful article for another audience.” Availability depends on
@@ -36,7 +36,7 @@ If you already have a site connected, the assistant can pick up where you left o
 | Request a backlink | “Draft a brief for my guide and show me the credit cost before submitting.” |
 | Resume work | “Which reservations are due soon, which requests are pending and which backlinks have been verified?” |
 
-The [existing exchange platform](https://linkloopx.automatorx.ai) uses followed links. Compensated links carry
+The LinkToClimb exchange uses followed links. Compensated links carry
 [search policy risks](https://developers.google.com/search/docs/essentials/spam-policies#link-spam),
 including ignored links or penalties. Review each placement before deciding to participate.
 
@@ -116,6 +116,6 @@ The helpers read source HTML. JavaScript, search indexing, traffic and field per
 
 Found a misleading result? Share a small synthetic HTML or CSV example with what you expected and what happened. Remove identifiers, tokens and private data. See [security reporting](SECURITY.md).
 
-Run `npm test` for the offline suite. With the platform checked out alongside this repository, run `node scripts/sync-contract.mjs` to compare MCP tool names, scopes and titles. Regenerate the table with `node scripts/sync-contract.mjs "../LinkLoopX Platform" --write`. Use live tool schemas for inputs.
+Run `npm test` for the offline suite. With the platform checked out alongside this repository, run `node scripts/sync-contract.mjs` to compare MCP tool names, scopes and titles. Regenerate the table with `node scripts/sync-contract.mjs "../LinkToClimb Platform" --write`. Use live tool schemas for inputs.
 
 [MIT license](LICENSE)

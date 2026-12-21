@@ -1,6 +1,6 @@
 # LinkToClimb MCP tools: public contract
 
-Remote server: `https://llx-mcp.automatorx.ai/mcp` (Streamable HTTP, OAuth 2.1 with PKCE, Protected Resource Metadata
+Planned endpoint, pending service activation and sign-in verification: `https://mcp.linktoclimb.com/mcp` (Streamable HTTP, OAuth 2.1 with PKCE, Protected Resource Metadata
 at `/.well-known/oauth-protected-resource/mcp`). Clients can register dynamically or with a Client ID Metadata
 Document.
 
@@ -38,7 +38,7 @@ approval of the specific article angle before passing `cross_niche` to `reserve_
 
 | Tool | Scope | Purpose |
 |---|---|---|
-| `get_account` | account:read | Get LinkLoopX account |
+| `get_account` | account:read | Get LinkToClimb account |
 | `get_marketplace_rules` | account:read | Get marketplace rules |
 | `list_niches` | account:read | List niches |
 | `list_websites` | marketplace:read | List my websites |
