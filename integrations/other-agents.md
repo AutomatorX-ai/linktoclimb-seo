@@ -1,0 +1,43 @@
+# Set up LinkToClimb in your agent
+
+Use this guide for hosts such as Antigravity, Grok Build, OpenClaw, Hermes and Cursor, or a host that runs a GLM
+model. GLM is a model family, so what it can install, execute or connect to depends on the host. Check your app's
+current documentation; these are general setup options, not a claim that each host has been tested.
+
+## 1. Load the skill for standalone SEO
+
+If your client is supported by the skills installer, run:
+
+```bash
+npx skills add AutomatorX-ai/linktoclimb-seo
+```
+
+Otherwise, unpack the standalone skill ZIP from [GitHub Releases](https://github.com/automatorx-ai/linktoclimb-seo/releases)
+or copy `skills/linktoclimb-seo` from a checkout into the skills location documented by your client. Keep `SKILL.md`,
+`references/` and `scripts/` together. For clients with a skill upload feature, follow their packaging and upload
+instructions. The ZIP is the skill only, not a client plugin.
+
+If your client has no skill loader but can read workspace files, open the checkout and ask:
+
+> Read `skills/linktoclimb-seo/SKILL.md` and its relevant references. Use them to audit my site and show me the first three things worth fixing.
+
+In a chat-only client, supply the skill instructions, relevant reference files and any audit evidence you want reviewed. Run the [local helpers](../README.md#run-the-helpers-directly) yourself if the client has no shell. The helpers need Node.js 20 or later. Standalone SEO needs no LinkToClimb account.
+
+## 2. Connect for optional backlink exchange
+
+Once the [dashboard](https://app.linktoclimb.com) confirms exchange access, use a client with remote Streamable HTTP MCP and browser-based OAuth. Skill loading and MCP authentication are separate client capabilities.
+
+| Setting | Value |
+|---|---|
+| Server name | `linktoclimb` |
+| Transport | Remote Streamable HTTP |
+| Server URL | `https://mcp.linktoclimb.com/mcp` |
+| Authentication | OAuth through the client's connection or sign-in action |
+
+Enter those values using the client's documented MCP settings or configuration format. Start the client's sign-in action, then verify the LinkToClimb domain and review permissions and website access in the browser. Choose Google or an email code when offered. Enter codes only in the browser and keep passwords and tokens out of chat and configuration files.
+
+After consent, ask the agent to check your LinkToClimb account and exchange rules before taking action. If authorization expires, reconnect from the client. You can revoke the connection in the LinkToClimb dashboard.
+
+If remote OAuth is unavailable or the client cannot complete authorization, use the dashboard for available exchange tasks or connect through a supported client. You can continue standalone SEO in the original client.
+
+See the [Claude guide](claude.md) or [Codex guide](codex.md) for their specific commands.

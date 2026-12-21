@@ -1,24 +1,38 @@
 # LinkToClimb
 
-**AI SEO toolkit for Claude and Codex** · Brand domain: `linktoclimb.com`
+**AI SEO toolkit for coding agents and assistants** · Brand domain: `linktoclimb.com`
 
 Audit pages, protect search visibility during a redesign or release, and see where to investigate changes in Search Console. These workflows run without a marketplace account. The signature multi-site backlink exchange is optional and uses a separate sign-in.
 
-## Install the skill
+## Install the skill in your agent
+
+For a host supported by the open skills installer, run:
 
 ```bash
 npx skills add AutomatorX-ai/linktoclimb-seo
 ```
 
+Otherwise, download the **standalone skill ZIP** (`linktoclimb-seo-v*.zip`) from [GitHub Releases](https://github.com/automatorx-ai/linktoclimb-seo/releases)
+or copy `skills/linktoclimb-seo` from a checkout. The ZIP contains the skill, scripts and references, not either client's
+plugin manifest or the Claude Code slash commands. Put the complete skill folder where your host loads skills, or ask
+your agent to read its `SKILL.md` if it can only read workspace files.
+
 Ask: **“Use LinkToClimb to audit my site and show me the first three things worth fixing.”**
-See the [standalone SEO workflows](#seo-workflows) or [try the offline demo](#try-the-offline-demo). For a manual install, see the [Claude](integrations/claude.md) or [Codex](integrations/codex.md) guide.
+See the [standalone SEO workflows](#seo-workflows) or [try the offline demo](#try-the-offline-demo).
+
+- [General setup](integrations/other-agents.md) for hosts such as Antigravity, Grok Build, OpenClaw, Hermes, Cursor,
+  or clients running GLM. Skill loading and script execution depend on the host; the guide includes a manual fallback.
+- [Claude Code plugin](integrations/claude.md#claude-code-plugin-with-slash-commands) if you want the namespaced
+  `/linktoclimb-seo:seo-audit`, `/linktoclimb-seo:seo-baseline`, `/linktoclimb-seo:seo-compare`,
+  and `/linktoclimb-seo:seo-report` commands.
+- [Codex setup](integrations/codex.md#1-install-the-skill) to install the skill directly or through the repository's
+  local plugin marketplace. In Codex, invoke `$linktoclimb-seo`; the Claude Code slash commands are not included.
 
 ## Multi-site backlink exchange
 
 Earn credits by publishing relevant placements and use them to request links from eligible publishers. You review proposed edits before anything goes live.
 
-When the dashboard confirms exchange access is available, connect your LinkToClimb account using the [Claude setup](integrations/claude.md) or
-[Codex setup](integrations/codex.md). Use Google or an email code when offered. Approve the connection in your browser,
+When the dashboard confirms exchange access is available, connect your LinkToClimb account from a client that supports remote Streamable HTTP MCP with OAuth. See the [connection settings](integrations/other-agents.md#2-connect-for-optional-backlink-exchange). Use Google or an email code when offered. Approve the connection in your browser,
 then finish website setup in chat. Try “Show my credits, the cost of two more backlinks and higher-tier offers”
 or “If there’s no direct match, suggest a useful article for another audience.” Availability depends on
 the connected server and eligible publishers.
@@ -68,7 +82,7 @@ These work without a LinkToClimb account, API key or paid SEO service, independe
 
 Search Console data comes from an AI connector you have already authorized, or from exported CSV files.
 
-[Sample report](examples/report.md) · [How the checks work](skills/linktoclimb-seo/references/repeat-audits.md)
+[Evals](evals/README.md) · [Sample report](examples/report.md) · [How the checks work](skills/linktoclimb-seo/references/repeat-audits.md)
 
 | When | Ask your agent |
 |---|---|

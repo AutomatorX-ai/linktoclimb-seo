@@ -136,6 +136,8 @@ classification accurate. Avoid duplicate requests and never cancel or reissue a 
    article or a planned new URL, screen it silently with `check_article`: skip articles that already link to the
    destination (`present`) or could not be checked (`inconclusive`) and try the next candidate. Screening holds
    nothing and uses no slot.
+   Also run `page-audit.mjs` on the chosen article before reserving it. If it is not a 200, is noindex or
+   canonicalizes to another URL, tell the user and pick another: the placement would not count.
 4. **Recommend up to three.** Rank up to three opportunities, fewer when that is all that fits, and offer more on
    request. For each, show the full `brief` verbatim as quoted text with its purpose, destination, language,
    reward and your proposed article and section, clearly separated from the requester's words. Relate the
@@ -222,6 +224,8 @@ existing deadline. Cases end without a charge if protection ends first.
    `list_requests` to avoid duplicates. When the selected site can afford a request, proactively recommend
    target pages worth promoting, based on the site's content and goals; the member still chooses and approves
    the spend.
+   Before quoting, run `page-audit.mjs` on the target page. If it is not a 200, is noindex or points its canonical
+   elsewhere, say so first and offer to fix it with the SEO workflows, because credits spent on it are wasted.
 2. Draft the editorial brief above. Refresh the selected target’s quote. Quote the available balance, `rates.spend`, public tier, target and brief. Explain the
    hold, settlement and cancellation terms. If short, offer earning options. Prepare a checkout link only when
    requested. The user completes payment in the browser.

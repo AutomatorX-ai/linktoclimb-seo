@@ -39,8 +39,102 @@ export async function collect(inputs, load = loadPublic) {
   return pages;
 }
 
+
+const AI_CRAWLERS = ["gptbot", "oai-searchbot", "claudebot", "perplexitybot", "google-extended"];
+
+/** Parses robots.txt into the facts a redesign check needs. Only exact `Disallow: /` counts as blocking everything. */
+export function parseRobots(text) {
+  const groups = [];
+  const sitemaps = [];
+  let current = null;
+  let lastWasAgent = false;
+  for (const raw of String(text).split(/\r?\n/)) {
+    const m = raw.replace(/#.*/, "").trim().match(/^([A-Za-z-]+)\s*:\s*(.*)$/);
+    if (!m) continue;
+    const key = m[1].toLowerCase();
+    const value = m[2].trim();
+    if (key === "sitemap") sitemaps.push(value);
+    else if (key === "user-agent") {
+      if (!current || !lastWasAgent) groups.push((current = { agents: [], rules: [] }));
+      current.agents.push(value.toLowerCase());
+      lastWasAgent = true;
+    } else {
+      lastWasAgent = false;
+      if (current && (key === "disallow" || key === "allow")) current.rules.push({ type: key, path: value });
+    }
+  }
+  const blocksAll = (rules) =>
+    rules.some((r) => r.type === "disallow" && r.path === "/") &&
+    !rules.some((r) => r.type === "allow" && r.path === "/");
+  const named = (agent) => groups.filter((g) => g.agents.includes(agent)).flatMap((g) => g.rules);
+  const effective = (agent) => {
+    const own = named(agent);
+    return own.length ? own : named("*");
+  };
+  return {
+    status: 200,
+    blocks_all: blocksAll(effective("googlebot")),
+    ai_blocked: AI_CRAWLERS.filter((a) => blocksAll(named(a))),
+    sitemaps: [...new Set(sitemaps)].slice(0, 20),
+    rules: groups.flatMap((g) => g.rules.map((r) => `${g.agents.join(",")} ${r.type}: ${r.path}`)).slice(0, 200),
+  };
+}
+
+// Also classify old snapshots that stored only an HTTP status or a fetch error.
+function robotsState(facts) {
+  if (!facts) return "not captured";
+  if (facts.error) return "unavailable";
+  if (facts.status === 404 || facts.status === 410) return "missing";
+  return facts.status === 200 ? "present" : "unavailable";
+}
+
+function robotsFacts(status, text) {
+  if (status !== 200) return { status, blocks_all: false, ai_blocked: [], sitemaps: [], rules: [] };
+  if (typeof text !== "string") return { status, error: "No robots.txt body was captured" };
+  return parseRobots(text);
+}
+
+function robotsEvidence(facts) {
+  const state = robotsState(facts);
+  if (facts?.error) return state + " (" + facts.error + ")";
+  return facts?.status == null ? state : state + " (HTTP " + facts.status + ")";
+}
+
+function robotsFailures(robots) {
+  return Object.entries(robots ?? {})
+    .filter(([, facts]) => robotsState(facts) === "unavailable")
+    .map(([origin, facts]) => ({
+      url: origin + "/robots.txt",
+      check: "robots.txt unavailable",
+      evidence: robotsEvidence(facts),
+    }));
+}
+
+// Offline captures may include an item whose URL path is /robots.txt (body in `text` or `html`). Live runs fetch
+// /robots.txt once per origin. Sitemap files are not fetched: only `Sitemap:` lines in robots.txt are compared.
+export async function collectAll(inputs, load = loadPublic) {
+  if (!Array.isArray(inputs)) throw Error("Choose 1–30 pages");
+  const isRobots = (i) => typeof i !== "string" && new URL(i.url).pathname === "/robots.txt";
+  const rest = inputs.filter((i) => !isRobots(i));
+  const pages = await collect(rest, load);
+  const robots = {};
+  for (const r of inputs.filter(isRobots)) robots[new URL(r.url).origin] = robotsFacts(r.status ?? 200, r.text ?? r.html);
+  if (rest.some((i) => typeof i === "string")) {
+    for (const origin of new Set(pages.map((p) => new URL(p.url).origin))) {
+      if (robots[origin]) continue;
+      try {
+        const r = await load(origin + "/robots.txt");
+        robots[origin] = robotsFacts(r.status, r.html);
+      } catch (e) {
+        robots[origin] = { error: e.message };
+      }
+    }
+  }
+  return { pages, robots };
+}
+
 const usable = (p) => !p.error && (p.status == null || p.status === 200) && p.final === p.url;
-export function snapshot(pages) {
+export function snapshot(pages, robots = {}) {
   const findings = [];
   const incoming = new Map(pages.map((p) => [p.url, new Set()]));
   const add = (p, check, evidence, priority = "Review") =>
@@ -105,22 +199,28 @@ export function snapshot(pages) {
     if (p.status >= 400 && refs.length) add(p, "Links to failed URL", refs.join(", "), "First");
   }
   findings.sort((a, b) => a.priority.localeCompare(b.priority));
-  return { format: "ltc-audit-1", pages, findings };
+  const robots_findings = Object.entries(robots)
+    .filter(([, r]) => r.blocks_all)
+    .map(([origin]) => ({ url: origin + "/robots.txt", check: "robots.txt blocks crawling", evidence: "Disallow: / applies to Googlebot", priority: "First" }));
+  return { format: "ltc-audit-1", pages, findings, robots, robots_findings, robots_unavailable: robotsFailures(robots) };
 }
 
-export function compare(before, after) {
+export function compare(before, after, { rebase } = {}) {
   if (before.format !== "ltc-audit-1" || !Array.isArray(before.pages))
     throw Error("Expected a site-audit JSON baseline");
-  const eligible = (s) => new Set(s.pages.filter(usable).map((p) => p.url));
+  const currentKey = comparisonKey(rebase);
+  const eligible = (s, key = (url) => url) => new Set(s.pages.filter(usable).map((p) => key(p.url)));
   const old = eligible(before),
-    now = eligible(after);
-  const shared = (url) => old.has(url) && now.has(url);
-  const changed = [...old].some((url) => !now.has(url)) || [...now].some((url) => !old.has(url));
+    now = eligible(after, currentKey);
+  const shared = (key) => old.has(key) && now.has(key);
+  const changed = [...old].some((key) => !now.has(key)) || [...now].some((key) => !old.has(key));
   const previous = new Map(before.pages.map((p) => [p.url, p]));
-  const latest = new Map(after.pages.map((p) => [p.url, p]));
-  const comparable = (f) => {
-    const a = previous.get(f.url),
-      b = latest.get(f.url);
+  const latest = new Map(after.pages.map((p) => [currentKey(p.url), p]));
+  if (rebase && latest.size < new Set(after.pages.map((p) => p.url)).size)
+    throw Error("The preview and production sample contain overlapping page URLs after --rebase");
+  const comparable = (f, key = f.url) => {
+    const a = previous.get(key),
+      b = latest.get(key);
     if (!a || !b || a.error || b.error) return false;
     if (["HTTP error", "Unexpected status", "Links to failed URL"].includes(f.check)) {
       return (
@@ -131,36 +231,136 @@ export function compare(before, after) {
     }
     if (f.check === "Redirect") return a.status != null && b.status != null && b.status < 400;
     if (f.check === "Indexing directive" && a.x_robots_tag && b.status == null) return false;
-    return shared(f.url) && !(changed && /^(Duplicate|No incoming)/.test(f.check));
+    return shared(key) && !(changed && /^(Duplicate|No incoming)/.test(f.check));
   };
   const metadata = [];
-  for (const [url, page] of latest) {
-    if (!shared(url)) continue;
-    const prior = previous.get(url);
+  for (const [key, page] of latest) {
+    if (!shared(key)) continue;
+    const prior = previous.get(key);
+    const { url } = page;
+    const lost = (prior.structured_data?.types ?? []).filter((t) => !(page.structured_data?.types ?? []).includes(t));
+    const gained = (page.structured_data?.types ?? []).filter((t) => !(prior.structured_data?.types ?? []).includes(t));
+    if (lost.length) metadata.push({ url, check: "structured data removed", evidence: lost.join(", "), priority: "First" });
+    if (gained.length) metadata.push({ url, check: "structured data added", evidence: gained.join(", ") });
+    const h2 = (p) => (p.outline ?? []).filter((l) => /^ {2}h2 /.test(l));
+    if (JSON.stringify(h2(prior)) !== JSON.stringify(h2(page)))
+      metadata.push({ url, check: "h2 headings", evidence: `${h2(prior).length} → ${h2(page).length} headings` });
+    const words = [prior.word_count ?? 0, page.word_count ?? 0];
+    if (words[0] >= 100 && words[1] < words[0] * 0.6)
+      metadata.push({ url, check: "content shrank", evidence: `${words[0]} → ${words[1]} words`, priority: "First" });
+    const links = [prior.links?.internal ?? 0, page.links?.internal ?? 0];
+    if (links[0] >= 4 && links[1] <= links[0] / 2)
+      metadata.push({ url, check: "internal links dropped", evidence: `${links[0]} → ${links[1]} links`, priority: "First" });
     for (const field of ["title", "meta_description", "canonical_url", "h1", "meta_robots", "x_robots_tag"]) {
       if (field === "x_robots_tag" && (prior.status == null || page.status == null)) continue;
-      if (JSON.stringify(prior[field]) !== JSON.stringify(page[field])) {
+      let canonicalContext = "";
+      if (field === "canonical_url" && key !== url && prior[field] && page[field]) {
+        const wasOnSite = onSameOrigin(prior.url, prior[field]);
+        const onSite = onSameOrigin(url, page[field]);
+        // Equivalent same-origin canonicals are unchanged across environments. A canonical pointing
+        // from preview to production instead of to the preview itself must still be visible.
+        if (wasOnSite && onSite && prior[field] === currentKey(page[field])) continue;
+        if (wasOnSite !== onSite) canonicalContext = onSite ? " (now same-origin)" : " (now cross-origin)";
+      }
+      if (canonicalContext || JSON.stringify(prior[field]) !== JSON.stringify(page[field])) {
         metadata.push({
           url,
           check: field,
-          evidence: JSON.stringify(prior[field]) + " → " + JSON.stringify(page[field]),
+          evidence: JSON.stringify(prior[field]) + " → " + JSON.stringify(page[field]) + canonicalContext,
         });
       }
     }
   }
-  const id = (f) => JSON.stringify([f.url, f.check]);
+  const robots = [];
+  const robotsUnverified = [];
+  const beforeRobots = before.robots ?? {};
+  const afterRobots = new Map(Object.entries(after.robots ?? {}).map(([origin, facts]) => [currentKey(origin), { origin, facts }]));
+  if (afterRobots.size !== Object.keys(after.robots ?? {}).length)
+    throw Error("The preview and production sample contain overlapping robots.txt origins after --rebase");
+  for (const key of new Set([...Object.keys(beforeRobots), ...afterRobots.keys()])) {
+    const previous = beforeRobots[key];
+    const observed = afterRobots.get(key);
+    const latest = observed?.facts;
+    const url = (observed?.origin ?? key) + "/robots.txt";
+    const beforeState = robotsState(previous), afterState = robotsState(latest);
+    if (["not captured", "unavailable"].some((state) => state === beforeState || state === afterState)) {
+      robotsUnverified.push({
+        url,
+        check: "robots.txt could not be compared",
+        evidence: "Baseline " + robotsEvidence(previous) + "; current " + robotsEvidence(latest),
+        baseline_url: previous ? key + "/robots.txt" : null,
+        current_url: observed ? url : null,
+        baseline_state: beforeState,
+        current_state: afterState,
+      });
+      continue;
+    }
+    // 404 and 410 are confirmed absent, unlike a failed capture, and can be compared to a present file.
+    const was = beforeState === "present" ? previous : { rules: [], ai_blocked: [], sitemaps: [] };
+    const now_ = afterState === "present" ? latest : { rules: [], ai_blocked: [], sitemaps: [] };
+    if (now_.blocks_all && !was.blocks_all)
+      robots.push({ url, check: "robots.txt now blocks crawling", evidence: "Disallow: / applies to Googlebot", priority: "First" });
+    const newlyBlocked = now_.ai_blocked.filter((a) => !was.ai_blocked.includes(a));
+    if (newlyBlocked.length) robots.push({ url, check: "AI crawlers newly blocked", evidence: newlyBlocked.join(", ") });
+    const added = now_.rules.filter((r) => !was.rules.includes(r)).slice(0, 5);
+    const removed = was.rules.filter((r) => !now_.rules.includes(r)).slice(0, 5);
+    if (added.length || removed.length)
+      robots.push({ url, check: "robots.txt rules changed", evidence: [...added.map((r) => "+ " + r), ...removed.map((r) => "- " + r)].join("; ") });
+    if (JSON.stringify(was.sitemaps) !== JSON.stringify(now_.sitemaps.map(currentKey)))
+      robots.push({ url, check: "Sitemap lines changed", evidence: `${was.sitemaps.length} → ${now_.sitemaps.length} sitemap(s)` });
+  }
+  const id = (f, key = f.url) => JSON.stringify([key, f.check]);
   const past = new Map(before.findings.map((f) => [id(f), f]));
-  const current = new Map(after.findings.map((f) => [id(f), f]));
+  const current = new Map(after.findings.map((f) => [id(f, currentKey(f.url)), f]));
   return {
     metadata,
-    new: after.findings.filter((f) => comparable(f) && !past.has(id(f))),
-    changed: after.findings.filter(
-      (f) => comparable(f) && past.has(id(f)) && past.get(id(f)).evidence !== f.evidence,
-    ),
+    robots,
+    robots_unverified: robotsUnverified.length > 0,
+    robots_unverified_origins: robotsUnverified,
+    new: after.findings.filter((f) => comparable(f, currentKey(f.url)) && !past.has(id(f, currentKey(f.url)))),
+    changed: after.findings.filter((f) => {
+      const key = currentKey(f.url);
+      return comparable(f, key) && past.has(id(f, key)) && past.get(id(f, key)).evidence !== f.evidence;
+    }),
     cleared: before.findings.filter((f) => comparable(f) && !current.has(id(f))),
     unverified: before.findings.filter((f) => !comparable(f)),
     coverage_changed: changed,
-    omitted: before.pages.filter((p) => !after.pages.some((q) => q.url === p.url)).map((p) => p.url),
+    omitted: before.pages.filter((p) => !latest.has(p.url)).map((p) => p.url),
+  };
+}
+
+function onSameOrigin(url, target) {
+  if (!target) return false;
+  try {
+    return new URL(url).origin === new URL(target).origin;
+  } catch {
+    return false;
+  }
+}
+
+/** Use exact parsed origins only for comparison keys. Never edit the captured snapshot or display URLs. */
+export function comparisonKey(spec) {
+  if (spec === undefined) return (url) => url;
+  const [from, to, ...extra] = String(spec).split("=");
+  const origin = (v) => {
+    try {
+      const u = new URL(v);
+      return /^https?:$/.test(u.protocol) && u.origin === v ? v : null;
+    } catch {
+      return null;
+    }
+  };
+  if (extra.length || !origin(from) || !origin(to)) throw Error("Use --rebase https://preview.example.com=https://example.com (origins only)");
+  return (url) => {
+    if (url === from) return to;
+    try {
+      const parsed = new URL(url);
+      return /^https?:$/.test(parsed.protocol) && parsed.origin === from && !parsed.username && !parsed.password
+        ? to + parsed.href.slice(from.length)
+        : url;
+    } catch {
+      return url;
+    }
   };
 }
 
@@ -191,12 +391,18 @@ export function report(result) {
     section("Changed evidence", comparison.changed);
     section("Cleared in source", comparison.cleared);
     section("Cannot verify", comparison.unverified);
-    section("Page changes", comparison.metadata);
+    section("Lost markup, content or links", comparison.metadata.filter((m) => m.priority === "First"));
+    section("Page changes", comparison.metadata.filter((m) => m.priority !== "First"));
+    section("robots.txt", comparison.robots ?? []);
+    if (comparison.robots_unverified_origins?.length)
+      section("Cannot verify robots.txt", comparison.robots_unverified_origins);
+  } else if (result.robots_unavailable?.length) {
+    section("Cannot verify robots.txt", result.robots_unavailable);
   }
-  section(
-    "Investigate first",
-    findings.filter((f) => f.priority === "First"),
-  );
+  section("Investigate first", [
+    ...findings.filter((f) => f.priority === "First"),
+    ...(result.robots_findings ?? []),
+  ]);
   section(
     "Review",
     findings.filter((f) => f.priority === "Review"),
@@ -219,16 +425,20 @@ async function main(args) {
   const json = args.includes("--json");
   if (json) args.splice(args.indexOf("--json"), 1);
   const file = flag("--offline"),
-    baseline = flag("--compare");
+    baseline = flag("--compare"),
+    rebaseSpec = flag("--rebase");
   if ((file && args.length) || (!file && !args.length))
-    throw Error("Use URL ... or --offline pages.json [--compare previous.json] [--json]");
+    throw Error("Use URL ... or --offline pages.json [--compare previous.json] [--rebase preview-origin=baseline-origin] [--json]");
+  if (rebaseSpec && !baseline) throw Error("--rebase requires --compare");
   const inputs = file ? JSON.parse(await readFile(file, "utf8")) : args;
-  if (file && (!Array.isArray(inputs) || inputs.some((p) => !p || typeof p.html !== "string")))
+  if (file && (!Array.isArray(inputs) || inputs.some((p) => !p || (typeof p.html !== "string" && typeof p.text !== "string"))))
     throw Error("Offline mode requires captured HTML for every page");
-  const result = snapshot(await collect(inputs));
-  if (baseline) result.comparison = compare(JSON.parse(await readFile(baseline, "utf8")), result);
+  const collected = await collectAll(inputs);
+  const result = snapshot(collected.pages, collected.robots);
+  if (baseline) result.comparison = compare(JSON.parse(await readFile(baseline, "utf8")), result, { rebase: rebaseSpec });
   console.log(json ? JSON.stringify(result, null, 2) : report(result));
-  if (result.pages.some((p) => p.error)) process.exitCode = 2;
+  const baselineUnavailable = result.comparison?.robots_unverified_origins.some((r) => r.baseline_state === "unavailable");
+  if (result.pages.some((p) => p.error) || result.robots_unavailable.length || baselineUnavailable) process.exitCode = 2;
 }
 if (process.argv[1] === fileURLToPath(import.meta.url))
   main(process.argv.slice(2)).catch((e) => {

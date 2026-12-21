@@ -55,9 +55,12 @@ local history with the label `baseline` and environment `production`. Include th
 and the important templates, not just the homepage.
 
 After implementation and before deployment, rerun the same checks against the redesigned build (environment
-`local` or `preview`) and compare with the baseline. Keep pages that disappeared from the new inventory visible
+`local` or `preview`) and compare with the baseline. Use `history.mjs compare <domain> --env preview --against
+production`, and add `--rebase https://preview.example.com=https://example.com` when the build is on another host,
+so pages are matched by path. Keep pages that disappeared from the new inventory visible
 in the report. Check titles, descriptions, heading structure, internal links, redirects, structured data,
-canonicals, indexing directives, sitemaps and important body content.
+canonicals, indexing directives, sitemaps and important body content. `site-audit.mjs` compares the page facts
+and robots.txt; read the sitemap files yourself, because the script does not fetch them.
 
 Flag regressions with the affected URLs and a recommended fix. Separate planned changes (agreed with the user)
 from accidental losses. Report coverage gaps and mark anything without baseline data as unverified. A local

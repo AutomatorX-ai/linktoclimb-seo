@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - name: Publish the tested skill from its version tag
+      - name: Publish the tested standalone skill ZIP from its version tag
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -32,7 +32,8 @@ jobs:
           [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha)" = "$GITHUB_SHA"
           asset="linktoclimb-seo-$tag.zip"
+          # This archive contains the skill folder only, not either client plugin.
           git archive --format=zip -o "$asset" HEAD:skills linktoclimb-seo
           unzip -t "$asset"
-          gh release create "$tag" "$asset" --verify-tag \
+          gh release create "$tag" "$asset#Standalone LinkToClimb SEO skill ZIP" --verify-tag \
             --title "LinkToClimb $tag · LinkToClimb Team" --notes-file RELEASE.md

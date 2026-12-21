@@ -4,7 +4,27 @@
 
 ## 1. Install the skill
 
-**Claude Code**: copy the skill folder into your personal or project skills folder:
+### Claude Code plugin with slash commands
+
+```bash
+claude plugin marketplace add AutomatorX-ai/linktoclimb-seo
+claude plugin install linktoclimb-seo@linktoclimb
+```
+
+Start a new Claude Code session, then use the plugin's namespaced commands:
+
+- `/linktoclimb-seo:seo-audit <url>`
+- `/linktoclimb-seo:seo-baseline <domain> <urls>`
+- `/linktoclimb-seo:seo-compare <domain> [preview|local|production]`
+- `/linktoclimb-seo:seo-report [html|pdf]`
+
+For a local checkout, you can add that checkout by path instead of the GitHub repo. See the
+[Claude Code plugin guide](https://code.claude.com/docs/en/plugins). Marketplace metadata and installation do not
+mean the plugin is listed in the official Claude directory.
+
+### Standalone skill
+
+To use the skill without the plugin commands, copy the skill folder from a checkout into the personal skills folder:
 
 ```bash
 mkdir -p ~/.claude/skills && cp -R skills/linktoclimb-seo ~/.claude/skills/
@@ -16,8 +36,9 @@ Or with the open skills installer, which supports several agents:
 npx skills add AutomatorX-ai/linktoclimb-seo
 ```
 
-**Claude apps (claude.ai, desktop)**: zip the `skills/linktoclimb-seo` folder and upload it under
-Settings → Capabilities → Skills.
+**Claude apps (claude.ai, desktop)**: if the app offers skill uploads, use the standalone release ZIP or ZIP the
+complete `skills/linktoclimb-seo` folder and upload it under Settings → Capabilities → Skills. This is a skill
+upload, not a Claude Code plugin installation.
 
 ## 2. Connect your account for backlink exchange
 
@@ -59,3 +80,5 @@ Never paste tokens or passwords into chat.
 
 Review the proposed placement and credit terms before approving an action. For standalone SEO work
 such as site audits, content planning or Search Console analysis, step 1 is enough.
+
+For setup in other clients, see the [general setup guide](other-agents.md).

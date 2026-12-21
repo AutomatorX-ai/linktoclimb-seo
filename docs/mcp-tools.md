@@ -1,8 +1,8 @@
 # LinkToClimb MCP tools: public contract
 
-Planned endpoint, pending service activation and sign-in verification: `https://mcp.linktoclimb.com/mcp` (Streamable HTTP, OAuth 2.1 with PKCE, Protected Resource Metadata
+The live beta endpoint is `https://mcp.linktoclimb.com/mcp` (Streamable HTTP, OAuth 2.1 with PKCE, Protected Resource Metadata
 at `/.well-known/oauth-protected-resource/mcp`). Clients can register dynamically or with a Client ID Metadata
-Document.
+Document. See the [general setup guide](../integrations/other-agents.md). Sign-in verification across clients is still in progress.
 
 Tool input schemas are served by the server itself (`tools/list`) and are the source of truth. This page describes
 behaviour and compatibility, not internal rules.

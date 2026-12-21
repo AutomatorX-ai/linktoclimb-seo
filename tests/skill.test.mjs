@@ -104,3 +104,25 @@ test("Phase 6 guidance: workflow choice, approvals, article checks, restoration 
   assert.match(optimization, /One approval covers implementing and verifying/);
   assert.match(optimization, /Publishing or deploying always needs its own explicit approval/);
 });
+
+test("onboarding covers standalone SEO and authenticated exchange separately", async () => {
+  const read = (file) => readFile(join(root, file), "utf8");
+  const [readme, guide, skill] = await Promise.all([
+    read("README.md"),
+    read("integrations/other-agents.md"),
+    read("skills/linktoclimb-seo/SKILL.md"),
+  ]);
+
+  assert.match(readme, /\]\(integrations\/other-agents\.md\)/);
+  for (const client of ["claude", "codex"]) {
+    assert.match(guide, new RegExp(`\\]\\(${client}\\.md\\)`));
+    assert.match(await read(`integrations/${client}.md`), /\]\(other-agents\.md\)/);
+  }
+  assert.match(guide, /no skill loader[\s\S]*skills\/linktoclimb-seo\/SKILL\.md/);
+  assert.match(guide, /Standalone SEO needs no LinkToClimb account/);
+  for (const text of [guide, skill]) {
+    assert.ok(text.includes("https://mcp.linktoclimb.com/mcp"));
+    assert.match(text, /Streamable HTTP/);
+    assert.match(text, /OAuth/);
+  }
+});
