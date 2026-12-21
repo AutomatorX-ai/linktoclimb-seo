@@ -9,7 +9,7 @@ import { existsSync } from "node:fs";
 import { appendFile, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { compare } from "./site-audit.mjs";
+import { compare, comparisonKey } from "./site-audit.mjs";
 
 const DOMAIN = /^(?=.{1,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/;
 const LABEL = /^[a-z0-9][a-z0-9-]{0,39}$/;
@@ -93,18 +93,40 @@ export async function list(root, domain) {
   return out;
 }
 
-/** Compares the two latest snapshots from the same environment: new, persistent, resolved and unverified. */
-export async function compareLatest(root, domain, environment = "production") {
-  const runs = (await list(root, domain)).filter((r) => r.environment === environment);
-  if (runs.length < 2) return { baseline_only: true, runs: runs.length, environment };
-  const [before, after] = runs.slice(-2);
-  const diff = compare(before.record.audit, after.record.audit);
-  const key = (f) => JSON.stringify([f.url, f.check]);
-  const prior = new Set(before.record.audit.findings.map(key));
-  const unverified = new Set(diff.unverified.map(key));
-  const persistent = after.record.audit.findings.filter((f) => prior.has(key(f)) && !unverified.has(key(f)));
+/**
+ * By default compares the two latest snapshots from the same environment: new, persistent, resolved and unverified.
+ * With `against` it compares the latest snapshot of `environment` (for example preview) with the baseline from the
+ * `against` environment (for example production): the latest one labelled "baseline", else the latest one.
+ * `rebase` ("https://preview.example=https://example") maps the new snapshot's host onto the baseline's.
+ */
+export async function compareLatest(root, domain, environment = "production", { against, rebase: rebaseSpec } = {}) {
+  const all = await list(root, domain);
+  let before, after;
+  if (against && against !== environment) {
+    const base = all.filter((r) => r.environment === against);
+    const current = all.filter((r) => r.environment === environment);
+    if (!base.length || !current.length)
+      return { baseline_only: true, runs: current.length, environment, against, missing: base.length ? environment : against };
+    before = base.filter((r) => r.label === "baseline").at(-1) ?? base.at(-1);
+    after = current.at(-1);
+  } else {
+    const runs = all.filter((r) => r.environment === environment);
+    if (runs.length < 2) return { baseline_only: true, runs: runs.length, environment };
+    [before, after] = runs.slice(-2);
+  }
+  const afterAudit = after.record.audit;
+  const diff = compare(before.record.audit, afterAudit, { rebase: rebaseSpec });
+  const currentKey = comparisonKey(rebaseSpec);
+  const key = (f, url = f.url) => JSON.stringify([url, f.check]);
+  const prior = new Set(before.record.audit.findings.map((f) => key(f)));
+  const unverified = new Set(diff.unverified.map((f) => key(f)));
+  const persistent = afterAudit.findings.filter((f) => {
+    const id = key(f, currentKey(f.url));
+    return prior.has(id) && !unverified.has(id);
+  });
   return {
     environment,
+    ...(against && against !== environment ? { against } : {}),
     before: { label: before.label, saved_at: before.saved_at },
     after: { label: after.label, saved_at: after.saved_at },
     new: diff.new,
@@ -112,6 +134,9 @@ export async function compareLatest(root, domain, environment = "production") {
     resolved: diff.cleared,
     unverified: diff.unverified,
     metadata_changes: diff.metadata,
+    robots_changes: diff.robots,
+    robots_unverified: diff.robots_unverified,
+    robots_unverified_origins: diff.robots_unverified_origins,
     scope_changed: diff.coverage_changed,
     not_rechecked: diff.omitted,
   };
@@ -172,12 +197,15 @@ async function main(argv) {
       environment: flag("--env", "production"),
     });
   } else if (command === "list") out = (await list(root, domain)).map(({ record, ...r }) => r);
-  else if (command === "compare") out = await compareLatest(root, domain, flag("--env", "production"));
+  else if (command === "compare") out = await compareLatest(root, domain, flag("--env", "production"), { against: flag("--against"), rebase: flag("--rebase") });
   else if (command === "due") out = await due(root, domain);
   else if (command === "shown") out = await shown(root, domain);
   else if (command === "check") out = await check(root, domain);
   else throw Error("Use init, save, list, compare, due, shown or check followed by a domain");
   console.log(JSON.stringify(out, null, 2));
+  if (command === "compare" && out.robots_unverified_origins?.some(
+    (r) => r.baseline_state === "unavailable" || r.current_state === "unavailable",
+  )) process.exitCode = 2;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url))

@@ -1,6 +1,6 @@
 ---
 name: linktoclimb-seo
-description: AI SEO toolkit for Claude and Codex with an optional multi-site backlink exchange. Audit and fix sites, protect SEO during redesigns and releases, keep local SEO history, weekly insights and a content roadmap, write in the site's voice and build client reports. Earn credits by publishing relevant links and spend them on backlink requests, with site onboarding, quotes, placement checks and link restoration.
+description: AI SEO toolkit for coding agents and assistants with an optional multi-site backlink exchange. Audit and fix sites, protect SEO during redesigns and releases, keep local SEO history, weekly insights and a content roadmap, write in the site's voice and build client reports. Earn credits by publishing relevant links and spend them on backlink requests, with site onboarding, quotes, placement checks and link restoration.
 license: MIT
 ---
 
@@ -28,9 +28,11 @@ Read [the marketplace guide](references/marketplace.md) before taking marketplac
 the exchange, explain that compensated followed links can be ignored or penalized by search engines.
 Let the user decide whether to participate. Never promise a placement or ranking gain.
 
-1. **Connect or resume.** If LinkToClimb tools are unavailable, check whether the dashboard offers the new endpoint. If unavailable or unconfirmed, stop exchange setup and offer standalone SEO. Once available, guide the user through adding
-   `https://mcp.linktoclimb.com/mcp` to their AI client and approving OAuth in their browser, where they also
-   choose which websites this connection may use. Keep all credentials and codes in the browser. If access is
+1. **Connect or resume.** If LinkToClimb tools are unavailable, check whether the dashboard offers the new endpoint. If unavailable or unconfirmed, stop exchange setup and offer standalone SEO. Once available, use
+   the client's documented settings to add `https://mcp.linktoclimb.com/mcp` as a remote Streamable HTTP
+   server and approve OAuth in the browser, where the user chooses which websites the connection may use.
+   If the client cannot complete remote OAuth, offer the dashboard for available exchange tasks or another
+   client with the required support. Standalone SEO remains available. Keep all credentials and codes in the browser. If access is
    restricted, explain the blocker and stop there. With an authorized connection, check `get_account` and
    `get_marketplace_rules`. Use `get_onboarding_status` and `list_websites` to resume without duplicating setup.
 2. **Choose the site.** Use the site the user named, or ask if ambiguous. For a new site, show the domain and

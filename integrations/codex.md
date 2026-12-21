@@ -1,18 +1,32 @@
 # Codex
 
-> For v0.2.0, we tested the manual folder layout and offline audit helper in a temporary directory. We did not test in-app discovery or live OAuth.
+> The repository's local plugin installation was checked with Codex CLI 0.147.0 in an isolated profile.
+> This does not verify app discovery, directory listing, or live OAuth.
 
 ## 1. Install the skill
+
+For a standalone install:
 
 ```bash
 npx skills add AutomatorX-ai/linktoclimb-seo
 ```
 
-Or copy it by hand into the skills folder Codex reads (see the Codex documentation for your version):
+Or copy the whole skill folder from a checkout into your personal skills folder:
 
 ```bash
 mkdir -p ~/.agents/skills && cp -R skills/linktoclimb-seo ~/.agents/skills/
 ```
+
+If you prefer the bundled plugin, open a local checkout of this repository and run:
+
+```bash
+codex plugin marketplace add "$PWD"
+codex plugin add linktoclimb-seo@linktoclimb
+```
+
+This uses the repository's marketplace and `.codex-plugin/plugin.json` to load the bundled skill. The
+standalone ZIP is not a plugin package. Use `$linktoclimb-seo` in Codex to invoke the skill, not the
+Claude Code slash commands. See the [Codex plugin setup docs](https://developers.openai.com/plugins/build/plugins).
 
 ## 2. Connect your account for backlink exchange
 
@@ -49,3 +63,5 @@ Never paste tokens or passwords into chat.
 
 Review the proposed placement and credit terms before approving an action. For standalone SEO work
 such as site audits, content planning or Search Console analysis, step 1 is enough.
+
+For setup in other clients, see the [general setup guide](other-agents.md).

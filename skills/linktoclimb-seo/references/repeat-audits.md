@@ -19,9 +19,26 @@ instead of URL arguments when working with saved pages. The JSON array must cont
 [{"url":"https://example.com/guide","status":200,"html":"<title>Guide</title><h1>Guide</h1>","headers":{"x-robots-tag":"noindex"}}]
 ```
 
+To compare robots.txt offline, add an item whose URL ends in `/robots.txt` with the file body in `text`, for
+example `{"url":"https://example.com/robots.txt","status":200,"text":"User-agent: *\nDisallow: /cart"}`. Live runs fetch
+`/robots.txt` once per site. The script reads the file and its `Sitemap:` lines. It does not fetch sitemap files, so
+check those yourself.
+
+A comparison reports lost JSON-LD types, a fall of more than 40% in words, internal links cut by half or more and
+changed H2 headings, plus robots.txt changes. Lost markup, content or links and a robots.txt that blocks
+everything for Googlebot rank as "First". Blocked AI crawlers (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot,
+Google-Extended) are listed as information, not as defects. HTTP 404 or 410 confirms robots.txt is missing and can be
+compared with a present file. An unavailable response (for example HTTP 503 or a timeout) is reported per site and
+side, not treated as a removal. If only one side contains a capture for an origin, its robots.txt comparison is unverified.
+
+When the new pages are on another host (a preview or staging site), add
+`--rebase https://preview.example.com=https://example.com` to `--compare`. This matches equivalent URLs using
+the exact preview origin without rewriting the saved snapshot, titles, URLs or redirect evidence. Same-origin
+canonicals with equivalent paths still match; canonicals that switch to another origin are shown for review.
+
 Status and lowercase headers are optional. Absent status means unknown. A capture contains HTML. A baseline
 is the JSON output of the tool and contains extracted facts. Never include secrets or private query strings.
-Exit 2 signals incomplete collection. Keep successful evidence and identify failed URLs.
+Exit 2 signals incomplete collection, including unavailable robots.txt on either side. Keep successful evidence and identify failed URLs.
 
 ## Make the comparison useful
 

@@ -29,6 +29,11 @@ node scripts/history.mjs compare example.com --env production
 
 ## Repeat audits
 
+To compare a preview or local build with the production baseline, name both environments, and add `--rebase` when
+the build is on another host: `history.mjs compare example.com --env preview --against production --rebase
+https://preview.example.com=https://example.com`. The comparison keeps the captured URLs and shows any
+unverified robots.txt checks by origin and side; exit 2 indicates an unavailable capture.
+
 The first saved run is the baseline. Later runs compare the latest two snapshots from the same environment:
 **new**, **persistent**, **resolved** and **unverified** issues, plus metadata changes. Report scope changes
 (`scope_changed`, `not_rechecked`). Never count an unchecked or failed page as fixed. Earlier approvals in

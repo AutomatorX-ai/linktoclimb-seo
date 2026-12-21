@@ -3,7 +3,7 @@
   "version": "0.5.0",
   "author": "LinkToClimb Team",
   "private": true,
-  "description": "AI SEO toolkit for Claude and Codex with standalone audits and an optional multi-site backlink exchange",
+  "description": "SEO toolkit for AI agents with standalone audits and an optional multi-site backlink exchange",
   "license": "MIT",
   "type": "module",
   "engines": { "node": ">=20" },

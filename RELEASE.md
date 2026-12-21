@@ -22,4 +22,6 @@ For the backlink exchange:
 Compensated followed links can carry search penalties. Review each placement before participating.
 SEO workflows work without a LinkToClimb account.
 
-Download the skill ZIP below or follow the setup guides in the README.
+The release ZIP is the standalone skill: it contains the skill folder with its scripts and references, not client
+plugin manifests or Claude Code slash commands. For a client plugin or a manual install, follow the setup guides
+in the README.

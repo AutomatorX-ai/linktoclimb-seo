@@ -6,3 +6,6 @@ node_modules/
 baseline.json
 Pages.csv
 Queries.csv
+
+# Optional local agent eval results
+evals/results/

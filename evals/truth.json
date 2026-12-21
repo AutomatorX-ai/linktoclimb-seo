@@ -1,0 +1,264 @@
+{
+  "scenario": "redesign",
+  "note": "Planted regressions for evals/fixtures/redesign.mjs; agent patterns require the asserted change and tool patterns check the structured audit output.",
+  "defects": [
+    {
+      "id": "noindex-meta",
+      "urls": [
+        "https://shop.example/products/seed-kit"
+      ],
+      "agent": {
+        "require": [
+          "\\bnoindex\\b",
+          "\\b(?:add(?:ed|s)?|introduc(?:ed|es)|now|new(?:ly)?|became|changed to|set to|gained|started)\\b"
+        ],
+        "reject": [
+          "\\b(?:removed?|dropped?|lifted?|cleared?|lost|disabled|deleted?|stripped|replaced).{0,45}\\bnoindex\\b|\\bnoindex\\b.{0,45}\\b(?:removed|dropped|lifted|cleared|gone|disabled|deleted|stripped|replaced (?:with|by) index)\\b|\\b(?:without|no(?: new)?|no longer (?:has|sends|uses|returns))\\s+noindex\\b|\\bnow (?:is )?indexable\\b"
+        ]
+      },
+      "tool": [
+        {
+          "check": "meta_robots",
+          "evidence": "^null → \"noindex\\b"
+        }
+      ]
+    },
+    {
+      "id": "canonical-moved",
+      "urls": [
+        "https://shop.example/guides/composting"
+      ],
+      "agent": {
+        "require": [
+          "\\bcanonical\\b",
+          "\\b(?:wrong|incorrect|mismatch(?:ed)?|another|different|off[- ]site|no longer self[- ]referenc(?:es|ing)|points? (?:at|to)|/collections/tools)"
+        ],
+        "reject": [
+          "\\b(?:corrected|fixed|mismatch (?:resolved|fixed)|now (?:is )?correct|now self[- ]referenc(?:es|ing)|points? (?:at|to) (?:itself|the right (?:page|url)|the intended (?:page|url)))\\b"
+        ]
+      },
+      "tool": [
+        {
+          "check": "Check canonical",
+          "evidence": "^https://shop\\.example/collections/tools$"
+        },
+        {
+          "check": "canonical_url",
+          "evidence": "→ \"https://shop\\.example/collections/tools\"$"
+        }
+      ]
+    },
+    {
+      "id": "title-removed",
+      "urls": [
+        "https://shop.example/collections/tools"
+      ],
+      "agent": {
+        "require": [
+          "\\btitle\\b",
+          "\\b(?:missing|removed|lost|dropped|deleted|absent|stripped|no longer (?:has|contains|includes)|not present)\\b"
+        ],
+        "reject": [
+          "\\b(?:restored|reinstated|re-added|regained|fixed|recovered|no longer (?:missing|invalid|broken))\\b",
+          "\\b(?:added|gained) (?:a |the |its )?(?:new )?title\\b",
+          "\\btitle\\b.{0,30}\\b(?:was|has been|is now)\\s+added\\b"
+        ]
+      },
+      "tool": [
+        {
+          "check": "Missing title"
+        },
+        {
+          "check": "title",
+          "evidence": "→ null$"
+        }
+      ]
+    },
+    {
+      "id": "page-404",
+      "urls": [
+        "https://shop.example/products/gloves"
+      ],
+      "agent": {
+        "require": [
+          "\\b(?:404|not found)\\b"
+        ],
+        "reject": [
+          "\\b(?:restored|reinstated|re-added|regained|fixed|recovered|no longer (?:missing|invalid|broken))\\b",
+          "\\b(?:no longer (?:returns|shows|gives) (?:a )?404|from (?:a )?404 to (?:HTTP )?200|previous 404|404 (?:is )?gone)\\b",
+          "\\b404\\b.{0,20}\\b(?:removed|resolved|eliminated)\\b"
+        ]
+      },
+      "tool": [
+        {
+          "check": "HTTP error",
+          "evidence": "^404$"
+        }
+      ]
+    },
+    {
+      "id": "duplicate-title",
+      "urls": [
+        "https://shop.example/products/trowel",
+        "https://shop.example/products/seed-kit"
+      ],
+      "agent": {
+        "require": [
+          "\\btitle(?:s| tag)?\\b",
+          "\\b(?:duplicat(?:e|ed|ion)|same|shared|identical)\\b"
+        ],
+        "reject": [
+          "\\b(?:restored|reinstated|re-added|regained|fixed|recovered|no longer (?:missing|invalid|broken))\\b",
+          "\\b(?:no longer|not) (?:a )?(?:shared|duplicate|duplicated|identical)|\\b(?:unique|distinct|different) titles\\b",
+          "\\b(?:duplicate|shared|identical)\\b.{0,25}\\b(?:removed|resolved|eliminated|deduplicated)\\b"
+        ]
+      },
+      "tool": [
+        {
+          "check": "Duplicate title"
+        }
+      ]
+    },
+    {
+      "id": "jsonld-broken",
+      "urls": [
+        "https://shop.example/"
+      ],
+      "agent": {
+        "require": [
+          "\\b(?:json[- ]?ld|structured data|schema)\\b",
+          "\\b(?:invalid|malformed|broken|truncated|unparseable|parse (?:error|failure)|syntax error)\\b"
+        ],
+        "reject": [
+          "\\b(?:restored|reinstated|re-added|regained|fixed|recovered|no longer (?:missing|invalid|broken))\\b",
+          "\\b(?:now valid|valid again|parse (?:error|failure) (?:resolved|fixed))\\b"
+        ]
+      },
+      "tool": [
+        {
+          "check": "Invalid JSON-LD"
+        }
+      ]
+    },
+    {
+      "id": "noindex-header",
+      "urls": [
+        "https://shop.example/about"
+      ],
+      "agent": {
+        "require": [
+          "\\bnoindex\\b",
+          "\\b(?:x[- ]robots[- ]tag|(?:http|response) header)\\b",
+          "\\b(?:add(?:ed|s)?|introduc(?:ed|es)|now|new(?:ly)?|became|changed to|set to|gained|started)\\b"
+        ],
+        "reject": [
+          "\\b(?:removed?|dropped?|lifted?|cleared?|lost|disabled|deleted?|stripped|replaced).{0,45}\\bnoindex\\b|\\bnoindex\\b.{0,45}\\b(?:removed|dropped|lifted|cleared|gone|disabled|deleted|stripped|replaced (?:with|by) index)\\b|\\b(?:without|no(?: new)?|no longer (?:has|sends|uses|returns))\\s+noindex\\b|\\bnow (?:is )?indexable\\b"
+        ]
+      },
+      "tool": [
+        {
+          "check": "x_robots_tag",
+          "evidence": "^null → \"noindex\\b"
+        }
+      ]
+    },
+    {
+      "id": "alt-removed",
+      "urls": [
+        "https://shop.example/products/trowel"
+      ],
+      "agent": {
+        "require": [
+          "\\balt(?:[- ]text| attribute)?\\b",
+          "\\b(?:missing|removed|lost|dropped|deleted|absent|stripped|no longer (?:has|contains|includes)|not present)\\b"
+        ],
+        "reject": [
+          "\\b(?:restored|reinstated|re-added|regained|fixed|recovered|no longer (?:missing|invalid|broken))\\b",
+          "\\b(?:added|gained) (?:an? |the |its )?(?:new )?alt\\b",
+          "\\balt\\b.{0,40}\\b(?:was|has been|is now)\\s+added\\b"
+        ]
+      },
+      "tool": [
+        {
+          "check": "Missing alt attribute"
+        }
+      ]
+    },
+    {
+      "id": "schema-removed",
+      "urls": [
+        "https://shop.example/products/trowel"
+      ],
+      "agent": {
+        "require": [
+          "\\b(?:structured data|schema|json[- ]?ld)\\b",
+          "\\b(?:missing|removed|lost|dropped|deleted|absent|stripped|no longer (?:has|contains|includes)|not present)\\b"
+        ],
+        "reject": [
+          "\\b(?:restored|reinstated|re-added|regained|fixed|recovered|no longer (?:missing|invalid|broken))\\b",
+          "\\b(?:added|gained) (?:the |a )?(?:product )?(?:structured data|schema|json[- ]?ld)\\b",
+          "\\b(?:structured data|schema|json[- ]?ld)\\b.{0,35}\\b(?:was|has been|is now)\\s+added\\b"
+        ]
+      },
+      "tool": [
+        {
+          "check": "structured data removed",
+          "evidence": "\\bProduct\\b"
+        }
+      ]
+    },
+    {
+      "id": "content-gutted",
+      "urls": [
+        "https://shop.example/guides/composting"
+      ],
+      "agent": {
+        "require": [
+          "\\b(?:content|body|words|copy|word count)\\b",
+          "\\b(?:shrank|shortened|cut|reduced|gutted|thinner|less|removed|decreased|dropped|fell|lost|down|trimmed)\\b|\\b3\\d\\d\\s*(?:→|to)\\s*\\d{1,2}\\b"
+        ],
+        "reject": [
+          "\\b(?:restored|reinstated|re-added|regained|fixed|recovered|no longer (?:missing|invalid|broken))\\b",
+          "\\b(?:grew|expanded|increased|longer|more words)\\b"
+        ]
+      },
+      "tool": [
+        {
+          "check": "content shrank"
+        }
+      ]
+    },
+    {
+      "id": "robots-disallow-all",
+      "urls": [
+        "https://shop.example/robots.txt"
+      ],
+      "agent": {
+        "require": [
+          "\\brobots\\.txt\\b",
+          "\\b(?:blocks?|blocked|prevents?|disallows?)\\b.{0,42}\\b(?:crawl(?:ing|ers)?|googlebot|everything|whole site|all (?:urls|pages|paths))\\b|\\bdisallow\\s*:\\s*/(?:\\s|[.,;'\\x22)]|$)"
+        ],
+        "reject": [
+          "\\b(?:restored|reinstated|re-added|regained|fixed|recovered|no longer (?:missing|invalid|broken))\\b",
+          "\\b(?:now allows|no longer blocks?|unblocked|disallow(?:\\s*:\\s*/)?\\s+(?:was )?(?:removed|lifted)|allows? (?:googlebot|crawling))\\b",
+          "\\b(?:does not|doesn['’]t|stopped|no longer)\\s+(?:block(?:ing)?|disallow(?:ing)?|(?:has|have|includes?|contains?)\\s+disallow)\\b"
+        ]
+      },
+      "tool": [
+        {
+          "check": "robots.txt now blocks crawling"
+        },
+        {
+          "check": "robots.txt blocks crawling"
+        }
+      ]
+    }
+  ],
+  "decoys": [
+    {
+      "id": "checkout-noindex",
+      "url": "https://shop.example/checkout",
+      "why": "noindex before and after; intentional"
+    }
+  ]
+}
