@@ -16,11 +16,13 @@ mkdir -p ~/.agents/skills && cp -R skills/linktoclimb-seo ~/.agents/skills/
 
 ## 2. Connect your account for backlink exchange
 
+Use these instructions only after the LinkToClimb dashboard confirms the endpoint is available. Until then, standalone SEO works without a connection.
+
 Add the server to `~/.codex/config.toml`:
 
 ```toml
 [mcp_servers.linktoclimb]
-url = "https://llx-mcp.automatorx.ai/mcp"
+url = "https://mcp.linktoclimb.com/mcp"
 ```
 
 Then sign in:
@@ -29,7 +31,7 @@ Then sign in:
 codex mcp login linktoclimb
 ```
 
-The current exchange sign-in page may still show LinkLoopX: sign in and approve the permissions. Codex never sees your password.
+Check the LinkToClimb domain and review the requested permissions before signing in. Codex never sees your password.
 The permissions are the same as listed in [claude.md](claude.md).
 
 
@@ -50,4 +52,4 @@ such as site audits, content planning or Search Console analysis, step 1 is enou
 
 ## Upgrading from LinkLoopX
 
-Install the new skill under its own ID. Existing marketplace connections named `linkloopx` still point to the same server; reuse a working connection rather than adding a duplicate. For a new connection, use the `linktoclimb` name in the examples above. New sites use `.linktoclimb/` for local history; existing site folders in `.linkloopx/` are reused in place. Neither skill is automatically removed.
+Install the new skill under its own ID. Legacy connections may use a different service. Check the server URL and authorize the new service separately. Never transfer credentials. For a new connection, use the `linktoclimb` name in the examples above. New sites use `.linktoclimb/` for local history; existing site folders in `.linkloopx/` are reused in place. Neither skill is automatically removed.

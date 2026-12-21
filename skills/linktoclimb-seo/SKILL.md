@@ -28,8 +28,8 @@ Read [the marketplace guide](references/marketplace.md) before taking marketplac
 the exchange, explain that compensated followed links can be ignored or penalized by search engines.
 Let the user decide whether to participate. Never promise a placement or ranking gain.
 
-1. **Connect or resume.** If LinkToClimb tools are unavailable, guide the user through adding
-   `https://llx-mcp.automatorx.ai/mcp` to their AI client and approving OAuth in their browser, where they also
+1. **Connect or resume.** If LinkToClimb tools are unavailable, check whether the dashboard offers the new endpoint. If unavailable or unconfirmed, stop exchange setup and offer standalone SEO. Once available, guide the user through adding
+   `https://mcp.linktoclimb.com/mcp` to their AI client and approving OAuth in their browser, where they also
    choose which websites this connection may use. Keep all credentials and codes in the browser. If access is
    restricted, explain the blocker and stop there. With an authorized connection, check `get_account` and
    `get_marketplace_rules`. Use `get_onboarding_status` and `list_websites` to resume without duplicating setup.

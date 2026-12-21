@@ -3,7 +3,7 @@ import {readFile,writeFile} from "node:fs/promises";
 import {resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 const root=fileURLToPath(new URL("..",import.meta.url));
-const platform=resolve(process.argv[2]??resolve(root,"../LinkLoopX Platform"));
+const platform=resolve(process.argv[2]??resolve(root,"../LinkToClimb Platform"));
 const rows=[];
 for(const file of ["app","website-tools","exchange-tools","growth-tools","commerce-tools"]){
  const src=await readFile(resolve(platform,"apps/mcp/src",file+".ts"),"utf8");
