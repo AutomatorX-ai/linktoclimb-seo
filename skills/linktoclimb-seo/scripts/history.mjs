@@ -20,10 +20,7 @@ const WEEK = 7 * 24 * 3600 * 1000;
 export function siteDir(root, domain) {
   const d = String(domain).toLowerCase().replace(/^www\./, "");
   if (!DOMAIN.test(d)) throw Error("Use a bare domain such as example.com");
-  const modern = join(resolve(root), ".linktoclimb", "sites", d);
-  const legacy = join(resolve(root), ".linkloopx", "sites", d);
-  if (existsSync(modern) && existsSync(legacy)) throw Error("Two history folders exist for this site. Choose which to keep before continuing; neither was changed.");
-  return existsSync(legacy) ? legacy : modern;
+  return join(resolve(root), ".linktoclimb", "sites", d);
 }
 
 /** Creates the site folder and keeps .linktoclimb/ out of Git. Requires a repository root. */
@@ -73,13 +70,13 @@ export function sanitize(value, depth = 0) {
 }
 
 export async function save(root, domain, audit, { label = "audit", environment = "production", now = new Date() } = {}) {
-  if (audit?.format !== "llx-audit-1" || !Array.isArray(audit.pages)) throw Error("Expected site-audit.mjs --json output");
+  if (audit?.format !== "ltc-audit-1" || !Array.isArray(audit.pages)) throw Error("Expected site-audit.mjs --json output");
   if (!LABEL.test(label)) throw Error("Use a short lowercase label such as baseline or release-2");
   if (!ENVIRONMENTS.includes(environment)) throw Error(`Environment must be one of ${ENVIRONMENTS.join(", ")}`);
   const { dir } = await init(root, domain);
   const stamp = now.toISOString().replace(/[:.]/g, "").replace(/\d{3}Z$/, "Z");
   const file = join(dir, "reports", `${stamp}-${label}.json`);
-  const record = { format: "llx-history-1", domain, label, environment, saved_at: now.toISOString(), audit: sanitize(audit) };
+  const record = { format: "ltc-history-1", domain, label, environment, saved_at: now.toISOString(), audit: sanitize(audit) };
   await writeFile(file, `${JSON.stringify(record, null, 2)}\n`, { flag: "wx" });
   return { file, pages: audit.pages.length };
 }
@@ -91,7 +88,7 @@ export async function list(root, domain) {
   const out = [];
   for (const name of names) {
     const r = JSON.parse(await readFile(join(dir, name), "utf8"));
-    if (r.format === "llx-history-1") out.push({ file: join(dir, name), label: r.label, environment: r.environment, saved_at: r.saved_at, record: r });
+    if (r.format === "ltc-history-1") out.push({ file: join(dir, name), label: r.label, environment: r.environment, saved_at: r.saved_at, record: r });
   }
   return out;
 }
@@ -124,7 +121,7 @@ async function readJson(file, fallback) {
   return existsSync(file) ? JSON.parse(await readFile(file, "utf8")) : fallback;
 }
 
-/** Routine summaries appear at most once every seven days per website (LLX-068). Urgent findings bypass this. */
+/** Routine summaries appear at most once every seven days per website (LTC-068). Urgent findings bypass this. */
 export async function due(root, domain, now = new Date()) {
   const state = await readJson(join(siteDir(root, domain), "state.json"), {});
   const last = state.last_routine_summary_at ? new Date(state.last_routine_summary_at) : null;

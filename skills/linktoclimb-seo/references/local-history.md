@@ -15,7 +15,7 @@ If you cannot write files, deliver the report in chat and say that no history wa
 .linktoclimb/sites/<domain>/state.json   when the last routine summary was shown
 ```
 
-Examples show the fresh-install layout. For a domain with an existing `.linkloopx/sites/<domain>/` directory, history reuses that directory in place. If both layouts already exist for the same domain, stop and ask which history to keep; do not overwrite or merge them automatically. Use the directory returned by `init` for reports, context, roadmap and brand profile.
+Use the directory returned by `init` for reports, context, roadmap and brand profile.
 
 On a fresh site, `init` adds `.linktoclimb/` to `.gitignore` so history stays out of Git; tell the user you changed it. Never place
 history in a public, build or deployment folder. Keep secrets, customer data, raw query exports and query strings

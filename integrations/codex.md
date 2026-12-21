@@ -49,7 +49,3 @@ Never paste tokens or passwords into chat.
 
 Review the proposed placement and credit terms before approving an action. For standalone SEO work
 such as site audits, content planning or Search Console analysis, step 1 is enough.
-
-## Upgrading from LinkLoopX
-
-Install the new skill under its own ID. Legacy connections may use a different service. Check the server URL and authorize the new service separately. Never transfer credentials. For a new connection, use the `linktoclimb` name in the examples above. New sites use `.linktoclimb/` for local history; existing site folders in `.linkloopx/` are reused in place. Neither skill is automatically removed.
