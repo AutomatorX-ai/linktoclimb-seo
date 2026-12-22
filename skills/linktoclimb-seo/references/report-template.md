@@ -19,5 +19,7 @@ When comparing traffic, give dates, filters, matched coverage and the most usefu
 
 ## What remains unknown
 
+For an AI search review, distinguish what was in the original HTML, observed crawler directives, and the optional llms.txt result (present, absent, needs review, or unverified). Give one concrete target and what was checked. Do not turn file absence into a score penalty.
+
 Name checks requiring rendered pages, search data or owner input. Distinguish proposed edits from edits made.
 Close with one measurable next check if it will help the owner.

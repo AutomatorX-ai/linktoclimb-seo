@@ -17,7 +17,7 @@ observed search results separate.
 | Local SEO | Location pages, LocalBusiness schema | Only business details the user confirms (name, address, hours) | "Improve our three city pages" |
 | E-commerce SEO | Products, collections, variants, pagination, duplicate URLs | Templates and parameter handling in the repository or sample pages | "Are filter URLs creating duplicates?" |
 | International SEO | hreflang, multilingual URL structure, localization | Reciprocal hreflang links and each locale's canonical | "Check our English and German versions" |
-| AI search optimization | Entity clarity, source attribution, answer readability | [editorial guide](editorial.md) search and AI answers; no promised citations | "Make this page easier to quote in AI answers" |
+| AI search optimization | Entity clarity, source attribution, answer readability, public source HTML and an optional curated llms.txt | [AI search evidence](ai-search.md) and [editorial guide](editorial.md); no promised citations | "Make this page easier to quote in AI answers" |
 | Competitor analysis | On request only: up to three competitors and content gaps | [competitor research](competitors.md) | "Compare our blog with two competitors" |
 | SEO monitoring | Comparable repeat audits, release comparisons, regressions, Search Console exports | [local history](local-history.md), [repeat audits](repeat-audits.md), [search performance](search-performance.md) | "What changed since last month's audit?" |
 

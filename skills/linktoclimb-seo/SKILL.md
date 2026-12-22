@@ -94,6 +94,7 @@ Pick from the [thirteen modules](references/modules.md) that fit the site.
 - **A page or site audit.** Use [audit-checklist.md](references/audit-checklist.md) and
   [report-template.md](references/report-template.md). For broad audits sample key templates and business-critical
   URLs, name the sample and its limits, and check robots.txt and sitemaps separately.
+- **AI search and GEO.** Check whether people and crawlers can read the intended public content from the original HTML. For an optional site-level `/llms.txt` check use [AI search evidence](references/ai-search.md); file absence is informational.
 - **History, insights and roadmap.** In a writable repository keep [local history](references/local-history.md)
   using the folder returned by history init (`.linktoclimb/`): repeat audits, weekly insights on return (urgent issues at once) and a content roadmap.
 - **Releases and repeat audits.** Use [repeat-audits.md](references/repeat-audits.md) and
