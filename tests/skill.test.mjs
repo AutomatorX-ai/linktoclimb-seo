@@ -99,6 +99,9 @@ test("Phase 6 guidance: workflow choice, approvals, article checks, restoration 
   assert.match(market, /`relocate_placement`/);
   assert.match(market, /`website_not_authorized`/);
   assert.match(market, /paid_suggestions\.enabled/);
+  assert.match(market, /`buying\.enabled`/);
+  assert.match(market, /If it is false, nothing can be bought/);
+  assert.match(market, /`buying_off`/);
   for (const check of ["reader_value", "single_target_link", "disclosure_preserved"]) assert.match(market, new RegExp(check));
   const optimization = await readFile(join(root, "skills/linktoclimb-seo/references/optimization.md"), "utf8");
   assert.match(optimization, /One approval covers implementing and verifying/);

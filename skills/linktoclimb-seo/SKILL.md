@@ -53,7 +53,8 @@ Let the user decide whether to participate. Never promise a placement or ranking
 3. **Resume and quote.** For a returning publisher, check `list_restoration_cases` first and offer to restore any
    missing link before new work. Summarize `get_credits`, `list_reservations`, `list_requests` and
    `list_received_backlinks`, leading with deadlines or blocked work. Use `get_backlink_pricing` for spendable
-   credits, cost per link and top-ups. Mention paid options only as the guide's paid-alternative rules allow.
+   credits and cost per link. Mention top-ups or paid options only while `buying.enabled` is true, as the guide's
+   paid-alternative rules allow.
 4. **Follow the chosen path.**
    - **Earn credits.** Recommend up to three ranked opportunities, preferring relevant existing articles that
      `check_article` confirms do not already link. Show each full brief, your proposed article and the reward.

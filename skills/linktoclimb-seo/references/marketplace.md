@@ -88,6 +88,7 @@ and a saved `target_id` when available. Show a compact comparison after assessme
   covered, credits required and shortfall. A missing rate means pricing is pending.
 - For extra links, show the unit price and actual minimum-adjusted top-up quantity and subtotal.
   Convert cents to currency units. If covered, say no top-up is needed. Explain any purchase restriction.
+  When `buying_enabled` is false, give only the shortfall in credits and how to earn it.
 - Higher tiers are cash-only. Show per-tier base prices as indicative, then available live and custom
   offers for the target with their exact prices and availability. Distinguish disabled orders, unavailable
   inventory and missing targets. Never promise placement. Refresh the quote before checkout and confirm
@@ -249,9 +250,16 @@ a selection returns `agent_access_note` and stays unavailable until the member a
 
 ## Paid alternatives
 
-On connection or resume, read `paid_suggestions.enabled` from `get_marketplace_rules`. If it is false or absent,
-lead with the free exchange and make no unsolicited paid suggestion. If it is true, after explaining the free path,
-offer an eligible paid route as a secondary choice, but only after checking real availability: a direct placement
+On connection or resume, read `buying.enabled` from `get_marketplace_rules`, and read it again before answering any
+question about buying. **If it is false, nothing can be bought.** Do not mention prices, top-ups, paid placements or
+checkout, do not offer the paid availability alert, and do not call `create_checkout_link` or `get_authority_offers`.
+When credits are short, offer ways to earn them. If the user asks to buy, say that buying is turned off on LinkToClimb
+right now and explain how to earn credits. Existing orders, receipts, refunds and paid assignments still work, so help
+with those as usual. Any tool may also answer `buying_off`: treat it the same way, without retrying. If `buying` is
+absent, the server is older: rely on each tool's own availability.
+
+When buying is on, read `paid_suggestions.enabled`. If it is false or absent, lead with the free exchange and make no
+unsolicited paid suggestion. If it is true, after explaining the free path, offer an eligible paid route as a secondary choice, but only after checking real availability: a direct placement
 needs a purchasable offer for the selected target, and buying credits funds requests without publishing and does
 not guarantee delivery. Always answer a user who asks about buying, and get separate approval before preparing any
 checkout link.
