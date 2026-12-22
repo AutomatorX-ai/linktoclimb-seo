@@ -9,6 +9,7 @@ Start with a choice: complete SEO optimization, free backlinks, or both.
 - Local SEO history in your repository under `.linktoclimb/`, weekly insights when you return and a content roadmap per site.
 - Writing in your site's voice, with an editable brand profile that learns lasting preferences.
 - Client reports as interactive HTML or print-ready PDF, with optional agency branding.
+- One optional backlink offer after optimization work. It is skipped for SEO-only and audit-only requests.
 - Competitor research on request and Search Console through an authorized connector or exported CSV files.
 
 For the backlink exchange:
