@@ -31,6 +31,8 @@ Older servers may omit generated drafts. Prepare the brief locally in that case.
 
 Use `get_account` for the policy review URL and follow each site's next action in chat.
 `get_backlink_pricing` combines spendable credits, extra credits needed and higher-tier prices.
+`get_marketplace_rules` returns `buying.enabled`. When it is false, nothing can be bought: prices are null and purchase
+tools answer `buying_off` without a link. Earning credits, existing orders, receipts and refunds still work.
 For a wider search, use `include_cross_niche` on `find_opportunities` and obtain publisher
 approval of the specific article angle before passing `cross_niche` to `reserve_opportunity`.
 
