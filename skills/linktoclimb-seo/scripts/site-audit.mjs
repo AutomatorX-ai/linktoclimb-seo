@@ -3,6 +3,8 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { auditHtml, loadPublic } from "./page-audit.mjs";
 
+import { auditIndex, sourceBody } from "./llms-index.mjs";
+
 function pageKey(input) {
   const url = new URL(input);
   if (!/^https?:$/.test(url.protocol) || url.username || url.password)
@@ -12,7 +14,7 @@ function pageKey(input) {
 }
 
 // Use explicit URLs only. Offline captures contain HTML strings, never instructions to open files.
-export async function collect(inputs, load = loadPublic) {
+export async function collect(inputs, load = loadPublic, { aiSearch = false } = {}) {
   if (!Array.isArray(inputs) || inputs.length < 1 || inputs.length > 30) throw Error("Choose 1–30 pages");
   const keys = inputs.map((input) => pageKey(typeof input === "string" ? input : input.url));
   if (new Set(keys).size !== keys.length) throw Error("Repeated URL in sample");
@@ -20,18 +22,27 @@ export async function collect(inputs, load = loadPublic) {
   for (const [i, input] of inputs.entries()) {
     const url = keys[i];
     try {
-      const response = typeof input === "string" ? await load(url) : input;
-      if (typeof response.html !== "string" || Buffer.byteLength(response.html) > 3_000_000)
+      const response = typeof input === "string" ? (aiSearch ? await load(url, { followRedirects: false }) : await load(url)) : input;
+      const body = aiSearch ? (response.html ?? response.text) : response.html;
+      if (typeof body !== "string" || Buffer.byteLength(body) > 3_000_000)
         throw Error("Expected HTML up to 3 MB");
       const final = pageKey(response.final ?? response.url);
       const status = response.status ?? null;
       if (status !== null && (!Number.isInteger(status) || status < 100 || status > 599))
         throw Error("Invalid HTTP status");
       const type = response.headers?.["content-type"];
-      if (type && !/text\/html|application\/xhtml\+xml/i.test(type) && status < 400)
+      const markdown = aiSearch && status === 200 && (
+        /^text\/(?:markdown|x-markdown)\b/i.test(type ?? "") ||
+        (/\.md$/i.test(new URL(final).pathname) && (!type || /^text\/plain\b/i.test(type)))
+      );
+      if (markdown) {
+        pages.push({ url, final, status, content_kind: "markdown", source_body: body.trim() ? "Markdown text present" : "empty Markdown body", x_robots_tag: response.headers?.["x-robots-tag"] ?? null });
+        continue;
+      }
+      if (type && !/text\/html|application\/xhtml\+xml/i.test(type) && status < (aiSearch ? 300 : 400))
         throw Error("Response was not HTML");
-      const facts = auditHtml(response.html, final);
-      pages.push({ ...facts, url, final, status, x_robots_tag: response.headers?.["x-robots-tag"] ?? null });
+      const facts = auditHtml(body, final);
+      pages.push({ ...facts, ...(aiSearch && status === 200 ? { source_body: sourceBody(body) } : {}), url, final, status, x_robots_tag: response.headers?.["x-robots-tag"] ?? null });
     } catch (e) {
       pages.push({ url, error: e.message });
     }
@@ -112,34 +123,43 @@ function robotsFailures(robots) {
 
 // Offline captures may include an item whose URL path is /robots.txt (body in `text` or `html`). Live runs fetch
 // /robots.txt once per origin. Sitemap files are not fetched: only `Sitemap:` lines in robots.txt are compared.
-export async function collectAll(inputs, load = loadPublic) {
+export async function collectAll(inputs, load = loadPublic, { aiSearch = false } = {}) {
   if (!Array.isArray(inputs)) throw Error("Choose 1–30 pages");
   const isRobots = (i) => typeof i !== "string" && new URL(i.url).pathname === "/robots.txt";
-  const rest = inputs.filter((i) => !isRobots(i));
-  const pages = await collect(rest, load);
+  const isIndex = (i) => aiSearch && typeof i !== "string" && new URL(i.url).href === new URL(i.url).origin + "/llms.txt";
+  const rest = inputs.filter((i) => !isRobots(i) && !isIndex(i));
+  const origins = new Set(rest.map(i => new URL(typeof i === "string" ? i : i.url).origin));
+  if (aiSearch && origins.size !== 1) throw Error("--llms needs a page sample from one site origin");
+  if (aiSearch && inputs.filter(isIndex).length > 1) throw Error("Supply one root llms.txt capture");
+  const pages = await collect(rest, load, { aiSearch });
   const robots = {};
   for (const r of inputs.filter(isRobots)) robots[new URL(r.url).origin] = robotsFacts(r.status ?? 200, r.text ?? r.html);
   if (rest.some((i) => typeof i === "string")) {
     for (const origin of new Set(pages.map((p) => new URL(p.url).origin))) {
       if (robots[origin]) continue;
       try {
-        const r = await load(origin + "/robots.txt");
+        const r = aiSearch ? await load(origin + "/robots.txt", { followRedirects: false }) : await load(origin + "/robots.txt");
         robots[origin] = robotsFacts(r.status, r.html);
       } catch (e) {
         robots[origin] = { error: e.message };
       }
     }
   }
-  return { pages, robots };
+  if (!aiSearch) return { pages, robots };
+  const [origin] = origins;
+  const capture = inputs.find(i => isIndex(i) && new URL(i.url).origin === origin);
+  const llms_index = await auditIndex({ origin, capture, live: rest.some(i => typeof i === "string"), robots: robots[origin], pages, load });
+  return { pages, robots, llms_index };
 }
 
-const usable = (p) => !p.error && (p.status == null || p.status === 200) && p.final === p.url;
+const usable = (p) => !p.error && !p.content_kind && (p.status == null || p.status === 200) && p.final === p.url;
 export function snapshot(pages, robots = {}) {
   const findings = [];
   const incoming = new Map(pages.map((p) => [p.url, new Set()]));
   const add = (p, check, evidence, priority = "Review") =>
     findings.push({ url: p.url, check, evidence, priority });
   for (const p of pages) {
+    if (p.content_kind === "markdown") continue; // Evidence for the optional index, not an HTML page.
     if (p.error) {
       add(p, "Unchecked", p.error);
       continue;
@@ -383,6 +403,15 @@ export function report(result) {
     for (const f of items)
       lines.push("- **" + clean(f.check) + "** · " + clean(f.url) + " — " + clean(f.evidence));
   };
+  if (result.llms_index) {
+    const index = result.llms_index;
+    lines.push("", "## AI search: optional llms.txt", "", clean(index.url) + ": **" + index.state + "**" + (index.status ? " (HTTP " + index.status + ")." : "."));
+    for (const note of index.notes) lines.push("- " + note);
+    for (const link of index.links) lines.push("- " + clean(link.url) + ": " + link.evidence.join("; ") + (link.status ? " (HTTP " + link.status + ")" : ""));
+    lines.push("Not checked: " + index.outside_sample + " same-origin links outside the sample; " + index.external + " external; " + index.excluded + " excluded entries." + (index.truncated ? " Index link limit reached." : ""));
+    if (index.sample_not_listed?.length) lines.push("Sample URLs not seen in recognized index links (informational): " + index.sample_not_listed.map(clean).join(", "));
+    lines.push("This is a curated index, not a sitemap or crawler permission. These observations do not prove indexing or citations.");
+  }
   if (comparison) {
     if (comparison.coverage_changed)
       lines.push("", "Coverage changed. Cross-page findings need a matched sample.");
@@ -422,23 +451,27 @@ async function main(args) {
     if (!value || value.startsWith("--")) throw Error("Missing path for " + name);
     return value;
   };
+  const aiSearch = args.includes("--llms");
+  if (aiSearch) args.splice(args.indexOf("--llms"), 1);
   const json = args.includes("--json");
   if (json) args.splice(args.indexOf("--json"), 1);
   const file = flag("--offline"),
     baseline = flag("--compare"),
     rebaseSpec = flag("--rebase");
+  if (aiSearch && baseline) throw Error("Run --llms separately from --compare");
   if ((file && args.length) || (!file && !args.length))
     throw Error("Use URL ... or --offline pages.json [--compare previous.json] [--rebase preview-origin=baseline-origin] [--json]");
   if (rebaseSpec && !baseline) throw Error("--rebase requires --compare");
   const inputs = file ? JSON.parse(await readFile(file, "utf8")) : args;
   if (file && (!Array.isArray(inputs) || inputs.some((p) => !p || (typeof p.html !== "string" && typeof p.text !== "string"))))
     throw Error("Offline mode requires captured HTML for every page");
-  const collected = await collectAll(inputs);
+  const collected = await collectAll(inputs, loadPublic, { aiSearch });
   const result = snapshot(collected.pages, collected.robots);
+  if (aiSearch) result.llms_index = collected.llms_index;
   if (baseline) result.comparison = compare(JSON.parse(await readFile(baseline, "utf8")), result, { rebase: rebaseSpec });
   console.log(json ? JSON.stringify(result, null, 2) : report(result));
   const baselineUnavailable = result.comparison?.robots_unverified_origins.some((r) => r.baseline_state === "unavailable");
-  if (result.pages.some((p) => p.error) || result.robots_unavailable.length || baselineUnavailable) process.exitCode = 2;
+  if (result.pages.some((p) => p.error) || result.robots_unavailable.length || baselineUnavailable || result.llms_index?.state === "unverified") process.exitCode = 2;
 }
 if (process.argv[1] === fileURLToPath(import.meta.url))
   main(process.argv.slice(2)).catch((e) => {

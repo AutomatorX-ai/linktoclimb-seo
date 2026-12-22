@@ -169,7 +169,7 @@ function publicLookup(host, options, callback) {
   });
 }
 
-export async function loadPublic(target) {
+export async function loadPublic(target, { followRedirects = true, maxBytes = MAX_BYTES } = {}) {
   let url = new URL(target);
   const signal = AbortSignal.timeout(15000);
   for (let hop = 0; hop <= 5; hop++) {
@@ -189,7 +189,7 @@ export async function loadPublic(target) {
         resolve,
       ).on("error", reject);
     });
-    if ([301, 302, 303, 307, 308].includes(res.statusCode) && res.headers.location) {
+    if (followRedirects && [301, 302, 303, 307, 308].includes(res.statusCode) && res.headers.location) {
       res.destroy();
       url = new URL(res.headers.location, url);
       continue;
@@ -198,7 +198,7 @@ export async function loadPublic(target) {
     let bytes = 0;
     for await (const chunk of res) {
       bytes += chunk.length;
-      if (bytes > MAX_BYTES) throw new Error("page exceeds 3 MB");
+      if (bytes > Math.min(maxBytes, MAX_BYTES)) throw new Error("response exceeds byte limit");
       chunks.push(chunk);
     }
     return {

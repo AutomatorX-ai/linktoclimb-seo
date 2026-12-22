@@ -20,6 +20,7 @@ Record facts with the URL they came from. "Not found" is a valid finding; a gues
 ## Site level
 
 - **robots.txt** — check applicable crawler rules and whether important resources are blocked. A missing file alone is not a defect.
+- **AI discovery (optional)**: [check the root llms.txt](ai-search.md) and a sample of its intended public targets. A missing optional index is not an SEO defect.
 - **XML sitemap**: reachable, lists canonical 200 URLs only, no `noindex` pages.
 - **Host and protocol**: one canonical host; http and the other host variant redirect to it in one hop.
 - **Duplicates**: titles and descriptions unique per page.
