@@ -128,10 +128,14 @@ classification accurate. Avoid duplicate requests and never cancel or reissue a 
 
 1. **Restoration first.** Call `list_restoration_cases` for the selected site (see below). Open cases come before
    new work. Then check `list_reservations`.
-2. **Find matches.** Call `find_opportunities`. If empty, repeat with `include_cross_niche: true` where supported.
-   Preserve explicit topic constraints unless the user agrees to broaden them. For a cross-niche match, check the
-   destination and the publisher's audience, start from `editorial_connection.example_angle`, and skip forced
-   connections. If nothing fits, offer `subscribe_opportunities` with consent.
+2. **Find matches.** Call `find_opportunities`. Preserve explicit topic constraints unless the user agrees to broaden
+   them. If the result has `reserved_credit`, tell the user about it first. Requests on the site's own topics come
+   first. When none is left, the result may include the two kinds below. If nothing fits, see
+   [free credit](#when-nothing-suitable-is-open), and offer `subscribe_opportunities` with consent.
+   - **Outside the usual topic** (`match_reason` is `cross_niche`). Follow
+     [these checks](#requests-outside-the-usual-topic). Older servers need `include_cross_niche: true`.
+   - **From the pool below** (`from_lower_pool`). The request is on the site's own topics and earns the reward shown.
+     Say that it comes from the pool below theirs and what they will earn.
 3. **Pick an article for each.** Prefer a relevant published article on the user's site, so useful content is
    reused. Suggest a new article only when no existing article is a good fit. Before recommending an existing
    article or a planned new URL, screen it silently with `check_article`: skip articles that already link to the
@@ -148,8 +152,10 @@ classification accurate. Avoid duplicate requests and never cancel or reissue a 
 5. **Reserve on selection.** The user's explicit choice of an opportunity authorizes reserving it right away,
    before drafting, so availability is not lost. Call `reserve_opportunity` with the chosen article as
    `source_url` so it is checked in the same step; an article that already links is refused. For cross-niche
-   placements, pass `cross_niche` with the returned topics, the approved `article_angle` (20–500 characters) and
-   `publisher_approved: true`, and keep that angle when drafting. Report the deadline. Ask before
+   placements, pass `cross_niche` with the returned topics, the approved `article_angle` (20–500 characters), the
+   `reason` it helps the publisher's readers when the live schema has that field, and `publisher_approved: true`.
+   Keep that angle when drafting. For a `from_lower_pool` request, send `lower_pool_approved: true` only after the
+   user agrees to take it. Report the deadline. Ask before
    `release_reservation` if plans change.
 6. **Draft locally.** A confirmed reservation authorizes drafting the edit in a writable repository without
    another prompt. Apply the site's [brand profile](brand-voice.md) and the `platform_guidance` returned with the
@@ -163,7 +169,35 @@ classification accurate. Avoid duplicate requests and never cancel or reissue a 
    or review states accurately. `article_not_checked` means the article was never checked before editing: the
    reservation stays open, so offer a checked article or a new URL. `link_already_present` means the link existed
    before. After verification check `list_contributions` and `get_credits`. Use `request_recheck` for a corrected
-   link.
+   link. When `can_request_review` is true, first help the user check the article. If they say the link is live, offer
+   `request_manual_review`; never confirm on their behalf.
+
+### Requests outside the usual topic
+
+These are optional suggestions. Every one must make sense to the publisher's readers.
+
+- Open the real destination page and think about who reads the publisher's site.
+- Propose one specific article that helps those readers. `editorial_connection.example_angle` is a starting point
+  and is present only for some topic pairs. Without it, find the connection yourself.
+- Tell the user plainly that the request is outside their usual topic.
+- Skip it if the article would be just as good without the link. Never pad the list. Suggesting none is fine.
+- When a result has `caution`, skip anything that needs medical, legal or financial advice outside the publisher's
+  expertise.
+- If a request you checked does not fit, record it with `decline_opportunity` and a short, honest reason. It is
+  hidden from that site for a while. Declining costs nothing.
+
+### When nothing suitable is open
+
+`find_opportunities` may return `free_credit`. Relay its message and offer alerts. Follow its `state`:
+
+- `review_other_topics`: show those requests first and check each one against the site. Report no fit only for
+  requests you checked, never to get credit instead of work that fits.
+- `offer`: say how much credit it is and when it expires. Call `claim_free_credit` only after the user says yes.
+- `wait`, `restricted` or `limit_reached`: relay the message. Never promise credit or say when requests will arrive.
+
+`reserved_credit` is set aside for the site until the date shown. Kind `credit` can be claimed with
+`claim_free_credit` even when requests are listed. Kind `bonus` is added after the first link is verified, if the
+user reserves a request by that date.
 
 ### Checks after monitoring expires
 

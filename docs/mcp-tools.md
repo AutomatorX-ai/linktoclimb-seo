@@ -33,8 +33,21 @@ Use `get_account` for the policy review URL and follow each site's next action i
 `get_backlink_pricing` combines spendable credits, extra credits needed and higher-tier prices.
 `get_marketplace_rules` returns `buying.enabled`. When it is false, nothing can be bought: prices are null and purchase
 tools answer `buying_off` without a link. Earning credits, existing orders, receipts and refunds still work.
-For a wider search, use `include_cross_niche` on `find_opportunities` and obtain publisher
-approval of the specific article angle before passing `cross_niche` to `reserve_opportunity`.
+
+## Matching and free credit
+
+`find_opportunities` lists requests on the website's own topics first. When none is left, it can also return:
+
+- Up to three requests outside the usual topic, with `match_reason: "cross_niche"`. Send
+  `include_cross_niche: false` to leave them out. To reserve one, get the publisher's approval of a specific article
+  and send `cross_niche` with both topics unchanged, `article_angle`, `reason` and `publisher_approved: true`.
+  Record a poor fit with `decline_opportunity`.
+- Requests from the pool directly below, marked `from_lower_pool`. `reward` shows what the website earns. Reserve
+  with `lower_pool_approved: true` after the publisher agrees.
+- `free_credit` or `reserved_credit`, when the website may claim credit. Call `claim_free_credit` only after the
+  member says yes.
+
+Older servers may omit these fields and tools.
 
 ## Tools
 
@@ -61,6 +74,8 @@ approval of the specific article angle before passing `cross_niche` to `reserve_
 | `list_requests` | marketplace:read | List my backlink requests |
 | `cancel_request` | marketplace:write | Cancel a request |
 | `find_opportunities` | marketplace:read | Find publishing opportunities |
+| `decline_opportunity` | marketplace:write | Decline a suggestion |
+| `claim_free_credit` | marketplace:write | Claim free credit |
 | `reserve_opportunity` | marketplace:write | Reserve an opportunity |
 | `get_editorial_standards` | marketplace:read | Get editorial standards |
 | `check_article` | marketplace:read | Check an article before editing |
@@ -69,6 +84,7 @@ approval of the specific article angle before passing `cross_niche` to `reserve_
 | `submit_placement` | marketplace:write | Submit a published placement |
 | `get_submission` | marketplace:read | Get submission status |
 | `request_recheck` | marketplace:write | Recheck a submission or placement |
+| `request_manual_review` | marketplace:write | Ask LinkToClimb staff to check a link |
 | `block_domain` | marketplace:write | Block a domain for a website |
 | `list_restoration_cases` | marketplace:read | Links to restore |
 | `relocate_placement` | marketplace:write | Move a missing link to another article |
