@@ -6,18 +6,27 @@ Audit pages, protect search visibility during a redesign or release, and see whe
 
 ## Install the skill in your agent
 
-For a host supported by the open skills installer, run:
+Open your website's project in your AI agent and paste this prompt. The agent needs to run commands, and the
+installer needs [Node.js](https://nodejs.org/en/download) 22.20 or later.
+
+```text
+Install the LinkToClimb SEO skill by running `npx skills add AutomatorX-ai/linktoclimb-seo -g`. Then audit my site and show me the first three things worth fixing.
+```
+
+Or install it from a terminal, choose your agent if asked, then start a new session:
 
 ```bash
-npx skills add AutomatorX-ai/linktoclimb-seo
+npx skills add AutomatorX-ai/linktoclimb-seo -g
 ```
+
+The `-g` installs it once for all your projects. Leave it out to install in the current project only.
 
 Otherwise, download the **standalone skill ZIP** (`linktoclimb-seo-v*.zip`) from [GitHub Releases](https://github.com/automatorx-ai/linktoclimb-seo/releases)
 or copy `skills/linktoclimb-seo` from a checkout. The ZIP contains the skill, scripts and references, not either client's
 plugin manifest or the Claude Code slash commands. Put the complete skill folder where your host loads skills, or ask
 your agent to read its `SKILL.md` if it can only read workspace files.
 
-Ask: **“Use LinkToClimb to audit my site and show me the first three things worth fixing.”**
+In any other project, ask: **“Use LinkToClimb to audit my site and show me the first three things worth fixing.”**
 See the [standalone SEO workflows](#seo-workflows) or [try the offline demo](#try-the-offline-demo).
 
 - [General setup](integrations/other-agents.md) for hosts such as Antigravity, Grok Build, OpenClaw, Hermes, Cursor,

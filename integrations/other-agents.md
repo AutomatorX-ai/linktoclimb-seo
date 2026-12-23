@@ -6,11 +6,19 @@ current documentation; these are general setup options, not a claim that each ho
 
 ## 1. Load the skill for standalone SEO
 
-If your client is supported by the skills installer, run:
+If your client is supported by the skills installer and can run commands, paste this prompt into it:
+
+```text
+Install the LinkToClimb SEO skill by running `npx skills add AutomatorX-ai/linktoclimb-seo -g`. Then audit my site and show me the first three things worth fixing.
+```
+
+Or install it from a terminal, choose your client if asked, then start a new session:
 
 ```bash
-npx skills add AutomatorX-ai/linktoclimb-seo
+npx skills add AutomatorX-ai/linktoclimb-seo -g
 ```
+
+The `-g` installs it once for all your projects. Leave it out to install in the current project only.
 
 Otherwise, unpack the standalone skill ZIP from [GitHub Releases](https://github.com/automatorx-ai/linktoclimb-seo/releases)
 or copy `skills/linktoclimb-seo` from a checkout into the skills location documented by your client. Keep `SKILL.md`,
