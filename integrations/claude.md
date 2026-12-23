@@ -30,11 +30,19 @@ To use the skill without the plugin commands, copy the skill folder from a check
 mkdir -p ~/.claude/skills && cp -R skills/linktoclimb-seo ~/.claude/skills/
 ```
 
-Or with the open skills installer, which supports several agents:
+Or paste this prompt into Claude Code:
+
+```text
+Install the LinkToClimb SEO skill by running `npx skills add AutomatorX-ai/linktoclimb-seo -g`. Then audit my site and show me the first three things worth fixing.
+```
+
+You can also run the installer from a terminal, then start a new session:
 
 ```bash
-npx skills add AutomatorX-ai/linktoclimb-seo
+npx skills add AutomatorX-ai/linktoclimb-seo -g --agent claude-code
 ```
+
+The `-g` installs it once for all your projects. Leave it out to install in the current project only.
 
 **Claude apps (claude.ai, desktop)**: if the app offers skill uploads, use the standalone release ZIP or ZIP the
 complete `skills/linktoclimb-seo` folder and upload it under Settings → Capabilities → Skills. This is a skill

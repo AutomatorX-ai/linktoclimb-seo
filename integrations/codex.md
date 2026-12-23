@@ -5,11 +5,19 @@
 
 ## 1. Install the skill
 
-For a standalone install:
+Paste this prompt into Codex:
+
+```text
+Install the LinkToClimb SEO skill by running `npx skills add AutomatorX-ai/linktoclimb-seo -g`. Then audit my site and show me the first three things worth fixing.
+```
+
+Or install it from a terminal, then start a new session:
 
 ```bash
-npx skills add AutomatorX-ai/linktoclimb-seo
+npx skills add AutomatorX-ai/linktoclimb-seo -g --agent codex
 ```
+
+The `-g` installs it once for all your projects. Leave it out to install in the current project only.
 
 Or copy the whole skill folder from a checkout into your personal skills folder:
 
