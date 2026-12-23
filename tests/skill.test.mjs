@@ -129,3 +129,16 @@ test("onboarding covers standalone SEO and authenticated exchange separately", a
     assert.match(text, /OAuth/);
   }
 });
+
+test("publisher guidance distinguishes live pages, planned URLs and unverified search ideas", async () => {
+  const guide = await readFile(join(root, "skills/linktoclimb-seo/references/marketplace.md"), "utf8");
+  const earn = guide.split("## Earn credits")[1].split("\n## ")[0];
+  const [review, selected] = earn.split("5. **Reserve on selection");
+  assert.match(review, /kind: "existing"[\s\S]*page-audit\.mjs[\s\S]*before reservation/);
+  assert.match(review, /kind: "new"[\s\S]*Defer its live audit until publication/);
+  assert.match(selected, /newly published article[\s\S]*page-audit\.mjs[\s\S]*submit_placement/);
+  for (const term of ["Why this benefits your website", "authorized Search Console", "Potential searches",
+    "reward.amount", "after verification", "no reservation or publication"]) {
+    assert.ok(review.includes(term), term);
+  }
+});
