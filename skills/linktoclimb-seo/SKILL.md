@@ -57,7 +57,10 @@ Let the user decide whether to participate. Never promise a placement or ranking
    paid-alternative rules allow.
 4. **Follow the chosen path.**
    - **Earn credits.** Recommend up to three ranked opportunities, preferring relevant existing articles that
-     `check_article` confirms do not already link. Show each full brief, your proposed article and the reward.
+     `check_article` confirms do not already link. Show each full brief separately from your publisher recommendation.
+     Explain the article and section, reader need, audience fit, search evidence or potential searches,
+     practical use of the resource and credits after verification. Follow the marketplace guide for new URLs.
+     A request to see recommendations alone never reserves anything.
      The user's selection authorizes reserving it at once; a reservation authorizes local drafting. Apply the
      site's brand profile and the platform editorial checks, ask before publishing or deploying, then submit the
      live URL and confirm verification before reporting credits.
