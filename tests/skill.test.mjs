@@ -171,5 +171,7 @@ test("account-wide blocks and website rechecks follow the live tool capabilities
   assert.match(blocks, /live tool schema supports `scope: "account"`/);
   assert.match(blocks, /Verify the returned `scope`/);
   assert.match(blocks, /Never silently substitute a website-only block/);
-  assert.match(blocks, /agent cannot remove an account-wide block \(`account_block`\)/);
+  assert.match(inventory, /\| `unblock_domain` \| marketplace:write \| Unblock a domain for a website or account \|/);
+  assert.match(blocks, /`account_block` means the block covers the whole account/);
+  assert.match(blocks, /lift it with `scope: "account"` only after the\s+member confirms/);
 });
