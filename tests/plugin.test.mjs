@@ -17,6 +17,7 @@ test("plugin manifests agree with package.json", async () => {
     assert.equal(m.name, pkg.name);
     assert.equal(m.version, pkg.version);
   }
+  assert.match(await readFile(join(root, "RELEASE.md"), "utf8"), new RegExp(`^LinkToClimb Team · v${pkg.version}\\n`));
   assert.equal(market.plugins[0].source, "./");
   assert.equal(codex.skills, "./skills/");
   assert.ok(existsSync(join(root, "skills", pkg.name, "SKILL.md")));

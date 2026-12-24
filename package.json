@@ -1,6 +1,6 @@
 {
   "name": "linktoclimb-seo",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "author": "LinkToClimb Team",
   "private": true,
   "description": "SEO toolkit for AI agents with standalone audits and an optional multi-site backlink exchange",

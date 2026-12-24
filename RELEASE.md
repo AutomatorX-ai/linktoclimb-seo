@@ -1,27 +1,27 @@
-LinkToClimb Team · v0.5.0
+LinkToClimb Team · v0.6.0
 
-New standalone skill ID: `linktoclimb-seo`. Sites keep local history in `.linktoclimb/`. A new server requires separate authorization. The old repository is unchanged.
-
-Start with a choice: complete SEO optimization, free backlinks, or both.
-
-- Approve an SEO plan once and let the agent implement and verify the agreed fixes. New findings come back as one follow-up.
-- Automatic SEO protection before URL changes, removals and redesigns, a pre-deployment redesign comparison and a live check after each approved deployment.
-- Local SEO history in your repository under `.linktoclimb/`, weekly insights when you return and a content roadmap per site.
-- Writing in your site's voice, with an editable brand profile that learns lasting preferences.
-- Client reports as interactive HTML or print-ready PDF, with optional agency branding.
-- One optional backlink offer after optimization work. It is skipped for SEO-only and audit-only requests.
-- Competitor research on request and Search Console through an authorized connector or exported CSV files.
+Clearer link suggestions, and a next step when nothing fits.
 
 For the backlink exchange:
 
-- Register a site with one confirmation; no DNS or file proof unless the server asks for it.
-- Up to three ranked opportunities, existing articles first, each checked automatically for an existing link.
-- Reserve as soon as you pick an opportunity, draft locally, and approve publication separately.
-- Restore missing links, or move one to another article if the original was deleted.
-- Choose which websites each agent connection may use.
+- Each suggestion explains what your readers gain, where the link belongs and which searches support it. Ideas without search data are labeled as potential searches.
+- When no request matches your topics, your agent can check requests outside your usual topic or from the pool below. It tells you which is which, and you decide.
+- When LinkToClimb offers free credit, your agent asks before claiming it. It then suggests as many pages as the credit covers, drafts the requests and submits them after one approval.
+- New articles are checked again on their live address before they are submitted.
+- Prices and top-ups are mentioned only while buying is turned on.
 
-Compensated followed links can carry search penalties. Review each placement before participating.
-SEO workflows work without a LinkToClimb account.
+For SEO:
+
+- An optional check of your `llms.txt` file against the public pages you choose. Not having the file is never counted as a problem.
+
+Setup:
+
+- Paste one prompt to install the skill and start an audit. The install command now covers all your projects.
+
+Update with `npx skills update linktoclimb-seo -g`, then start a new session. Leave out `-g` if you installed it in one project.
+
+Free credit is not always available, and a request does not guarantee a backlink. Compensated followed links can carry
+search penalties. Review each placement before participating. SEO workflows work without a LinkToClimb account.
 
 The release ZIP is the standalone skill: it contains the skill folder with its scripts and references, not client
 plugin manifests or Claude Code slash commands. For a client plugin or a manual install, follow the setup guides
