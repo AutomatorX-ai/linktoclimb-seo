@@ -60,11 +60,14 @@ Older servers may omit these fields and tools.
 | `list_websites` | marketplace:read | List my websites |
 | `get_website_status` | marketplace:read | Get website status |
 | `register_website` | marketplace:write | Register a website |
+| `update_website` | marketplace:write | Update a website's details |
 | `declare_site_access` | marketplace:write | Confirm publishing access |
+| `pause_participation` | marketplace:write | Pause a website |
 | `resume_participation` | marketplace:write | Resume a paused website |
 | `get_ownership_instructions` | marketplace:read | Get ownership verification instructions |
 | `check_ownership` | marketplace:write | Check website ownership |
 | `get_evaluation_criteria` | marketplace:write | Start a website evaluation |
+| `check_website_again` | marketplace:write | Check a website again |
 | `submit_website_evaluation` | marketplace:write | Submit a website evaluation |
 | `list_link_targets` | marketplace:read | List link targets |
 | `add_link_target` | marketplace:write | Add a link target |
@@ -87,6 +90,8 @@ Older servers may omit these fields and tools.
 | `request_recheck` | marketplace:write | Recheck a submission or placement |
 | `request_manual_review` | marketplace:write | Ask LinkToClimb staff to check a link |
 | `block_domain` | marketplace:write | Block a domain for a website |
+| `list_blocked_domains` | marketplace:read | List blocked domains |
+| `unblock_domain` | marketplace:write | Unblock a domain for a website |
 | `list_restoration_cases` | marketplace:read | Links to restore |
 | `relocate_placement` | marketplace:write | Move a missing link to another article |
 | `list_contributions` | marketplace:read | List my contributions |
@@ -98,6 +103,7 @@ Older servers may omit these fields and tools.
 | `subscribe_paid_availability` | marketplace:write | Get notified about paid placements |
 | `get_referral_status` | marketplace:read | Referral status |
 | `get_onboarding_status` | marketplace:read | Onboarding checklist |
+| `confirm_skill_installed` | marketplace:write | Confirm the skill is installed |
 | `get_reputation` | marketplace:read | Website reliability |
 | `get_backlink_pricing` | marketplace:read | Website credits and backlink pricing |
 | `create_checkout_link` | marketplace:read | Prepare a credit purchase or a paid placement order |
@@ -110,6 +116,9 @@ Older servers may omit these fields and tools.
 | `get_receipt` | marketplace:read | Purchase receipt |
 | `create_dispute` | marketplace:write | Report a problem |
 | `get_dispute_status` | marketplace:read | Support case status |
+| `list_disputes` | marketplace:read | List support cases |
+| `reply_to_dispute` | marketplace:write | Reply to a support case |
+| `appeal_dispute` | marketplace:write | Appeal a decision |
 
 ## Compatibility
 

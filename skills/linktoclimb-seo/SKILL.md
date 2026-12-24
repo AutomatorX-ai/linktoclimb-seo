@@ -41,12 +41,12 @@ Let the user decide whether to participate. Never promise a placement or ranking
 1. **Connect or resume.** If LinkToClimb tools are unavailable, check whether the dashboard offers the new endpoint. If unavailable or unconfirmed, stop exchange setup and offer standalone SEO. Once available, use
    the client's documented settings to add `https://mcp.linktoclimb.com/mcp` as a remote Streamable HTTP
    server and approve OAuth in the browser, where the user chooses which websites the connection may use.
-   If the client cannot complete remote OAuth, offer the dashboard for available exchange tasks or another
-   client with the required support. Standalone SEO remains available. Keep all credentials and codes in the browser. If access is
+   If the client cannot complete remote OAuth, offer the dashboard at `https://app.linktoclimb.com`, where members can earn and
+   request backlinks without an agent, or another client with the required support. Standalone SEO remains available. Keep all credentials and codes in the browser. If access is
    restricted, explain the blocker and stop there. With an authorized connection, check `get_account` and
    `get_marketplace_rules`. Use `get_onboarding_status` and `list_websites` to resume without duplicating setup.
-2. **Choose the site.** Use the site the user named, or ask if ambiguous. For a new site, show the domain and
-   language and explain that registering confirms they own it or may publish on it; one yes is enough. Follow
+2. **Choose the site.** Use the site the user named, or ask if ambiguous. For a new site, show the domain
+   and explain that registering confirms they own it or may publish on it; one yes is enough. Follow
    `get_website_status` and its latest `next_action`. Request proof only for `verify_ownership`. For
    `submit_website_evaluation`, fetch `get_evaluation_criteria`, show the evidence and submit it after approval.
    LinkToClimb assigns the tier.
