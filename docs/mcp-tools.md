@@ -45,7 +45,8 @@ tools answer `buying_off` without a link. Earning credits, existing orders, rece
 - Requests from the pool directly below, marked `from_lower_pool`. `reward` shows what the website earns. Reserve
   with `lower_pool_approved: true` after the publisher agrees.
 - `free_credit` or `reserved_credit`, when the website may claim credit. Call `claim_free_credit` only after the
-  member says yes.
+  member says yes. `requests` shows how many backlink requests the credit pays for. After a claim, suggest that many
+  target pages and submit them after one approval.
 
 Older servers may omit these fields and tools.
 

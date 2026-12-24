@@ -224,12 +224,31 @@ These are optional suggestions. Every one must make sense to the publisher's rea
 
 - `review_other_topics`: show those requests first and check each one against the site. Report no fit only for
   requests you checked, never to get credit instead of work that fits.
-- `offer`: say how much credit it is and when it expires. Call `claim_free_credit` only after the user says yes.
+- `offer`: say how much credit it is, how many backlink requests it pays for (`requests`) and when it expires. Call
+  `claim_free_credit` only after the user says yes, then [use the credit](#use-the-free-credit).
+- `claimed`: part or all of an earlier claim is unused. `amount` and `requests` show what is left. Say so and help the
+  user use it.
 - `wait`, `restricted` or `limit_reached`: relay the message. Never promise credit or say when requests will arrive.
 
 `reserved_credit` is set aside for the site until the date shown. Kind `credit` can be claimed with
 `claim_free_credit` even when requests are listed. Kind `bonus` is added after the first link is verified, if the
 user reserves a request by that date.
+
+#### Use the free credit
+
+Continue straight after a successful claim. Take `requests` from the claim result, because it can be lower than the
+offer. If the field is missing, the credit pays for one request.
+
+1. Study the user's website. Check `list_link_targets` and existing `list_requests`, then suggest as many different
+   target pages as `requests` says. Give a short reason for each: who the page helps and why a link would help it. If
+   fewer pages are worth promoting, say so and suggest only those.
+2. Follow [Request a placement](#request-a-placement) for each page: check that it is live and indexable, draft the
+   brief and refresh the quote.
+3. Show the pages, full briefs and total cost together. One approval can cover all of them. Then add any new targets
+   and submit with `create_backlink_requests`, or `create_backlink_request` for a single page.
+4. Report each created or failed request, any credit left and its expiry date. The user can use the rest later.
+
+Submitting a request does not guarantee a backlink. Never say when one will arrive.
 
 ### Checks after monitoring expires
 
