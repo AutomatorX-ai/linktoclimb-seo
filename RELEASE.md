@@ -1,22 +1,22 @@
-LinkToClimb Team · v0.6.0
+LinkToClimb Team · v0.7.0
 
-Clearer link suggestions, and a next step when nothing fits.
+Manage more of LinkToClimb from your agent, and add a website with just its address.
 
 For the backlink exchange:
 
-- Each suggestion explains what your readers gain, where the link belongs and which searches support it. Ideas without search data are labeled as potential searches.
-- When no request matches your topics, your agent can check requests outside your usual topic or from the pool below. It tells you which is which, and you decide.
-- When LinkToClimb offers free credit, your agent asks before claiming it. It then suggests as many pages as the credit covers, drafts the requests and submits them after one approval.
-- New articles are checked again on their live address before they are submitted.
-- Prices and top-ups are mentioned only while buying is turned on.
+- Adding a website takes only its address. LinkToClimb detects the language, and you can change it.
+- When a website isn't accepted yet, your agent explains what to fix and starts a new check once the fixes are live.
+- After you fix a page you want to promote, your agent can have it checked again. You no longer need to remove it and add it back.
+- Your agent can edit a website's details, pause it, and show or remove the domains it blocks.
+- Your agent can list your support cases, send your replies and appeal a decision. You see the text first.
 
-For SEO:
+Dashboard:
 
-- An optional check of your `llms.txt` file against the public pages you choose. Not having the file is never counted as a problem.
+- You can also earn credits and request backlinks in the dashboard without an agent. Requests outside your usual topic still need one, because it finds an article idea that suits your readers.
 
-Setup:
+Corrected:
 
-- Paste one prompt to install the skill and start an audit. The install command now covers all your projects.
+- Blocking a domain for every website in your account is done in the dashboard. The skill said your agent could do it.
 
 Update with `npx skills update linktoclimb-seo -g`, then start a new session. Leave out `-g` if you installed it in one project.
 

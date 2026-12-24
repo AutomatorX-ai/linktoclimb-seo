@@ -26,6 +26,11 @@ follow each next action through assessment. External DNS or CMS changes may requ
 Inspect live tool schemas first. If an action is unavailable on an older server, explain what needs
 updating. Never invent a tool result, silently skip a required step or send unsupported fields.
 
+The skill is optional for members. In the dashboard at `https://app.linktoclimb.com` they can also add a website,
+reserve requests on their usual or related topics, publish, request backlinks and follow their links. Requests outside
+the usual topic need an agent. Mention the dashboard when a member prefers to do a step there. If the checklist shows
+the skill as not installed, ask the member, and call `confirm_skill_installed` only after they say it is.
+
 ## Tools and flow
 
 | Step | Tool | Notes |
@@ -34,11 +39,13 @@ updating. Never invent a tool result, silently skip a required step or send unsu
 | Rules | `get_marketplace_rules` | Tiers, credit amounts, prices |
 | Taxonomy | `list_niches` | Stable niche IDs |
 | Sites | `list_websites`, `get_website_status` | Always confirm which site the user means when there are several |
-| Register | `register_website` | Show the URL, name and language and explain that registering confirms the user owns the site or has permission to publish on it. One yes is the confirmation: then set `authorised_to_publish` to true, with no separate permission question. Never infer permission from repository access. For several sites, list every domain covered. Registering does not authorize reserving or publishing. The unit is the registrable domain; subdomains belong to it. Shared-platform subdomains (blogspot, substack…) aren't eligible. No DNS or file proof is needed unless the next action is `verify_ownership` |
+| Register | `register_website` | Only the address is needed. Show it and explain that registering confirms the user owns the site or has permission to publish on it. One yes is the confirmation: then set `authorised_to_publish` to true, with no separate permission question. Never infer permission from repository access. For several sites, list every domain covered. Registering does not authorize reserving or publishing. The unit is the registrable domain; subdomains belong to it. Shared-platform subdomains (blogspot, substack…) aren't eligible. No DNS or file proof is needed unless the next action is `verify_ownership`. LinkToClimb detects the language, so do not ask for it. Send `language` only when the member states it |
 | Ownership | `get_ownership_instructions`, `check_ownership` | Only for `verify_ownership`. Offer DNS TXT, an HTML file or a meta tag. Get approval before editing anything. Never ask for credentials |
 | Assessment | `get_evaluation_criteria` | Returns an `evaluation_id`, instructions, the taxonomy and the exact JSON schema. It expires |
 | | `submit_website_evaluation` | Follow the instructions exactly. Evidence URLs must be pages on the site. Show the user what you will submit first. Extra fields (scores, Domain Rating, tier) are rejected |
 | Status | `get_website_status` | `next_action` tells you what comes next |
+| Edit | `update_website` | Name, language, description, content restrictions and anchor suggestions. Send only what the member asked to change |
+| Pause | `pause_participation` | Only when the member asks. Work under way and published links carry on. `resume_participation` undoes it |
 
 Many responses include a `next_action`. Errors have a stable `code`, a `message` and often a `next_action`; relay
 them to the user in plain words.
@@ -55,6 +62,7 @@ establish access. Older servers may omit `access_allowed` and still return a usa
 | `verify_ownership` | Offer the ownership methods above. Run `check_ownership` after the user places the token, then refresh status. If proof fails, report the reason and wait for a correction. |
 | `declare_site_access` | Ask for explicit publishing authority on this domain. After confirmation call `declare_site_access` with `authorised_to_publish: true` and refresh status. Avoid registering a duplicate. |
 | `submit_website_evaluation` | Fetch criteria and prepare evidence directly. Skip ownership instructions and token checks even if `ownership` is pending. |
+| `fix_and_check_again` | Explain each item in `problems` and offer to fix it. Once the member confirms the fixes are live, call `check_website_again`. |
 | `wait_for_assessment` or `wait_for_admin_review` | Report the pending assessment or review and wait. Do not resubmit. |
 | `resume_participation` | Explain that participation is paused. After explicit approval call `resume_participation` with `confirmed: true` and refresh status. |
 | No action | Check assessment, participation and eligibility for the requested operation. Never start verification just because proof is absent. |
@@ -312,6 +320,8 @@ existing deadline. Cases end without a charge if protection ends first.
    the spend.
    Before quoting, run `page-audit.mjs` on the target page. If it is not a 200, is noindex or points its canonical
    elsewhere, say so first and offer to fix it with the SEO workflows, because credits spent on it are wasted.
+   When a saved target failed its check, fix the page first, then call `update_link_target` with the same address to
+   check it again. Use `remove_link_target` only when the member no longer wants to promote the page.
 2. Draft the editorial brief above. Refresh the selected target’s quote. Quote the available balance, `rates.spend`, public tier, target and brief. Explain the
    hold, settlement and cancellation terms. If short, offer earning options. Prepare a checkout link only when
    requested. The user completes payment in the browser.
@@ -321,16 +331,24 @@ existing deadline. Cases end without a charge if protection ends first.
    For several approved requests at once, use `create_backlink_requests` (up to 25) with an `expected_spend`
    and `idempotency_key` per item, and report each created or failed item.
    To keep specific publishers away from one request, pass their domains in `excluded_domains`. To exclude a
-   domain from every future match for this site, use `block_domain` with the `website_id`; account-wide blocking
-   needs `scope: "account"` and an explicit request.
+   domain from every future match for this site, use `block_domain` with the `website_id`. `list_blocked_domains`
+   shows the blocks and `unblock_domain` removes one of this site's own. Blocks for every website in the account are
+   managed in the dashboard.
 4. Track with `list_requests`, `list_received_backlinks` and `get_placement`. Ask before `cancel_request` or
    `create_dispute`. Report verified results without promising ranking or traffic gains.
+5. Follow support cases with `list_disputes` and `get_dispute_status`. Show the member the exact text before
+   `reply_to_dispute`, because the other party can read it. A decision can be appealed once with `appeal_dispute`:
+   ask first and send the member's own reason.
+
+Other questions have their own tools: `get_reputation` for a site's reputation, `get_referral_status` for referrals,
+`list_assignments` for paid placements assigned to the member's sites, and `unsubscribe_opportunities` to stop
+opportunity alerts.
 
 ## Website access for this connection
 
 Each agent connection is allowed to use either selected websites or all current and future websites, as the
 member chose at consent. `website_not_authorized` means the website is outside this connection's selection: tell
-the member to change it in Settings → Connected AI agents, and do not try another route. A site registered under
+the member to change it on the AI Agents page in the dashboard, and do not try another route. A site registered under
 a selection returns `agent_access_note` and stays unavailable until the member adds it.
 
 ## Paid alternatives
