@@ -91,7 +91,7 @@ Older servers may omit these fields and tools.
 | `request_manual_review` | marketplace:write | Ask LinkToClimb staff to check a link |
 | `block_domain` | marketplace:write | Block a domain for a website or account |
 | `list_blocked_domains` | marketplace:read | List blocked domains |
-| `unblock_domain` | marketplace:write | Unblock a domain for a website |
+| `unblock_domain` | marketplace:write | Unblock a domain for a website or account |
 | `list_restoration_cases` | marketplace:read | Links to restore |
 | `relocate_placement` | marketplace:write | Move a missing link to another article |
 | `list_contributions` | marketplace:read | List my contributions |

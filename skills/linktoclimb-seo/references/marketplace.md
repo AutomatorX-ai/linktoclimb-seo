@@ -207,8 +207,8 @@ classification accurate. Avoid duplicate requests and never cancel or reissue a 
    same HTTP, indexability and canonical checks as for existing pages. Resolve failures before submission.
    Submit the live URL with `submit_placement`, check `get_submission`, and report pending
    or review states accurately. `article_not_checked` means the article was never checked before editing: the
-   reservation stays open, so offer a checked article or a new URL. `link_already_present` means the link existed
-   before. After verification check `list_contributions` and `get_credits`. Use `request_recheck` for a corrected
+   reservation stays open, so offer a checked article or a new URL. `link_already_present` means every check
+   found the link, so it isn't new. Checking again after adding the link does not undo an earlier check without it. After verification check `list_contributions` and `get_credits`. Use `request_recheck` for a corrected
    link. When `can_request_review` is true, first help the user check the article. If they say the link is live, offer
    `request_manual_review`; never confirm on their behalf.
 
@@ -339,8 +339,9 @@ existing deadline. Cases end without a charge if protection ends first.
    the agent connection is restricted, explain that limitation and direct the member to account settings →
    Blocked domains in the dashboard. If the member is restricted, ask an authorized account Owner or Admin
    instead. Never silently substitute a website-only block for an account-wide request.
-   `list_blocked_domains` shows a site's own and account-wide blocks. `unblock_domain` removes only the site's
-   own: an agent cannot remove an account-wide block (`account_block`), so the member removes it in the dashboard.
+   `list_blocked_domains` shows a site's own and account-wide blocks. `unblock_domain` removes the site's own by
+   default. `account_block` means the block covers the whole account: lift it with `scope: "account"` only after the
+   member confirms it for **all current and future websites**. The same access rules apply. Report any block that remains.
 4. Track with `list_requests`, `list_received_backlinks` and `get_placement`. Ask before `cancel_request` or
    `create_dispute`. Report verified results without promising ranking or traffic gains.
 5. Follow support cases with `list_disputes` and `get_dispute_status`. Show the member the exact text before

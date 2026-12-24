@@ -8,7 +8,7 @@ For the backlink exchange:
 - When a website isn't accepted yet, your agent explains what to fix and starts a new check once the fixes are live.
 - After you fix a page you want to promote, your agent can have it checked again. You no longer need to remove it and add it back.
 - Your agent can edit a website's details and pause it.
-- Your agent can block a domain for one website or, when you ask and have access to all websites, for your whole account. It can show blocked domains and remove a website's own block. Account-wide blocks are removed in the dashboard.
+- Your agent can block a domain for one website or, when you ask and have access to all websites, for your whole account. It can show blocked domains and remove a block again.
 - Your agent can list your support cases, send your replies and appeal a decision. You see the text first.
 
 Dashboard:
