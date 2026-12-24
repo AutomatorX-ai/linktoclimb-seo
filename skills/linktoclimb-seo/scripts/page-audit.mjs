@@ -13,7 +13,7 @@ import { lookup } from "node:dns";
 import { get as httpGet } from "node:http";
 import { get as httpsGet } from "node:https";
 import { isIP } from "node:net";
-import { fileURLToPath } from "node:url";
+import { isCliEntry } from "./cli-entry.mjs";
 
 const MAX_BYTES = 3_000_000;
 
@@ -250,7 +250,7 @@ async function main() {
   for (const line of facts.outline.slice(0, 40)) console.log(`  ${line}`);
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+if (isCliEntry(import.meta.url)) {
   main().catch((e) => {
     console.error(`error: ${e.message}`);
     process.exit(1);

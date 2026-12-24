@@ -5,7 +5,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { isCliEntry } from "./cli-entry.mjs";
 
 const HEX = /^#[0-9a-f]{6}$/i;
 const esc = (v) =>
@@ -143,7 +143,7 @@ async function main(argv) {
   console.log(JSON.stringify(out, null, 2));
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url))
+if (isCliEntry(import.meta.url))
   main(process.argv.slice(2)).catch((e) => {
     console.error(e.message);
     process.exit(1);
