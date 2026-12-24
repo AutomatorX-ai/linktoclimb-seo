@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Local, two-period Google Search Console exports. No network or third-party modules.
 import { readFile } from "node:fs/promises";
-import { fileURLToPath } from "node:url";
+import { isCliEntry } from "./cli-entry.mjs";
 
 function parseCSV(text) {
   const rows = [];
@@ -161,7 +161,7 @@ async function main(args) {
   const result = trends(...(await Promise.all(files.map((f) => readFile(f, "utf8")))));
   console.log(args.includes("--json") ? JSON.stringify(result, null, 2) : render(result));
 }
-if (process.argv[1] === fileURLToPath(import.meta.url))
+if (isCliEntry(import.meta.url))
   main(process.argv.slice(2)).catch((e) => {
     console.error(e.message);
     process.exitCode = 1;

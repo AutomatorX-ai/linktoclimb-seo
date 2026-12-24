@@ -8,7 +8,7 @@
 import { existsSync } from "node:fs";
 import { appendFile, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { join, relative, resolve, sep } from "node:path";
-import { fileURLToPath } from "node:url";
+import { isCliEntry } from "./cli-entry.mjs";
 import { compare, comparisonKey } from "./site-audit.mjs";
 
 const DOMAIN = /^(?=.{1,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/;
@@ -208,7 +208,7 @@ async function main(argv) {
   )) process.exitCode = 2;
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url))
+if (isCliEntry(import.meta.url))
   main(process.argv.slice(2)).catch((e) => {
     console.error(e.message);
     process.exit(1);

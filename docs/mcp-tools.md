@@ -89,7 +89,7 @@ Older servers may omit these fields and tools.
 | `get_submission` | marketplace:read | Get submission status |
 | `request_recheck` | marketplace:write | Recheck a submission or placement |
 | `request_manual_review` | marketplace:write | Ask LinkToClimb staff to check a link |
-| `block_domain` | marketplace:write | Block a domain for a website |
+| `block_domain` | marketplace:write | Block a domain for a website or account |
 | `list_blocked_domains` | marketplace:read | List blocked domains |
 | `unblock_domain` | marketplace:write | Unblock a domain for a website |
 | `list_restoration_cases` | marketplace:read | Links to restore |

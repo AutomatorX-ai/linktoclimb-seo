@@ -155,3 +155,21 @@ test("free credit guidance continues from the claim to approved requests", async
   // Amounts change on the server, so the skill never states them.
   assert.doesNotMatch(free, /\d+ credits/);
 });
+
+test("account-wide blocks and website rechecks follow the live tool capabilities", async () => {
+  const guide = await readFile(join(root, "skills/linktoclimb-seo/references/marketplace.md"), "utf8");
+  const inventory = await readFile(join(root, "docs/mcp-tools.md"), "utf8");
+  assert.match(inventory, /\| `check_website_again` \| marketplace:write \| Check a website again \|/);
+  const recheck = guide.split("\n").find((line) => line.startsWith("| `fix_and_check_again` |"));
+  assert.ok(recheck);
+  for (const key of ["check_website_again", "website_id", "evidence_urls", "get_website_status"])
+    assert.ok(recheck.includes("`" + key + "`"), key);
+  assert.match(recheck, /confirm the fixes are live/);
+  assert.match(inventory, /\| `block_domain` \| marketplace:write \| Block a domain for a website or account \|/);
+  const blocks = guide.slice(guide.indexOf("To keep specific publishers"), guide.indexOf("4. Track with"));
+  assert.match(blocks, /all current and future websites/);
+  assert.match(blocks, /live tool schema supports `scope: "account"`/);
+  assert.match(blocks, /Verify the returned `scope`/);
+  assert.match(blocks, /Never silently substitute a website-only block/);
+  assert.match(blocks, /agent cannot remove an account-wide block \(`account_block`\)/);
+});

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { readFile } from "node:fs/promises";
-import { fileURLToPath } from "node:url";
+import { isCliEntry } from "./cli-entry.mjs";
 import { auditHtml, loadPublic } from "./page-audit.mjs";
 
 import { auditIndex, sourceBody } from "./llms-index.mjs";
@@ -473,7 +473,7 @@ async function main(args) {
   const baselineUnavailable = result.comparison?.robots_unverified_origins.some((r) => r.baseline_state === "unavailable");
   if (result.pages.some((p) => p.error) || result.robots_unavailable.length || baselineUnavailable || result.llms_index?.state === "unverified") process.exitCode = 2;
 }
-if (process.argv[1] === fileURLToPath(import.meta.url))
+if (isCliEntry(import.meta.url))
   main(process.argv.slice(2)).catch((e) => {
     console.error(e.message);
     process.exitCode = 1;

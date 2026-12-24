@@ -62,7 +62,7 @@ establish access. Older servers may omit `access_allowed` and still return a usa
 | `verify_ownership` | Offer the ownership methods above. Run `check_ownership` after the user places the token, then refresh status. If proof fails, report the reason and wait for a correction. |
 | `declare_site_access` | Ask for explicit publishing authority on this domain. After confirmation call `declare_site_access` with `authorised_to_publish: true` and refresh status. Avoid registering a duplicate. |
 | `submit_website_evaluation` | Fetch criteria and prepare evidence directly. Skip ownership instructions and token checks even if `ownership` is pending. |
-| `fix_and_check_again` | Explain each item in `problems` and offer to fix it. Once the member confirms the fixes are live, call `check_website_again`. |
+| `fix_and_check_again` | Explain each item in `problems` and offer to fix it. Ask the member to confirm the fixes are live, then call `check_website_again` with `website_id` and optionally 1–3 other page URLs on that website (`evidence_urls`). Wait a minute, then refresh `get_website_status`. If the tool is unavailable on an older server, use the dashboard; respect any check cooldown. |
 | `wait_for_assessment` or `wait_for_admin_review` | Report the pending assessment or review and wait. Do not resubmit. |
 | `resume_participation` | Explain that participation is paused. After explicit approval call `resume_participation` with `confirmed: true` and refresh status. |
 | No action | Check assessment, participation and eligibility for the requested operation. Never start verification just because proof is absent. |
@@ -331,9 +331,16 @@ existing deadline. Cases end without a charge if protection ends first.
    For several approved requests at once, use `create_backlink_requests` (up to 25) with an `expected_spend`
    and `idempotency_key` per item, and report each created or failed item.
    To keep specific publishers away from one request, pass their domains in `excluded_domains`. To exclude a
-   domain from every future match for this site, use `block_domain` with the `website_id`. `list_blocked_domains`
-   shows the blocks and `unblock_domain` removes one of this site's own. Blocks for every website in the account are
-   managed in the dashboard.
+   domain from every future match for this site, use `block_domain` with `website_id` (default `scope: "website"`).
+   For an account-wide block, confirm the member wants the exclusion on **all current and future websites** in
+   this account. Check that the live tool schema supports `scope: "account"` before calling it. Both the member
+   and the connection need access to all websites. Pass `scope: "account"` explicitly; a website ID is optional.
+   Verify the returned `scope` before reporting success. If the tool does not support account scope, or only
+   the agent connection is restricted, explain that limitation and direct the member to account settings →
+   Blocked domains in the dashboard. If the member is restricted, ask an authorized account Owner or Admin
+   instead. Never silently substitute a website-only block for an account-wide request.
+   `list_blocked_domains` shows a site's own and account-wide blocks. `unblock_domain` removes only the site's
+   own: an agent cannot remove an account-wide block (`account_block`), so the member removes it in the dashboard.
 4. Track with `list_requests`, `list_received_backlinks` and `get_placement`. Ask before `cancel_request` or
    `create_dispute`. Report verified results without promising ranking or traffic gains.
 5. Follow support cases with `list_disputes` and `get_dispute_status`. Show the member the exact text before

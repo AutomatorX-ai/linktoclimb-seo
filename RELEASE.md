@@ -7,7 +7,8 @@ For the backlink exchange:
 - Adding a website takes only its address. LinkToClimb detects the language, and you can change it.
 - When a website isn't accepted yet, your agent explains what to fix and starts a new check once the fixes are live.
 - After you fix a page you want to promote, your agent can have it checked again. You no longer need to remove it and add it back.
-- Your agent can edit a website's details, pause it, and show or remove the domains it blocks.
+- Your agent can edit a website's details and pause it.
+- Your agent can block a domain for one website or, when you ask and have access to all websites, for your whole account. It can show blocked domains and remove a website's own block. Account-wide blocks are removed in the dashboard.
 - Your agent can list your support cases, send your replies and appeal a decision. You see the text first.
 
 Dashboard:
@@ -16,7 +17,7 @@ Dashboard:
 
 Corrected:
 
-- Blocking a domain for every website in your account is done in the dashboard. The skill said your agent could do it.
+- The skill's command line tools now run when the skill is installed through a linked folder (a symlink). Before, they could exit without doing anything.
 
 Update with `npx skills update linktoclimb-seo -g`, then start a new session. Leave out `-g` if you installed it in one project.
 
