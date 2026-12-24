@@ -142,3 +142,16 @@ test("publisher guidance distinguishes live pages, planned URLs and unverified s
     assert.ok(review.includes(term), term);
   }
 });
+
+test("free credit guidance continues from the claim to approved requests", async () => {
+  const guide = await readFile(join(root, "skills/linktoclimb-seo/references/marketplace.md"), "utf8");
+  const free = guide.split("### When nothing suitable is open")[1].split("\n### ")[0];
+  assert.match(free, /`claim_free_credit` only after the user says yes/);
+  assert.match(free, /`claimed`/);
+  assert.match(free, /as many different\s+target pages as `requests` says/);
+  assert.match(free, /field is missing, the credit pays for one request/);
+  assert.match(free, /One approval can cover all[\s\S]*`create_backlink_requests`/);
+  assert.match(free, /does not guarantee a backlink/);
+  // Amounts change on the server, so the skill never states them.
+  assert.doesNotMatch(free, /\d+ credits/);
+});

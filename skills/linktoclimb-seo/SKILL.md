@@ -66,6 +66,7 @@ Let the user decide whether to participate. Never promise a placement or ranking
      live URL and confirm verification before reporting credits.
    - **Request a backlink.** When the site can afford it, suggest pages worth promoting. Draft an editable brief,
      show it with the live cost and hold terms, and submit only after approval of the request and spend.
+     After a free credit claim, suggest as many pages as the credit pays for, as the marketplace guide describes.
    - **Track progress.** Check the relevant request, submission or placement and explain the next action.
 
 Use live rules for rates and prices. Get separate approval for publishing, credit holds and purchases. Confirm
