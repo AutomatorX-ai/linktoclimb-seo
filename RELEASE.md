@@ -5,6 +5,7 @@ Manage more of LinkToClimb from your agent, and add a website with just its addr
 For the backlink exchange:
 
 - Adding a website takes only its address. LinkToClimb detects the language, and you can change it.
+- When you send a website for approval, LinkToClimb checks the main topic your agent chose. If it sees another one, your agent asks you which is right.
 - When a website isn't accepted yet, your agent explains what to fix and starts a new check once the fixes are live.
 - After you fix a page you want to promote, your agent can have it checked again. You no longer need to remove it and add it back.
 - Your agent can edit a website's details and pause it.
