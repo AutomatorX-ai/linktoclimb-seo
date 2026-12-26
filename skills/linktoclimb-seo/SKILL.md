@@ -45,8 +45,9 @@ Let the user decide whether to participate. Never promise a placement or ranking
    request backlinks without an agent, or another client with the required support. Standalone SEO remains available. Keep all credentials and codes in the browser. If access is
    restricted, explain the blocker and stop there. With an authorized connection, check `get_account` and
    `get_marketplace_rules`. Use `get_onboarding_status` and `list_websites` to resume without duplicating setup.
-2. **Choose the site.** Use the site the user named, or ask if ambiguous. For a new site, show the domain
-   and explain that registering confirms they own it or may publish on it; one yes is enough. Follow
+2. **Choose the site.** Use the site the user named, or ask if ambiguous. For a new site, show the domain,
+   then ask: "Do you own this site, or have permission to publish on it? If you say yes, I will register
+   it and record that declaration." A yes to that question is enough. Follow
    `get_website_status` and its latest `next_action`. Request proof only for `verify_ownership`. For
    `submit_website_evaluation`, fetch `get_evaluation_criteria`, show the evidence and submit it after approval.
    LinkToClimb assigns the tier.
