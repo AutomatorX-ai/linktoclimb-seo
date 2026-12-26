@@ -6,7 +6,7 @@
     {
       "name": "linktoclimb-seo",
       "source": "./",
-      "version": "0.7.0",
+      "version": "0.7.1",
       "description": "SEO audits, redesign protection, local history and client reports. No account needed.",
       "category": "marketing",
       "keywords": ["seo", "audit", "redesign", "client-report"]

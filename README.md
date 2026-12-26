@@ -63,8 +63,8 @@ The LinkToClimb exchange uses followed links. Compensated links carry
 [search policy risks](https://developers.google.com/search/docs/essentials/spam-policies#link-spam),
 including ignored links or penalties. Review each placement before deciding to participate.
 
-Registering a site takes one confirmation that you own it or may publish on it. No DNS record, file or meta tag
-is needed unless the server's [site verification policy](skills/linktoclimb-seo/references/marketplace.md#follow-the-selected-sites-access-policy)
+Before registering a site, the agent asks whether you own it or have permission to publish on it, and one yes is
+enough. No DNS record, file or meta tag is needed unless the server's [site verification policy](skills/linktoclimb-seo/references/marketplace.md#follow-the-selected-sites-access-policy)
 asks for proof. When you connect, you choose which websites the agent may use: selected sites, or all current and
 future ones. You can change this later in the dashboard.
 
