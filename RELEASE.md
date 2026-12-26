@@ -1,9 +1,9 @@
-LinkToClimb Team · v0.7.1
+LinkToClimb Team · v0.7.2
 
-A clearer question before your agent adds a website.
+Your agent now explains the reservation limits.
 
-- Before adding a website to the backlink exchange, your agent now asks: “Do you own this site, or have permission to publish on it?” Your yes adds the website and records that declaration. It is still one question.
-- Asking to add a website does not count as that yes. When you add several websites, the one question lists them all.
+- Before releasing a reservation, your agent tells you that the same website cannot reserve that request again for a while (30 days by default). The same applies when a reservation expires without a submitted link.
+- Your agent checks how many more reservations the website can hold before it reserves (three at a time by default, counting those without a submitted link).
 
 Nothing else changes.
 

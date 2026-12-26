@@ -194,8 +194,16 @@ classification accurate. Avoid duplicate requests and never cancel or reissue a 
    placements, pass `cross_niche` with the returned topics, the approved `article_angle` (20–500 characters), the
    `reason` it helps the publisher's readers when the live schema has that field, and `publisher_approved: true`.
    Keep that angle when drafting. For a `from_lower_pool` request, send `lower_pool_approved: true` only after the
-   user agrees to take it. Report the deadline. Ask before
-   `release_reservation` if plans change.
+   user agrees to take it. Report the deadline.
+
+   **Reservation limits.** A website may hold only a few reservations without a submitted link. When
+   `find_opportunities` returns `reservation_rules`, read `hold_limit` and `holding`, and reserve no more than the
+   difference. If no place is left, say so and offer to finish or release one first.
+
+   **Releasing.** Ask before `release_reservation` if plans change, and say what it costs: this website cannot
+   reserve that request again for `repeat_block_days` days (from `list_reservations` or `reservation_rules`). The
+   same happens when a reservation expires without a submitted link. Take both numbers from the results, never
+   from memory.
 6. **Draft locally.** A confirmed reservation authorizes drafting the edit in a writable repository without
    another prompt. Apply the site's [brand profile](brand-voice.md) and the `platform_guidance` returned with the
    reservation (also available from `get_editorial_standards`), then review the draft against those checks and fix
