@@ -1,0 +1,33 @@
+{
+  "title": "Garden Guides · SEO release review",
+  "site": "garden.example",
+  "date": "Offline demo",
+  "agency": { "colors": { "primary": "#0B3B2E", "accent": "#0F855F" } },
+  "summary": "The compost guide now tells search engines to leave it out of results. Confirm whether that was intentional before publishing. The guide also shares the homepage title and lost its link from the homepage.",
+  "findings": [
+    {
+      "priority": "First",
+      "area": "Indexing",
+      "url": "/compost",
+      "evidence": "The new robots tag says noindex.",
+      "recommendation": "Remove noindex if the guide should appear in search.",
+      "verify": "Check the robots tag in the rebuilt HTML."
+    },
+    {
+      "priority": "High",
+      "area": "Page title",
+      "url": "/compost",
+      "evidence": "Both pages use “Garden guides”.",
+      "recommendation": "Restore “Compost in a small garden”.",
+      "verify": "Compare both titles in the next audit."
+    },
+    {
+      "priority": "Medium",
+      "area": "Navigation",
+      "url": "/",
+      "evidence": "The homepage no longer links to the guide.",
+      "recommendation": "Link to the guide from the composting section.",
+      "verify": "Follow the link and check that it opens /compost."
+    }
+  ]
+}
