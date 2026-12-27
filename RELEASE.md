@@ -1,6 +1,8 @@
-LinkToClimb Team · v0.8.4
+LinkToClimb Team · v0.8.5
 
-See how to audit a live page and check a fix. The README pairs a Claude desktop mockup with real results from the LinkToClimb SEO page. Expand the instructions to run the same check. Run the offline demo to see the audit findings, then use the sample summary to generate an interactive client report.
+Follow a page audit from the first keystroke to the follow-up question. The README animation shows the skill checking the page and explains each finding as it appears. The Claude desktop interface is a mockup. The results come from our live SEO Skill page.
+
+Expand “Run the same audit” to repeat the check, or try the offline demo and generate a client report from the included summary.
 
 The new setup guide includes installation options, four illustrated examples and answers to common questions.
 
