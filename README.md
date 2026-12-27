@@ -18,32 +18,24 @@ Free to use with your agent. All 13 SEO modules work without a LinkToClimb accou
 
 [Codex](integrations/codex.md) · [Claude Code](integrations/claude.md) · [Other agents](integrations/other-agents.md) · [Try the demo](#try-the-offline-demo) · [Website](https://linktoclimb.com/seo-skill/)
 
-<img src="docs/screenshots/demo.gif" width="900" alt="In the Claude desktop app, Claude recommends removing noindex from the compost guide first, then explains how to check indexing in Search Console.">
+<img src="docs/screenshots/demo.gif" width="900" alt="The LinkToClimb SEO skill checks linktoclimb.com/seo-skill/ and finds an H3 immediately after the H1. A follow-up shows how to verify a fix.">
 
-*Real conversation in the Claude desktop app’s Code tab using sample audit results. [View the client report](docs/screenshots/report.png).*
+*Claude desktop mockup with results from a live [LinkToClimb SEO page audit](https://linktoclimb.com/seo-skill/).*
 
 </div>
 
 <details>
-<summary><b>Read the conversation and see how we checked the fixes</b></summary>
+<summary><b>Run the same audit</b></summary>
 
-We ran the [offline demo](#try-the-offline-demo) and shared the findings in chat. We edited a copy of [the redesigned pages](examples/after.json) locally and checked it against [the original pages](examples/before.json). The animation uses cropped app screenshots with the replies revealed line by line.
+From the repository root, run this command with Node.js 20 or later.
 
-**You**
+```bash
+node skills/linktoclimb-seo/scripts/page-audit.mjs https://linktoclimb.com/seo-skill/ --json
+```
 
-LinkToClimb SEO flagged a new noindex on /compost, a duplicate homepage title and a missing link to the guide. We want the guide in search. What should I fix first? Keep it to two sentences.
+On 27 December 2026, the page returned HTTP 200, its canonical URL matched the requested URL and all 12 images had an `alt` attribute. The `outline` field showed that “SEO review” was an H3 directly after the H1.
 
-**Claude**
-
-> Fix the noindex on /compost first, assuming that’s the guide, since it keeps the page out of Google results however good its links or titles are: check both the robots meta tag and the `X-Robots-Tag` header, remove it, then request indexing in Google Search Console. Next add the missing internal link to the guide, and leave the duplicate homepage title for last (if /compost isn’t the guide, check the guide itself for a noindex and start with the link).
-
-**You**
-
-I removed noindex, restored the title and linked to /compost again. LinkToClimb now shows zero new findings. Does that mean Google indexed it?
-
-**Claude**
-
-> No, zero findings only means LinkToClimb no longer sees those problems, not that Google has recrawled or indexed the page. In Google Search Console, run URL Inspection on `/compost`: “URL is on Google” means it’s indexed, and if it isn’t, use “Test live URL” to confirm it’s indexable, then “Request indexing”.
+If “SEO review” introduces a section, use an H2. If it labels a visual element, use styled text. Run the command again to check the heading order. Results can change as the page changes.
 
 </details>
 
