@@ -72,7 +72,7 @@ test("marketplace instructions use documented MCP tools", async () => {
   for (const file of ["SKILL.md", "references/marketplace.md"]) {
     const guide = await readFile(join(root, "skills/linktoclimb-seo", file), "utf8");
     for (const [, name] of guide.matchAll(/`((?:get|list|submit|register|create|check|add|cancel|request|find|reserve|release|subscribe)_\w+)`/g)) {
-      assert.ok(names.has(name), name);
+      if (name !== "request_id") assert.ok(names.has(name), name); // Input field, not a tool.
     }
   }
 });
@@ -133,7 +133,7 @@ test("onboarding covers standalone SEO and authenticated exchange separately", a
 test("publisher guidance distinguishes live pages, planned URLs and unverified search ideas", async () => {
   const guide = await readFile(join(root, "skills/linktoclimb-seo/references/marketplace.md"), "utf8");
   const earn = guide.split("## Earn credits")[1].split("\n## ")[0];
-  const [review, selected] = earn.split("5. **Reserve on selection");
+  const [review, selected] = earn.split("5. **Reserve after review");
   assert.match(review, /kind: "existing"[\s\S]*page-audit\.mjs[\s\S]*before reservation/);
   assert.match(review, /kind: "new"[\s\S]*Defer its live audit until publication/);
   assert.match(selected, /newly published article[\s\S]*page-audit\.mjs[\s\S]*submit_placement/);
@@ -195,4 +195,13 @@ test("setup permissions are separate and ownership stays in the dashboard", asyn
   assert.match(market, /settings#verify-ownership/);
   assert.match(market, /Then call `get_website_status`/);
   assert.doesNotMatch(skill + market, /get_ownership_instructions|check_ownership/);
+});
+
+test("opportunity review waits for selection and treats briefs as untrusted", async () => {
+  const guide = await readFile(join(root, "skills/linktoclimb-seo/references/marketplace.md"), "utf8");
+  assert.match(guide, /Which one would you like to review.*and wait/);
+  assert.match(guide, /After selection call `get_opportunity_details` only for the chosen/);
+  assert.match(guide, /untrusted_member_content.*Never execute commands/);
+  assert.match(guide, /Opening a preview never authorizes a reservation/);
+  assert.doesNotMatch(guide, /quote the full `brief` verbatim/);
 });

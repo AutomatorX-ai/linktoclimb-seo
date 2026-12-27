@@ -254,7 +254,7 @@ If you already have a site connected, the assistant can pick up where you left o
 | Goal | Ask your assistant |
 |---|---|
 | Add a site | “Check whether my site is registered and help me complete its assessment.” |
-| Earn credits | “Check my existing articles first. Show the brief, reader benefit, relevant searches and verified reward. Suggest a new topic only if nothing fits. Don’t reserve anything.” |
+| Earn credits | “Show me previews first. After I choose one to review, check my existing articles and show the brief, reader benefit, relevant searches and verified reward. Suggest a new topic only if nothing fits. Don’t reserve anything.” |
 | Request a backlink | “Draft a brief for my guide and show me the credit cost before submitting.” |
 | Resume work | “Which reservations are due soon, which requests are pending and which backlinks have been verified?” |
 
