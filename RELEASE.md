@@ -1,6 +1,6 @@
-LinkToClimb Team · v0.8.1
+LinkToClimb Team · v0.8.2
 
-You can now preview an SEO audit and client report in the README. The offline demo shows how to spot an indexing problem after a redesign. Use the included sample summary to open the same report in your browser and filter the findings by priority.
+Watch a sample conversation turn a redesign check into a client report in the README. Choose an installation method, browse four illustrated examples or expand the setup questions for your agent. The offline demo shows how to spot an indexing problem after a redesign. Use the included sample summary to open the same report in your browser and filter the findings by priority.
 
 This release also includes the following changes to the backlink exchange.
 
