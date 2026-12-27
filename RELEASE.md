@@ -1,6 +1,8 @@
-LinkToClimb Team · v0.8.0
+LinkToClimb Team · v0.8.1
 
-Your agent can now use your workspace and personal credits.
+You can now preview an SEO audit and client report in the README. The offline demo shows how to spot an indexing problem after a redesign. Use the included sample summary to open the same report in your browser and filter the findings by priority.
+
+This release also includes the following changes to the backlink exchange.
 
 - When a website’s own credits are not enough for a backlink request, your agent asks whether you want to use workspace credits, personal credits or both. It gives you a page that shows exactly what would be used. Nothing is reserved until you approve it there.
 - When you come back to a website, your agent starts with what needs your attention, such as deadlines.
