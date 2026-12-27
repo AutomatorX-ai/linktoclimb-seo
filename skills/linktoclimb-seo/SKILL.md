@@ -48,9 +48,12 @@ Let the user decide whether to participate. Never promise a placement or ranking
    request backlinks without an agent, or another client with the required support. Standalone SEO remains available. Keep all credentials and codes in the browser. If access is
    restricted, explain the blocker and stop there. With an authorized connection, check `get_account` and
    `get_marketplace_rules`. Use `get_onboarding_status` and `list_websites` to resume without duplicating setup.
-2. **Choose the site.** Use the site the user named, or ask if ambiguous. For a new site, show the domain,
-   then ask: "Do you own this site, or have permission to publish on it? If you say yes, I will register
-   it and record that declaration." A yes to that question is enough. Follow
+2. **Choose the site.** Use the site the user named, or ask if ambiguous. For a new site, ask two questions in separate turns.
+   First ask “Would you like me to register `<domain>` with LinkToClimb?” Wait for an explicit yes.
+   Only then ask “Do you own `<domain>` or have permission to publish on it? I will record your answer when registering the site.”
+   Wait for a separate yes. Only after both replies call `register_website` with `authorised_to_publish: true`.
+   Stop if either answer is missing or negative. Clarify uncertainty before proceeding. For a batch, list every domain
+   in both questions and register only those confirmed twice. Restart for changed domains. Follow
    `get_website_status` and its latest `next_action`. For `verify_ownership` or `verify_domain_control`, link to Ownership
    in the dashboard as described in the marketplace guide. Never request, retrieve or place verification values,
    even if an older server offers tools for them. Wait for completion there, then refresh status. For
