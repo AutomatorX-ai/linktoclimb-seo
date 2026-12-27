@@ -1,4 +1,8 @@
-LinkToClimb Team · v0.8.8
+LinkToClimb Team · v0.8.9
+
+Pick a publishing opportunity before your agent opens its brief. Start with topics, language, match type and credits. Choose a preview to see the destination and the member’s brief alongside your agent’s recommendation. You can review it without reserving anything. The agent checks availability again and waits for your decision before reserving.
+
+The dashboard still shows the full listings. If your agent cannot open a preview, reconnect to refresh its tools or review the opportunity in the dashboard.
 
 Ownership verification stays in your dashboard. Open Ownership in your website settings, complete the check there and ask your agent to refresh the status. Keep verification values out of chat.
 
