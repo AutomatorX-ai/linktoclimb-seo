@@ -18,11 +18,34 @@ Free to use with your agent. All 13 SEO modules work without a LinkToClimb accou
 
 [Codex](integrations/codex.md) · [Claude Code](integrations/claude.md) · [Other agents](integrations/other-agents.md) · [Try the demo](#try-the-offline-demo) · [Website](https://linktoclimb.com/seo-skill/)
 
-<img src="docs/screenshots/demo.gif" width="900" alt="Sample conversation about a redesign. The agent flags noindex, a duplicate title and a lost link, then shows a client report.">
+<img src="docs/screenshots/demo.gif" width="900" alt="In the Claude desktop app, Claude recommends removing noindex from the compost guide first, then explains how to check indexing in Search Console.">
 
-*Fictional site and sample conversation. [View the full report screenshot](docs/screenshots/report.png).*
+*Real conversation in the Claude desktop app’s Code tab using sample audit results. [View the client report](docs/screenshots/report.png).*
 
 </div>
+
+<details>
+<summary><b>Read the conversation and see how we checked the fixes</b></summary>
+
+We ran the [offline demo](#try-the-offline-demo) and shared the findings in chat. We edited a copy of [the redesigned pages](examples/after.json) locally and checked it against [the original pages](examples/before.json). The animation uses cropped app screenshots with the replies revealed line by line.
+
+**You**
+
+LinkToClimb SEO flagged a new noindex on /compost, a duplicate homepage title and a missing link to the guide. We want the guide in search. What should I fix first? Keep it to two sentences.
+
+**Claude**
+
+> Fix the noindex on /compost first, assuming that’s the guide, since it keeps the page out of Google results however good its links or titles are: check both the robots meta tag and the `X-Robots-Tag` header, remove it, then request indexing in Google Search Console. Next add the missing internal link to the guide, and leave the duplicate homepage title for last (if /compost isn’t the guide, check the guide itself for a noindex and start with the link).
+
+**You**
+
+I removed noindex, restored the title and linked to /compost again. LinkToClimb now shows zero new findings. Does that mean Google indexed it?
+
+**Claude**
+
+> No, zero findings only means LinkToClimb no longer sees those problems, not that Google has recrawled or indexed the page. In Google Search Console, run URL Inspection on `/compost`: “URL is on Google” means it’s indexed, and if it isn’t, use “Test live URL” to confirm it’s indexable, then “Request indexing”.
+
+</details>
 
 ## Install
 
@@ -139,7 +162,7 @@ Why four findings and three fixes? The audit flags both pages with the same titl
 <details>
 <summary><b>Recreate the client report</b></summary>
 
-The [report in the demo](docs/screenshots/report.png) uses a [prepared summary](examples/report.json) of the audit. Run this from the repository root, then open `report.html` and select **First** to isolate the indexing issue.
+The [sample client report](docs/screenshots/report.png) uses a [prepared summary](examples/report.json) of the audit. Run this from the repository root, then open `report.html` and select **First** to isolate the indexing issue.
 
 ```bash
 node skills/linktoclimb-seo/scripts/client-report.mjs examples/report.json --html report.html
