@@ -80,24 +80,40 @@ your agent to read its `SKILL.md` if it can only read workspace files.
 <table>
 <tr>
 <td width="50%" valign="top">
-<img src="docs/screenshots/indexing.svg" alt="The compost guide gained a noindex directive."><br>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/indexing.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/indexing-dark.webp">
+  <img src="docs/screenshots/indexing.webp" width="400" alt="The compost guide gained a noindex directive.">
+</picture><br>
 <b>Check a redesign</b><br>
 Compare the same URLs before and after a change. Find pages that now tell search engines to skip them.
 </td>
 <td width="50%" valign="top">
-<img src="docs/screenshots/clicks.svg" alt="Clicks dropped from 90 to 36."><br>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/clicks.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/clicks-dark.webp">
+  <img src="docs/screenshots/clicks.webp" width="400" alt="Clicks dropped from 90 to 36.">
+</picture><br>
 <b>Investigate lost clicks</b><br>
 Compare two Search Console exports. See which pages lost clicks and whether impressions dropped too.
 </td>
 </tr>
 <tr>
 <td valign="top">
-<img src="docs/screenshots/links.svg" alt="Restore the link from the homepage to the compost guide."><br>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/links.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/links-dark.webp">
+  <img src="docs/screenshots/links.webp" width="400" alt="Restore the link from the homepage to the compost guide.">
+</picture><br>
 <b>Find missing links</b><br>
 Check which pages lost internal links and ask your agent where a link would help readers.
 </td>
 <td valign="top">
-<img src="docs/screenshots/priority.svg" alt="Check indexing before restoring the title."><br>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/priority.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/priority-dark.webp">
+  <img src="docs/screenshots/priority.webp" width="400" alt="Check indexing before restoring the title.">
+</picture><br>
 <b>Share a client report</b><br>
 Give clients a prioritized list of fixes with evidence and verification steps. Export to HTML or PDF.
 </td>
