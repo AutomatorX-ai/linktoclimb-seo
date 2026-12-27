@@ -1,29 +1,43 @@
+<div align="center">
+
+<img src="docs/screenshots/logo.svg" width="84" alt="">
+
 # LinkToClimb SEO
 
-Give your AI agent a way to check a site before a release, investigate lost clicks and turn findings into a client report. All 13 SEO modules work without a LinkToClimb account or API key. The optional backlink exchange requires sign-in.
+**Catch SEO problems before you publish.**<br>
+Ask your AI agent to check a redesign, investigate lost clicks or prepare a client report.
 
-[Install](#install-the-skill-in-your-agent) · [Run the demo](#try-the-offline-demo) · [SEO workflows](#seo-workflows) · [Backlink exchange](#multi-site-backlink-exchange) · [MIT license](LICENSE)
+[![Install the skill](docs/screenshots/install.svg)](#install)
+[![Download ZIP from the latest release](docs/screenshots/download.svg)](https://github.com/AutomatorX-ai/linktoclimb-seo/releases/latest)
 
-![Sample HTML report with priority filters, evidence, recommended fixes and verification steps for a compost guide](docs/screenshots/report.png)
+[![SEO modules](docs/screenshots/modules.svg)](skills/linktoclimb-seo/references/modules.md)
+[![Node.js for the installer](docs/screenshots/node.svg)](https://nodejs.org/en/download)
+[![MIT license](docs/screenshots/license.svg)](LICENSE)
 
-*An example from a fictional gardening site. A redesign added `noindex` to a guide. The report puts that issue ahead of a duplicate title and a missing link.*
+Free to use with your agent. All 13 SEO modules work without a LinkToClimb account.
 
-## Install the skill in your agent
+[Codex](integrations/codex.md) · [Claude Code](integrations/claude.md) · [Other agents](integrations/other-agents.md) · [Try the demo](#try-the-offline-demo) · [Website](https://linktoclimb.com/seo-skill/)
 
-With [Node.js](https://nodejs.org/en/download) 22.20 or later, run this in a terminal and choose your agent if prompted.
+<img src="docs/screenshots/demo.gif" width="900" alt="Sample conversation about a redesign. The agent flags noindex, a duplicate title and a lost link, then shows a client report.">
+
+*Fictional site and sample conversation. [View the full report screenshot](docs/screenshots/report.png).*
+
+</div>
+
+## Install
+
+With [Node.js 22.20 or later](https://nodejs.org/en/download), run this command and choose your agent if prompted.
 
 ```bash
 npx skills add AutomatorX-ai/linktoclimb-seo -g
 ```
 
-Leave out `-g` to install in the current project only. Start a new session in your website project and ask your agent:
+Leave out `-g` to install in just one project. Open a new session in your website project and ask:
 
 > Use LinkToClimb to audit my site. Show me the first three things worth fixing, the evidence for each and how to check the fix. Wait for my approval before editing files.
 
-**Setup guides** · [Codex](integrations/codex.md) · [Claude Code](integrations/claude.md) · [Other agents](integrations/other-agents.md)
-
 <details>
-<summary>Install through chat, use a ZIP or set up plugin commands</summary>
+<summary><b>Install through chat, use the ZIP or set up plugin commands</b></summary>
 
 If your agent can run commands, paste this in chat:
 
@@ -46,7 +60,37 @@ your agent to read its `SKILL.md` if it can only read workspace files.
 
 </details>
 
-## SEO workflows
+## What you can do
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<img src="docs/screenshots/indexing.svg" alt="The compost guide gained a noindex directive."><br>
+<b>Check a redesign</b><br>
+Compare the same URLs before and after a change. Find pages that now tell search engines to skip them.
+</td>
+<td width="50%" valign="top">
+<img src="docs/screenshots/clicks.svg" alt="Clicks dropped from 90 to 36."><br>
+<b>Investigate lost clicks</b><br>
+Compare two Search Console exports. See which pages lost clicks and whether impressions dropped too.
+</td>
+</tr>
+<tr>
+<td valign="top">
+<img src="docs/screenshots/links.svg" alt="Restore the link from the homepage to the compost guide."><br>
+<b>Find missing links</b><br>
+Check which pages lost internal links and ask your agent where a link would help readers.
+</td>
+<td valign="top">
+<img src="docs/screenshots/priority.svg" alt="Check indexing before restoring the title."><br>
+<b>Share a client report</b><br>
+Give clients a prioritized list of fixes with evidence and verification steps. Export to HTML or PDF.
+</td>
+</tr>
+</table>
+
+<details>
+<summary><b>Explore all 13 modules and workflows</b></summary>
 
 These work without a LinkToClimb account, API key or paid SEO service, independently of the exchange.
 
@@ -63,6 +107,11 @@ Search Console data comes from an AI connector you have already authorized, or f
 
 [Evals](evals/README.md) · [Sample report](examples/report.md) · [How the checks work](skills/linktoclimb-seo/references/repeat-audits.md)
 
+</details>
+
+<details>
+<summary><b>Prompts to try in your agent</b></summary>
+
 | When | Ask your agent |
 |---|---|
 | Before a redesign | “Use LinkToClimb to capture a baseline for these public URLs. Include a product, a category and a guide.” |
@@ -70,6 +119,8 @@ Search Console data comes from an AI connector you have already authorized, or f
 | During monthly reporting | “Compare these two Search Console exports. Which pages lost the most clicks, and which should I investigate first?” |
 | Before writing a post | “Would this topic compete with an existing page? Give me a refresh or a new brief with specific internal links.” |
 | For a client | “Turn this audit into a branded HTML and PDF report for my client.” |
+
+</details>
 
 ## Try the offline demo
 
@@ -85,15 +136,19 @@ The demo compares [before](examples/before.json) and [after](examples/after.json
 
 Why four findings and three fixes? The audit flags both pages with the same title. Restoring the guide’s original title resolves both warnings.
 
-### Recreate the client report
+<details>
+<summary><b>Recreate the client report</b></summary>
 
-The screenshot above the install instructions uses a [prepared summary](examples/report.json) of the audit. Run this from the repository root, then open `report.html` and select **First** to isolate the indexing issue.
+The [report in the demo](docs/screenshots/report.png) uses a [prepared summary](examples/report.json) of the audit. Run this from the repository root, then open `report.html` and select **First** to isolate the indexing issue.
 
 ```bash
 node skills/linktoclimb-seo/scripts/client-report.mjs examples/report.json --html report.html
 ```
 
-### Investigate a traffic drop
+</details>
+
+<details>
+<summary><b>Explore the traffic example</b></summary>
 
 The second half of `npm run demo` compares two sample Search Console exports. Both pages lost clicks, but the numbers point to different questions.
 
@@ -104,31 +159,46 @@ The second half of `npm run demo` compares two sample Search Console exports. Bo
 
 These are synthetic examples. The export comparison cannot establish what caused a traffic decline.
 
-### Run the helpers directly
+</details>
 
-```bash
-node skills/linktoclimb-seo/scripts/page-audit.mjs https://example.com/ --json
-node skills/linktoclimb-seo/scripts/site-audit.mjs --offline examples/before.json --json > baseline.json
-node skills/linktoclimb-seo/scripts/site-audit.mjs --offline examples/after.json --compare baseline.json
-node skills/linktoclimb-seo/scripts/search-console.mjs examples/earlier.csv examples/later.csv
-node skills/linktoclimb-seo/scripts/history.mjs save example.com baseline.json --label baseline
-node skills/linktoclimb-seo/scripts/client-report.mjs examples/report.json --html report.html --pdf report.pdf
-```
+## Optional backlink exchange
 
-- **Release checks** inspect up to 30 explicit public URLs or offline HTML captures. Use the same URLs again to compare titles, headings, canonicals, indexing directives, duplicates and internal links. A page that fails to load cannot clear an old content issue.
-- **Search Console** compares two English Pages or Queries CSV exports locally. Only matched rows contribute to the reported click change. [Prepare your exports](skills/linktoclimb-seo/references/search-performance.md).
-- **Editorial reviews** use your agent and the [editorial guide](skills/linktoclimb-seo/references/editorial.md). The agent can propose revisions, content briefs and internal links with source passages.
+With a connected LinkToClimb account, eligible sites can earn credits by publishing relevant links and spend credits to request backlinks. Review each placement before publishing. Compensated followed links carry [search policy risks](https://developers.google.com/search/docs/essentials/spam-policies#link-spam).
 
-The helpers read source HTML. JavaScript, search indexing, traffic and field performance require separate evidence. Keep private exports and baselines outside public repositories. The local scripts contain no usage tracking. Your agent and installer have their own data policies.
+[Connect your agent](integrations/other-agents.md#2-connect-for-optional-backlink-exchange) · [How the exchange works](skills/linktoclimb-seo/references/marketplace.md)
 
-## Multi-site backlink exchange
+## Your data
 
-Earn credits by publishing relevant placements and use them to request links from eligible publishers. You review proposed edits before anything goes live.
+The local scripts have no usage tracking. Keep private exports and baselines outside public repositories. Your agent and installer have their own data policies.
+
+## Questions
+
+<details>
+<summary><b>Do I need a paid SEO service?</b></summary>
+
+No. The standalone workflows need no paid SEO tools or LinkToClimb API key. For Search Console analysis, use an authorized connector or your own CSV exports. Your AI provider may charge for usage.
+
+</details>
+
+<details>
+<summary><b>Can the audit tell me whether Google indexed a page?</b></summary>
+
+The helpers inspect source HTML. They can spot a directive such as `noindex`. Confirm actual indexing in Search Console. JavaScript rendering, traffic and field performance require separate evidence.
+
+</details>
+
+<details>
+<summary><b>How does the optional backlink exchange work?</b></summary>
 
 When the dashboard confirms exchange access is available, connect your LinkToClimb account from a client that supports remote Streamable HTTP MCP with OAuth. See the [connection settings](integrations/other-agents.md#2-connect-for-optional-backlink-exchange). Use Google or an email code when offered. Approve the connection in your browser,
 then finish website setup in chat. Try “Show my credits, the cost of two more backlinks and higher-tier offers”
 or “If there’s no direct match, suggest a useful article for another audience.” Availability depends on
 the connected server and eligible publishers.
+
+</details>
+
+<details>
+<summary><b>How do I start or resume an exchange?</b></summary>
 
 Here’s a starter prompt for a new site.
 
@@ -143,9 +213,10 @@ If you already have a site connected, the assistant can pick up where you left o
 | Request a backlink | “Draft a brief for my guide and show me the credit cost before submitting.” |
 | Resume work | “Which reservations are due soon, which requests are pending and which backlinks have been verified?” |
 
-The LinkToClimb exchange uses followed links. Compensated links carry
-[search policy risks](https://developers.google.com/search/docs/essentials/spam-policies#link-spam),
-including ignored links or penalties. Review each placement before deciding to participate.
+</details>
+
+<details>
+<summary><b>What permissions and checks are involved?</b></summary>
 
 Before registering a site, the agent asks whether you own it or have permission to publish on it, and one yes is
 enough. No DNS record, file or meta tag is needed unless the server's [site verification policy](skills/linktoclimb-seo/references/marketplace.md#follow-the-selected-sites-access-policy)
@@ -160,10 +231,39 @@ For each backlink request, the skill prepares an editable [editorial brief](skil
 Review the audience, article ideas, placement and suggested wording before approving the credit hold.
 Publishers can read the brief and check how it fits their site before reserving.
 
-## Contribute
+</details>
 
-Found a misleading result? Share a small synthetic HTML or CSV example with what you expected and what happened. Remove identifiers, tokens and private data. See [security reporting](SECURITY.md).
+## Run from source
+
+<details>
+<summary><b>Run individual checks and generate reports</b></summary>
+
+```bash
+node skills/linktoclimb-seo/scripts/page-audit.mjs https://example.com/ --json
+node skills/linktoclimb-seo/scripts/site-audit.mjs --offline examples/before.json --json > baseline.json
+node skills/linktoclimb-seo/scripts/site-audit.mjs --offline examples/after.json --compare baseline.json
+node skills/linktoclimb-seo/scripts/search-console.mjs examples/earlier.csv examples/later.csv
+node skills/linktoclimb-seo/scripts/history.mjs save example.com baseline.json --label baseline
+node skills/linktoclimb-seo/scripts/client-report.mjs examples/report.json --html report.html --pdf report.pdf
+```
+
+- **Release checks** inspect up to 30 explicit public URLs or offline HTML captures. Use the same URLs again to compare titles, headings, canonicals, indexing directives, duplicates and internal links. A page that fails to load cannot clear an old content issue.
+- **Search Console** compares two English Pages or Queries CSV exports locally. Only matched rows contribute to the reported click change. [Prepare your exports](skills/linktoclimb-seo/references/search-performance.md).
+- **Editorial reviews** use your agent and the [editorial guide](skills/linktoclimb-seo/references/editorial.md). The agent can propose revisions, content briefs and internal links with source passages.
+
+</details>
+
+<details>
+<summary><b>Run the tests</b></summary>
 
 Run `npm test` for the offline suite. With the platform checked out alongside this repository, run `node scripts/sync-contract.mjs` to compare MCP tool names, scopes and titles. Regenerate the table with `node scripts/sync-contract.mjs "../LinkToClimb Platform" --write`. Use live tool schemas for inputs.
 
-[MIT license](LICENSE)
+</details>
+
+## Help and ideas
+
+Found a misleading result? Share a small synthetic HTML or CSV example with what you expected and what happened. Remove identifiers, tokens and private data. See [security reporting](SECURITY.md).
+
+## License
+
+[MIT](LICENSE)
