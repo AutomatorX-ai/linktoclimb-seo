@@ -17,7 +17,12 @@ If you cannot write files, deliver the report in chat and say that no history wa
 
 Use the directory returned by `init` for reports, context, roadmap and brand profile.
 
-On a fresh site, `init` adds `.linktoclimb/` to `.gitignore` so history stays out of Git; tell the user you changed it. Never place
+Before the first write for a domain in this repository, explain the files above and the ignore rule.
+Ask for explicit permission to save history and add the rule. If declined or unanswered, stop all writes
+and deliver a chat-only audit. Never infer consent from a request for an audit, a baseline or MCP setup.
+Only after approval run `node scripts/history.mjs init example.com --approve-history` with the selected domain.
+Report any change to `.gitignore`. For existing history with its ignore rule, continue without asking again.
+If the ignore rule is missing, ask again before restoring it. Never place
 history in a public, build or deployment folder. Keep secrets, customer data, raw query exports and query strings
 out of it (the script strips query strings from saved URLs).
 

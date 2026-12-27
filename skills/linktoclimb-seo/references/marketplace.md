@@ -15,7 +15,7 @@
 
 ## Connecting
 
-Connect the MCP server from the user's AI client. In the browser the user chooses Google or enters
+Before adding the MCP server, show the endpoint and exact settings change and wait for separate explicit approval. If declined, leave settings unchanged and offer a chat-only audit. In the browser the user chooses Google or enters
 a six-digit email code when available. The same screen handles signup and login. Respect invitation
 limits. Keep codes, credentials, policy acceptance and permission approval in that window. The client
 receives the authorization automatically. On expiry or `insufficient_scope`, reconnect from the client.
@@ -41,7 +41,7 @@ the skill as not installed, ask the member, and call `confirm_skill_installed` o
 | Taxonomy | `list_niches` | Stable niche IDs |
 | Sites | `list_websites`, `get_website_status` | Always confirm which site the user means when there are several |
 | Register | `register_website` | Only the address is needed. Show it, then ask: "Do you own this site, or have permission to publish on it? If you say yes, I will register it and record that declaration." Set `authorised_to_publish` to true only after a yes to that question; no second question is needed. A request to register, or an earlier yes to something else, does not answer it. Never infer permission from repository access. For several sites, list every domain covered and ask about all of them in that one question. Registering does not authorize reserving or publishing. The unit is the registrable domain; subdomains belong to it. Shared-platform subdomains (blogspot, substack…) aren't eligible. No DNS or file proof is needed unless the next action is `verify_ownership`. LinkToClimb detects the language, so do not ask for it. Send `language` only when the member states it |
-| Ownership | `get_ownership_instructions`, `check_ownership` | Only for `verify_ownership`. Offer DNS TXT, an HTML file or a meta tag. Get approval before editing anything. Never ask for credentials |
+| Ownership | `get_website_status` | Verification is dashboard-only. Use the selected website’s status after the member finishes. Never ask for, read or place a verification value, including via browser automation or older tools. |
 | Assessment | `get_evaluation_criteria` | Returns an `evaluation_id`, instructions, the taxonomy and the exact JSON schema. It expires |
 | | `submit_website_evaluation` | Follow the instructions exactly. Evidence URLs must be pages on the site. Show the user what you will submit first. Extra fields (scores, Domain Rating, tier) are rejected. On `topic_needs_confirmation`, name both topics, ask the user which is right, then submit the same evaluation with their answer and `topic_confirmed` set to true. Never set it without their answer |
 | Status | `get_website_status` | `next_action` tells you what comes next |
@@ -62,9 +62,9 @@ establish access. Older servers may omit `access_allowed` and still return a usa
 
 | Current `next_action` | Agent response |
 |---|---|
-| `verify_ownership` | Offer the ownership methods above. Run `check_ownership` after the user places the token, then refresh status. If proof fails, report the reason and wait for a correction. |
+| `verify_ownership` or `verify_domain_control` | Send the member to `https://app.linktoclimb.com/sites/<website_id>/settings#verify-ownership` using the selected website ID. Ask them to complete the check there and tell you when done. Then call `get_website_status`. If proof is still required, pause and leave troubleshooting in the dashboard. |
 | `declare_site_access` | Ask for explicit publishing authority on this domain. After confirmation call `declare_site_access` with `authorised_to_publish: true` and refresh status. Avoid registering a duplicate. |
-| `submit_website_evaluation` | Fetch criteria and prepare evidence directly. Skip ownership instructions and token checks even if `ownership` is pending. |
+| `submit_website_evaluation` | Fetch criteria and prepare evidence directly. Skip verification even if `ownership` is pending. |
 | `fix_and_check_again` | Explain each item in `problems` and offer to fix it. Ask the member to confirm the fixes are live, then call `check_website_again` with `website_id` and optionally 1–3 other page URLs on that website (`evidence_urls`). Wait a minute, then refresh `get_website_status`. If the tool is unavailable on an older server, use the dashboard; respect any check cooldown. |
 | `wait_for_assessment` or `wait_for_admin_review` | Report the pending assessment or review and wait. Do not resubmit. |
 | `resume_participation` | Explain that participation is paused. After explicit approval call `resume_participation` with `confirmed: true` and refresh status. |

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtemp, mkdir, readFile, writeFile } from "node:fs/promises";
+import { readdir, mkdtemp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -15,16 +15,32 @@ const repo = async () => {
 const page = (url, html) => ({ url, status: 200, html });
 const audit = (pages) => collect(pages).then(snapshot);
 
+test("first writes require site approval and never silently restore an ignore rule", async () => {
+  const root = await repo();
+  const sample = await audit([page("https://example.com/", "<title>Example</title>")]);
+  await assert.rejects(init(root, "example.com"), /Ask before/);
+  await assert.rejects(save(root, "example.com", sample), /Ask before/);
+  await assert.rejects(shown(root, "example.com"), /Ask before/);
+  assert.deepEqual(await readdir(root), [".git"]);
+  await init(root, "example.com", { approved: true });
+  await save(root, "example.com", sample);
+  await assert.rejects(init(root, "other.org"), /Ask before/);
+  await writeFile(join(root, ".gitignore"), "build/");
+  await assert.rejects(shown(root, "example.com"), /Ask before/);
+  assert.equal(await readFile(join(root, ".gitignore"), "utf8"), "build/");
+});
+
 test("LTC-040: history needs a repository, stays out of Git and keeps sites apart", async () => {
   const bare = await mkdtemp(join(tmpdir(), "ltc-nogit-"));
   await assert.rejects(init(bare, "example.com"), /No repository/);
   const root = await repo();
-  assert.deepEqual((await init(root, "example.com")).gitignore_updated, true);
-  assert.equal((await init(root, "example.com")).gitignore_updated, false);
+  assert.deepEqual((await init(root, "example.com", { approved: true })).gitignore_updated, true);
+  assert.equal((await init(root, "example.com", { approved: true })).gitignore_updated, false);
   assert.match(await readFile(join(root, ".gitignore"), "utf8"), /^\.linktoclimb\/$/m);
   await assert.rejects(init(root, "../etc"), /bare domain/);
   const a = await audit([page("https://example.com/", "<title>A</title><h1>A</h1>")]);
   await save(root, "example.com", a, { label: "baseline", now: new Date("2026-01-01T00:00:00Z") });
+  await init(root, "other.org", { approved: true });
   await save(root, "other.org", a, { label: "baseline", now: new Date("2026-01-01T00:00:00Z") });
   assert.equal((await list(root, "example.com")).length, 1);
   assert.equal((await list(root, "other.org")).length, 1);
@@ -40,6 +56,7 @@ test("LTC-040: repeat runs show new, persistent, resolved and unverified issues 
     page("https://example.com/", "<title>Home</title><h1>Home</h1><meta name=robots content=noindex>"),
     page("https://example.com/guide?session=abc", "<title>Guide</title><h1>Guide</h1><meta name=description content=Guide>"),
   ]);
+  await init(root, "example.com", { approved: true });
   const first = await save(root, "example.com", before, { label: "baseline", now: new Date("2026-01-01T00:00:00Z") });
   assert.doesNotMatch(await readFile(first.file, "utf8"), /session=abc/);
   assert.deepEqual(await compareLatest(root, "example.com"), { baseline_only: true, runs: 1, environment: "production" });
@@ -55,6 +72,7 @@ test("LTC-040: repeat runs show new, persistent, resolved and unverified issues 
 test("LTC-068: routine summaries at most once a week per site", async () => {
   const root = await repo();
   assert.equal((await due(root, "example.com", new Date("2026-03-01T00:00:00Z"))).due, true);
+  await init(root, "example.com", { approved: true });
   await shown(root, "example.com", new Date("2026-03-01T00:00:00Z"));
   assert.equal((await due(root, "example.com", new Date("2026-03-05T00:00:00Z"))).due, false);
   assert.equal((await due(root, "example.com", new Date("2026-03-08T00:00:00Z"))).due, true);
@@ -63,7 +81,7 @@ test("LTC-068: routine summaries at most once a week per site", async () => {
 
 test("LTC-070: roadmap items need a topic, priority and one of four statuses, without duplicates", async () => {
   const root = await repo();
-  const { dir } = await init(root, "example.com");
+  const { dir } = await init(root, "example.com", { approved: true });
   await writeFile(join(dir, "roadmap.json"), JSON.stringify({ items: [
     { topic: "Compost bins for balconies", priority: "high", status: "Planned" },
     { topic: "compost bins for balconies", priority: "low", status: "Done" },
@@ -100,7 +118,7 @@ test("LTC-041: client reports escape content, validate branding and compare only
 test("history lives in .linktoclimb and is kept out of Git", async () => {
   const root = await repo();
   const before = await audit([page("https://example.com/", "<title>Original</title>")]);
-  assert.equal((await init(root, "example.com")).dir, join(root, ".linktoclimb", "sites", "example.com"));
+  assert.equal((await init(root, "example.com", { approved: true })).dir, join(root, ".linktoclimb", "sites", "example.com"));
   await save(root, "example.com", before, { label: "baseline" });
   await save(root, "example.com", before, { label: "follow-up" });
   assert.equal((await list(root, "example.com")).length, 2);

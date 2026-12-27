@@ -50,7 +50,7 @@ This evaluation never grants extra authority to edit or publish.
 
 ## Redesign comparison before deployment
 
-Before redesign work begins, capture a baseline of the current site with `site-audit.mjs` and save it under
+Apply the [history permission check](local-history.md) first. Without approval give a chat-only comparison from available evidence and skip file writes. With approval, before redesign work begins, capture a baseline of the current site with `site-audit.mjs` and save it under
 local history with the label `baseline` and environment `production`. Include the URL inventory: sitemap URLs
 and the important templates, not just the homepage.
 

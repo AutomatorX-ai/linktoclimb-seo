@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { compareLatest, save } from "../skills/linktoclimb-seo/scripts/history.mjs";
+import { compareLatest, init, save } from "../skills/linktoclimb-seo/scripts/history.mjs";
 import { collect, collectAll, compare, comparisonKey, parseRobots, report, snapshot } from "../skills/linktoclimb-seo/scripts/site-audit.mjs";
 
 async function tempRepo(t, prefix) {
@@ -79,6 +79,7 @@ test("a production baseline compares with a preview on another host, and two pre
     collect(["/", "/guide"].map((p) => ({ url: origin + p, status: 200, html: `<title>${p}</title><meta name="description" content="d"><link rel="canonical" href="${origin}${p}"><h1>H</h1>${noindex && p === "/guide" ? '<meta name="robots" content="noindex">' : ""}` }))).then((pages) => snapshot(pages));
   const prod = "https://example.com", prev = "https://preview.example.com";
   const at = (d) => ({ now: new Date(d) });
+  await init(root, "example.com", { approved: true });
   await save(root, "example.com", await site(prod), { label: "baseline", environment: "production", ...at("2026-01-01") });
   await save(root, "example.com", await site(prev, { noindex: true }), { label: "preview", environment: "preview", ...at("2026-01-02") });
   const rb = { against: "production", rebase: `${prev}=${prod}` };
@@ -216,6 +217,7 @@ test("robots failure status and side are preserved by the offline and history CL
   };
   assert.deepEqual(response.comparison.robots_unverified_origins, [expected]);
 
+  await init(root, "shop.example", { approved: true });
   await save(root, "shop.example", old, { label: "baseline", environment: "production" });
   await save(root, "shop.example", current, { label: "preview", environment: "preview" });
   const history = run("history", "compare", "shop.example", "--env", "preview", "--against", "production", ...args);

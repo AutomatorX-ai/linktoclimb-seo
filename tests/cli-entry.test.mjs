@@ -58,6 +58,11 @@ test("all five CLIs execute through a symlinked skill directory", async (t) => {
     await mkdir(join(historyRoot, ".git"), { recursive: true });
     const auditFile = join(root, "audit-" + name + ".json");
     await writeFile(auditFile, JSON.stringify(audit));
+    const unapproved = run(location, "history", ["init", "garden.example", "--root", historyRoot], root, flags);
+    assert.equal(unapproved.status, 1);
+    assert.match(unapproved.stderr, /Ask before/);
+    assert.equal(existsSync(join(historyRoot, ".linktoclimb")), false);
+    exec("history", ["init", "garden.example", "--approve-history", "--root", historyRoot]);
     exec("history", ["save", "garden.example", auditFile, "--root", historyRoot]);
     assert.equal(exec("history", ["list", "garden.example", "--root", historyRoot]).length, 1);
     const html = join(root, "report-" + name + ".html");

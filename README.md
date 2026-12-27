@@ -288,6 +288,8 @@ node skills/linktoclimb-seo/scripts/page-audit.mjs https://example.com/ --json
 node skills/linktoclimb-seo/scripts/site-audit.mjs --offline examples/before.json --json > baseline.json
 node skills/linktoclimb-seo/scripts/site-audit.mjs --offline examples/after.json --compare baseline.json
 node skills/linktoclimb-seo/scripts/search-console.mjs examples/earlier.csv examples/later.csv
+# Only if you want local history for this site and the .linktoclimb/ ignore rule
+node skills/linktoclimb-seo/scripts/history.mjs init example.com --approve-history
 node skills/linktoclimb-seo/scripts/history.mjs save example.com baseline.json --label baseline
 node skills/linktoclimb-seo/scripts/client-report.mjs examples/report.json --html report.html --pdf report.pdf
 ```
