@@ -1,4 +1,6 @@
-LinkToClimb Team · v0.8.6
+LinkToClimb Team · v0.8.7
+
+Watch Garden Guides find an article idea, earn credits and request a backlink. The README walkthrough uses the actual dashboard with simulated activity. See when credits are held and where to find the published link after verification.
 
 Follow a page audit from the first keystroke to the follow-up question. The README animation shows the skill checking the page and explains each finding as it appears. The Claude desktop interface is a mockup. The results come from our live SEO Skill page.
 

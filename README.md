@@ -16,7 +16,7 @@ Ask your AI agent to check a redesign, investigate lost clicks or prepare a clie
 
 Free to use with your agent. All 13 SEO modules work without a LinkToClimb account.
 
-[Codex](integrations/codex.md) · [Claude Code](integrations/claude.md) · [Other agents](integrations/other-agents.md) · [Try the demo](#try-the-offline-demo) · [Website](https://linktoclimb.com/seo-skill/)
+[Codex](integrations/codex.md) · [Claude Code](integrations/claude.md) · [Other agents](integrations/other-agents.md) · [Try the demo](#try-the-offline-demo) · [Backlink exchange](#optional-backlink-exchange) · [Website](https://linktoclimb.com/seo-skill/)
 
 <img src="docs/screenshots/demo.gif" width="900" alt="The LinkToClimb SEO skill checks linktoclimb.com/seo-skill/ and finds an H3 immediately after the H1. A follow-up shows how to verify a fix.">
 
@@ -194,7 +194,21 @@ These are synthetic examples. The export comparison cannot establish what caused
 
 ## Optional backlink exchange
 
-With a connected LinkToClimb account, eligible sites can earn credits by publishing relevant links and spend credits to request backlinks. Review each placement before publishing. Compensated followed links carry [search policy risks](https://developers.google.com/search/docs/essentials/spam-policies#link-spam).
+With a connected LinkToClimb account, eligible sites can earn credits by publishing relevant links and spend credits to request backlinks.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/placement.png">
+  <img src="docs/screenshots/exchange.webp" width="900" alt="Garden Guides finds an article idea, publishes a link to Soilwise, earns 10 credits and requests a backlink. Urban Roots publishes the link and My Backlinks shows it as verified.">
+</picture>
+
+*Actual dashboard screens with a fictional account, simulated activity and illustrative article previews.*
+
+1. **Find an idea.** In Opportunities, Garden Guides opens a brief from Soilwise and decides to write about balcony composting.
+2. **Earn credits.** After checking the article address, Garden Guides publishes the article with a link to Soilwise. Verification earns 10 credits, bringing the balance from 2 to 12.
+3. **Request a backlink.** In My Backlinks, Garden Guides selects its own composting guide and suggests a topic. The request holds 12 credits while it waits for a publisher.
+4. **Check the published link.** Urban Roots accepts the request and links to the guide. Once verified, the [placement details](docs/screenshots/placement.png) show the article, link text and 12 credits spent.
+
+Rates vary by exchange pool. Publishers choose which requests to accept, so delivery is not guaranteed. Review each placement before publishing. Compensated followed links carry [search policy risks](https://developers.google.com/search/docs/essentials/spam-policies#link-spam).
 
 [Connect your agent](integrations/other-agents.md#2-connect-for-optional-backlink-exchange) · [How the exchange works](skills/linktoclimb-seo/references/marketplace.md)
 
