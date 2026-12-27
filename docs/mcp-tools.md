@@ -30,6 +30,8 @@ Read `brief` from `find_opportunities` before reserving and `guidance.brief` aft
 Older servers may omit generated drafts. Prepare the brief locally in that case.
 
 Use `get_account` for the policy review URL and follow each site's next action in chat.
+`prepare_credit_request_v1` prepares requests paid with website, workspace (`account`) or personal credits. It reserves
+nothing: the signed-in member approves the exact split at `review_url` before `expires_at`.
 `get_backlink_pricing` combines spendable credits, extra credits needed and higher-tier prices.
 `get_marketplace_rules` returns `buying.enabled`. When it is false, nothing can be bought: prices are null and purchase
 tools answer `buying_off` without a link. Earning credits, existing orders, receipts and refunds still work.
@@ -61,6 +63,7 @@ Older servers may omit these fields and tools.
 | `get_website_status` | marketplace:read | Get website status |
 | `register_website` | marketplace:write | Register a website |
 | `update_website` | marketplace:write | Update a website's details |
+| `update_website_topics` | marketplace:write | Change a website's topics |
 | `declare_site_access` | marketplace:write | Confirm publishing access |
 | `pause_participation` | marketplace:write | Pause a website |
 | `resume_participation` | marketplace:write | Resume a paused website |
@@ -69,6 +72,7 @@ Older servers may omit these fields and tools.
 | `get_evaluation_criteria` | marketplace:write | Start a website evaluation |
 | `check_website_again` | marketplace:write | Check a website again |
 | `submit_website_evaluation` | marketplace:write | Submit a website evaluation |
+| `get_website_summary` | marketplace:read | Website summary |
 | `list_link_targets` | marketplace:read | List link targets |
 | `add_link_target` | marketplace:write | Add a link target |
 | `update_link_target` | marketplace:write | Update a link target |
@@ -119,6 +123,8 @@ Older servers may omit these fields and tools.
 | `list_disputes` | marketplace:read | List support cases |
 | `reply_to_dispute` | marketplace:write | Reply to a support case |
 | `appeal_dispute` | marketplace:write | Appeal a decision |
+| `list_credit_publisher_pools_v1` | marketplace:read | List publisher pools for a funded backlink request |
+| `prepare_credit_request_v1` | marketplace:write | Prepare a browser review for funded backlink requests |
 
 ## Compatibility
 

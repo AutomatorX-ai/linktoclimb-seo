@@ -3,9 +3,9 @@ import {readFile,writeFile} from "node:fs/promises";
 import {resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 const root=fileURLToPath(new URL("..",import.meta.url));
-const platform=resolve(process.argv[2]??resolve(root,"../LinkToClimb Platform"));
+const platform=resolve(process.argv.slice(2).find((arg)=>!arg.startsWith("--"))??resolve(root,"../LinkToClimb Platform"));
 const rows=[];
-for(const file of ["app","website-tools","exchange-tools","growth-tools","commerce-tools"]){
+for(const file of ["app","website-tools","exchange-tools","growth-tools","commerce-tools","credit-funding-tools"]){
  const src=await readFile(resolve(platform,"apps/mcp/src",file+".ts"),"utf8");
  for(const block of src.split("server.registerTool(").slice(1)){
   const name=block.match(/^\s*"([\w]+)"/)?.[1];
