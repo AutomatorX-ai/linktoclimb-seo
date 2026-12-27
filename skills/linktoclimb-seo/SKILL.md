@@ -63,8 +63,7 @@ Let the user decide whether to participate. Never promise a placement or ranking
    missing link before new work. Then call `get_website_summary` and lead with `needs_attention`. Without that tool,
    summarize `get_credits`, `list_reservations`, `list_requests` and `list_received_backlinks`, leading with deadlines
    or blocked work. Use `get_backlink_pricing` for spendable
-   credits and cost per link. Mention top-ups or paid options only while `buying.enabled` is true, as the guide's
-   paid-alternative rules allow.
+   credits and cost per link. Limit requests to available credits. Leave all billing actions to the dashboard.
 4. **Follow the chosen path.**
    - **Earn credits.** First show up to three structured previews from `find_opportunities`. Ask which one to review and wait.
      Only after the user chooses a preview, call `get_opportunity_details` for that request. Never open all briefs by default.
@@ -82,7 +81,7 @@ Let the user decide whether to participate. Never promise a placement or ranking
      After a free credit claim, suggest as many pages as the credit pays for, as the marketplace guide describes.
    - **Track progress.** Check the relevant request, submission or placement and explain the next action.
 
-Use live rules for rates and prices. Get separate approval for publishing, credit holds and purchases. Confirm
+Use live credit rates. Get separate approval for publishing and for credit holds. Confirm
 outcomes with the server before reporting success.
 
 ## Ground rules (always)
