@@ -98,14 +98,24 @@ test("Phase 6 guidance: workflow choice, approvals, article checks, restoration 
   assert.match(market, /`list_restoration_cases`/);
   assert.match(market, /`relocate_placement`/);
   assert.match(market, /`website_not_authorized`/);
-  assert.match(market, /paid_suggestions\.enabled/);
-  assert.match(market, /`buying\.enabled`/);
-  assert.match(market, /If it is false, nothing can be bought/);
-  assert.match(market, /`buying_off`/);
   for (const check of ["reader_value", "single_target_link", "disclosure_preserved"]) assert.match(market, new RegExp(check));
   const optimization = await readFile(join(root, "skills/linktoclimb-seo/references/optimization.md"), "utf8");
   assert.match(optimization, /One approval covers implementing and verifying/);
   assert.match(optimization, /Publishing or deploying always needs its own explicit approval/);
+});
+
+test("the distributed skill keeps credit approvals and leaves billing to the dashboard", async () => {
+  const dir = join(root, "skills/linktoclimb-seo");
+  for (const file of await readdir(dir, { recursive: true })) {
+    if (!file.endsWith(".md")) continue;
+    const text = await readFile(join(dir, file), "utf8");
+    assert.doesNotMatch(text, /buying[._]|paid_suggestions|create_checkout_link|get_authority_offers|subscribe_paid_availability|list_(orders|assignments|purchases)|get_receipt|top[- ]ups?|paid placements?|checkout links?|cash-only|credit purchases?/i, file);
+  }
+  const market = await readFile(join(dir, "references/marketplace.md"), "utf8");
+  assert.match(market, /Direct billing questions to the dashboard/);
+  assert.match(market, /After approval call `create_backlink_request`/);
+  assert.match(market, /prepare_credit_request_v1/);
+  assert.match(market, /earn the difference/);
 });
 
 test("onboarding covers standalone SEO and authenticated exchange separately", async () => {

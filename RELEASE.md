@@ -1,8 +1,8 @@
-LinkToClimb Team · v0.8.10
+LinkToClimb Team · v0.8.11
 
-When you add a website in chat, your agent first asks whether to register the domain. After you agree, it asks whether you own the site or have permission to publish on it. The agent waits for both answers before registering the site and recording your declaration.
+Your agent now handles backlink requests using available credits only. It shows how many links your balance covers and asks before committing credits. If you're short, it can help you find relevant articles to publish and earn credits.
 
-Adding several sites? Both questions list the domains. The agent registers only the sites you confirm twice. You still decide separately whether to publish any edits. Registration in the dashboard is unchanged.
+The skill no longer offers top-ups, compares paid placements or prepares checkout links. For billing questions, use the LinkToClimb dashboard.
 
 Update with `npx skills update linktoclimb-seo -g`, then start a new session. Leave out `-g` if you installed it in one project.
 
