@@ -52,8 +52,9 @@ Let the user decide whether to participate. Never promise a placement or ranking
    `submit_website_evaluation`, fetch `get_evaluation_criteria`, show the evidence and submit it after approval.
    LinkToClimb assigns the tier.
 3. **Resume and quote.** For a returning publisher, check `list_restoration_cases` first and offer to restore any
-   missing link before new work. Summarize `get_credits`, `list_reservations`, `list_requests` and
-   `list_received_backlinks`, leading with deadlines or blocked work. Use `get_backlink_pricing` for spendable
+   missing link before new work. Then call `get_website_summary` and lead with `needs_attention`. Without that tool,
+   summarize `get_credits`, `list_reservations`, `list_requests` and `list_received_backlinks`, leading with deadlines
+   or blocked work. Use `get_backlink_pricing` for spendable
    credits and cost per link. Mention top-ups or paid options only while `buying.enabled` is true, as the guide's
    paid-alternative rules allow.
 4. **Follow the chosen path.**
@@ -67,6 +68,7 @@ Let the user decide whether to participate. Never promise a placement or ranking
      live URL and confirm verification before reporting credits.
    - **Request a backlink.** When the site can afford it, suggest pages worth promoting. Draft an editable brief,
      show it with the live cost and hold terms, and submit only after approval of the request and spend.
+     If the site's own credits are short, ask about workspace or personal credits before suggesting to earn more.
      After a free credit claim, suggest as many pages as the credit pays for, as the marketplace guide describes.
    - **Track progress.** Check the relevant request, submission or placement and explain the next action.
 

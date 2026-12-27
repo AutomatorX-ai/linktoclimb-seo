@@ -1,11 +1,10 @@
-LinkToClimb Team · v0.7.2
+LinkToClimb Team · v0.8.0
 
-Your agent now explains the reservation limits.
+Your agent can now use your workspace and personal credits.
 
-- Before releasing a reservation, your agent tells you that the same website cannot reserve that request again for a while (30 days by default). The same applies when a reservation expires without a submitted link.
-- Your agent checks how many more reservations the website can hold before it reserves (three at a time by default, counting those without a submitted link).
-
-Nothing else changes.
+- When a website’s own credits are not enough for a backlink request, your agent asks whether you want to use workspace credits, personal credits or both. It gives you a page that shows exactly what would be used. Nothing is reserved until you approve it there.
+- When you come back to a website, your agent starts with what needs your attention, such as deadlines.
+- Your agent can change a website’s topics without a new evaluation. The website keeps its approval and tier.
 
 Update with `npx skills update linktoclimb-seo -g`, then start a new session. Leave out `-g` if you installed it in one project.
 

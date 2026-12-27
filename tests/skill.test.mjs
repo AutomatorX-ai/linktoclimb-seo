@@ -175,3 +175,13 @@ test("account-wide blocks and website rechecks follow the live tool capabilities
   assert.match(blocks, /`account_block` means the block covers the whole account/);
   assert.match(blocks, /lift it with `scope: "account"` only after the\s+member confirms/);
 });
+
+test("shared credits are prepared for browser approval and never spent by the agent", async () => {
+  const guide = (await readFile(new URL("../skills/linktoclimb-seo/references/marketplace.md", import.meta.url), "utf8")).replace(/\s+/g, " ");
+  const section = guide.slice(guide.indexOf("### When the site's own credits are short"), guide.indexOf("## Website access for this connection"));
+  assert.match(section, /prepare_credit_request_v1/);
+  assert.match(section, /Never choose personal credits yourself/);
+  assert.match(section, /Nothing is reserved or requested until then/);
+  assert.match(section, /Do not also send it with `create_backlink_request`/);
+  assert.match(guide, /#when-the-sites-own-credits-are-short/);
+});

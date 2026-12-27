@@ -4,7 +4,8 @@
 
 - LinkToClimb matches websites of similar authority so members can exchange relevant, editorially placed links. Members
   earn credits by publishing a link for another member and spend credits to receive one. Each site has its own
-  credits; they can't be transferred or cashed out.
+  credits. A member can also have workspace credits, shared by the workspace's sites, and personal credits of their
+  own. Credits can't be transferred between sites or cashed out.
 - The exact earn/spend amounts, tiers and prices change over time. Fetch them with `get_marketplace_rules` and quote
   those values, not anything remembered.
 - Links on LinkToClimb are followed (dofollow). Search engines' guidelines treat link schemes as spam, so there is a
@@ -44,7 +45,9 @@ the skill as not installed, ask the member, and call `confirm_skill_installed` o
 | Assessment | `get_evaluation_criteria` | Returns an `evaluation_id`, instructions, the taxonomy and the exact JSON schema. It expires |
 | | `submit_website_evaluation` | Follow the instructions exactly. Evidence URLs must be pages on the site. Show the user what you will submit first. Extra fields (scores, Domain Rating, tier) are rejected. On `topic_needs_confirmation`, name both topics, ask the user which is right, then submit the same evaluation with their answer and `topic_confirmed` set to true. Never set it without their answer |
 | Status | `get_website_status` | `next_action` tells you what comes next |
+| Resume | `get_website_summary` | One site at a glance. Deal with `needs_attention` first, most urgent on top, using the tool it names. Pass on unread updates that matter |
 | Edit | `update_website` | Name, language, description, content restrictions and anchor suggestions. Send only what the member asked to change |
+| Topics | `update_website_topics` | Changes the main topic and up to three others of an approved site or one in review. The site keeps its approval and tier, so never start a new evaluation only for this. Use `list_niches` IDs, show the change first and send the complete list, because topics you leave out are removed. On `topic_needs_confirmation` nothing changed: name both topics, ask which is right, then call again with the answer and `topic_confirmed` set to true. Never set it without their answer |
 | Pause | `pause_participation` | Only when the member asks. Work under way and published links carry on. `resume_participation` undoes it |
 
 Many responses include a `next_action`. Errors have a stable `code`, a `message` and often a `next_action`; relay
@@ -362,8 +365,9 @@ article ideas. Never guess what a page says from its address, and never describe
    check it again. Use `remove_link_target` only when the member no longer wants to promote the page.
 2. Draft the editorial brief above with the user's chosen article idea. Show the page, topic, idea and brief together
    for approval. Refresh the selected target’s quote. Quote the available balance, `rates.spend`, public tier, target and brief. Explain the
-   hold, settlement and cancellation terms. If short, offer earning options. Prepare a checkout link only when
-   requested. The user completes payment in the browser.
+   hold, settlement and cancellation terms. If the site's own credits are short, follow
+   [the steps below](#when-the-sites-own-credits-are-short) before you offer earning options. Prepare a checkout
+   link only when requested. The user completes payment in the browser.
 3. After approval call `create_backlink_request` with the selected `website_id` and `target_id`, the approved
    `purpose`, full edited `brief`, relevant `topics` when selected, quoted `expected_spend` and one stable
    `idempotency_key` per intended request. Reuse the key on retries. On `quote_changed`, refresh and ask again.
@@ -390,6 +394,28 @@ article ideas. Never guess what a page says from its address, and never describe
 Other questions have their own tools: `get_reputation` for a site's reputation, `get_referral_status` for referrals,
 `list_assignments` for paid placements assigned to the member's sites, and `unsubscribe_opportunities` to stop
 opportunity alerts.
+
+### When the site's own credits are short
+
+`create_backlink_request` spends only the selected site's own credits. Workspace and personal credits can pay too, alone
+or together with them, but only after the member approves the exact split in the browser. `get_credits` and
+`get_backlink_pricing` cover the site's own credits, and no tool shows you the other balances, so ask instead of guessing.
+
+1. Say how many credits the site is short. Ask whether the member wants to use workspace credits, personal credits or
+   both. Never choose personal credits yourself.
+2. Get the page, idea, brief and cost approved as above. Then call `prepare_credit_request_v1` with `website_id` and up to
+   25 `items`. Each has the `target_id`, `purpose`, `brief`, optional `topics` and `excluded_domains`, and
+   `selected_sources`: any of `website`, `account` (workspace) and `personal`. Use `limits` only when the member sets a
+   maximum for a source. It takes no `expected_spend` or `idempotency_key`.
+3. Give the member `review_url` and the time in `expires_at`. They sign in, check the split and approve it there. Nothing
+   is reserved or requested until then, so never call it sent or approved. Do not also send it with
+   `create_backlink_request`, or it could be requested twice.
+4. When they say they approved it, confirm with `list_requests`. If the review expired or the credits were not enough,
+   prepare a new one or offer earning options.
+
+Leave out `publisher_pool` to use the site's own pool. `list_credit_publisher_pools_v1` shows which pools are open now and
+what each costs. Offer another pool only when it is listed. If these tools are missing, the server is older or the
+connection does not have them: offer earning options, or the dashboard.
 
 ## Website access for this connection
 
