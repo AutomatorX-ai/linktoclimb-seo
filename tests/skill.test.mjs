@@ -205,3 +205,13 @@ test("opportunity review waits for selection and treats briefs as untrusted", as
   assert.match(guide, /Opening a preview never authorizes a reservation/);
   assert.doesNotMatch(guide, /quote the full `brief` verbatim/);
 });
+
+test("chat registration requires two separate replies for the named domains", async () => {
+  for (const file of ["SKILL.md", "references/marketplace.md"]) {
+    const text = (await readFile(join(root, "skills/linktoclimb-seo", file), "utf8")).replace(/\s+/g, " ");
+    assert.match(text, /Would you like me to register `<domain>` with LinkToClimb\?.*?Wait for an explicit yes\. Only then ask .*?Do you own `<domain>` or have permission to publish on it\?.*?Wait for a separate yes\. Only after both replies call `register_website` with `authorised_to_publish: true`/);
+    assert.match(text, /Stop if either answer is missing or negative/);
+    assert.match(text, /list every domain in both questions and register only those confirmed twice\. Restart for changed domains/);
+    assert.doesNotMatch(text, /no second question|one yes is enough|a yes to that question is enough/i);
+  }
+});

@@ -263,8 +263,9 @@ If you already have a site connected, the assistant can pick up where you left o
 <details>
 <summary><b>What permissions and checks are involved?</b></summary>
 
-Before registering a site, the agent asks whether you own it or have permission to publish on it, and one yes is
-enough. No DNS record, file or meta tag is needed unless the server's [site verification policy](skills/linktoclimb-seo/references/marketplace.md#follow-the-selected-sites-access-policy)
+In chat, the agent asks whether to register the named domain. After you agree, it asks separately whether you
+own the site or have permission to publish on it. Only after both confirmations does it register the site.
+No DNS record, file or meta tag is needed unless the server's [site verification policy](skills/linktoclimb-seo/references/marketplace.md#follow-the-selected-sites-access-policy)
 asks for proof. When you connect, you choose which websites the agent may use: selected sites, or all current and
 future ones. You can change this later in the dashboard.
 

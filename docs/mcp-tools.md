@@ -17,6 +17,10 @@ behaviour and compatibility, not internal rules.
 
 ## Website access
 
+Before calling `register_website`, ask whether to register the named domains. Wait for agreement, then separately
+ask whether the member owns each site or has permission to publish on it. Explain that registration records the
+declaration. Send `authorised_to_publish: true` only for domains explicitly confirmed in both replies.
+
 Read `next_action` from `get_website_status` for each site. For `verify_ownership` or `verify_domain_control`, direct the member to Ownership in the dashboard website settings. Wait for the member to complete the check there, then refresh status. Never handle verification values in chat. A server that accepts declared access can return `submit_website_evaluation` while ownership
 is still pending. The optional `access_allowed` field describes publishing access independently of
 verified ownership. See the [onboarding decisions](../skills/linktoclimb-seo/references/marketplace.md#follow-the-selected-sites-access-policy).
