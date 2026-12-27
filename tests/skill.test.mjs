@@ -185,3 +185,14 @@ test("shared credits are prepared for browser approval and never spent by the ag
   assert.match(section, /Do not also send it with `create_backlink_request`/);
   assert.match(guide, /#when-the-sites-own-credits-are-short/);
 });
+
+test("setup permissions are separate and ownership stays in the dashboard", async () => {
+  const skill = await readFile(join(root, "skills/linktoclimb-seo/SKILL.md"), "utf8");
+  const market = await readFile(join(root, "skills/linktoclimb-seo/references/marketplace.md"), "utf8");
+  assert.match(skill, /explicit approval before configuring MCP/);
+  assert.match(skill, /separately from MCP setup/);
+  assert.match(skill, /chat-only audit with\s+no file changes/);
+  assert.match(market, /settings#verify-ownership/);
+  assert.match(market, /Then call `get_website_status`/);
+  assert.doesNotMatch(skill + market, /get_ownership_instructions|check_ownership/);
+});

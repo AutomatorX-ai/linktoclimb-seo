@@ -17,8 +17,7 @@ behaviour and compatibility, not internal rules.
 
 ## Website access
 
-Read `next_action` from `get_website_status` for each site. Only `verify_ownership` calls for a domain
-challenge. A server that accepts declared access can return `submit_website_evaluation` while ownership
+Read `next_action` from `get_website_status` for each site. For `verify_ownership` or `verify_domain_control`, direct the member to Ownership in the dashboard website settings. Wait for the member to complete the check there, then refresh status. Never handle verification values in chat. A server that accepts declared access can return `submit_website_evaluation` while ownership
 is still pending. The optional `access_allowed` field describes publishing access independently of
 verified ownership. See the [onboarding decisions](../skills/linktoclimb-seo/references/marketplace.md#follow-the-selected-sites-access-policy).
 
@@ -67,8 +66,6 @@ Older servers may omit these fields and tools.
 | `declare_site_access` | marketplace:write | Confirm publishing access |
 | `pause_participation` | marketplace:write | Pause a website |
 | `resume_participation` | marketplace:write | Resume a paused website |
-| `get_ownership_instructions` | marketplace:read | Get ownership verification instructions |
-| `check_ownership` | marketplace:write | Check website ownership |
 | `get_evaluation_criteria` | marketplace:write | Start a website evaluation |
 | `check_website_again` | marketplace:write | Check a website again |
 | `submit_website_evaluation` | marketplace:write | Submit a website evaluation |

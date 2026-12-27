@@ -24,15 +24,19 @@ export function siteDir(root, domain) {
 }
 
 /** Creates the site folder and keeps .linktoclimb/ out of Git. Requires a repository root. */
-export async function init(root, domain) {
+export async function init(root, domain, { approved = false } = {}) {
   const r = resolve(root);
   if (!existsSync(join(r, ".git"))) throw Error("No repository here: deliver the report in chat and say no history was saved");
   const dir = siteDir(r, domain);
-  await mkdir(join(dir, "reports"), { recursive: true });
   const ignore = join(r, ".gitignore");
   const current = existsSync(ignore) ? await readFile(ignore, "utf8") : "";
   const store = relative(r, dir).split(sep)[0];
   const ignored = current.split(/\r?\n/).some(line => line.replace(/^\/|\/$/g, "") === store);
+  const reports = join(dir, "reports");
+  if ((!existsSync(reports) || !ignored) && approved !== true) {
+    throw Error("Ask before enabling local history and updating .gitignore. Only after approval run init <domain> --approve-history. Otherwise report in chat.");
+  }
+  await mkdir(reports, { recursive: true });
   if (!ignored) {
     await appendFile(ignore, `${current && !current.endsWith("\n") ? "\n" : ""}# LinkToClimb local SEO history\n${store}/\n`);
   }
@@ -188,7 +192,7 @@ async function main(argv) {
   };
   const root = flag("--root", process.cwd());
   let out;
-  if (command === "init") out = await init(root, domain);
+  if (command === "init") out = await init(root, domain, { approved: rest.includes("--approve-history") });
   else if (command === "save") {
     const file = rest.find((a) => !a.startsWith("--") && ![flag("--label"), flag("--env"), flag("--root")].includes(a));
     if (!file) throw Error("save <domain> <audit.json> [--label baseline] [--env production]");

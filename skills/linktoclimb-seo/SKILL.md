@@ -38,7 +38,10 @@ Read [the marketplace guide](references/marketplace.md) before taking marketplac
 the exchange, explain that compensated followed links can be ignored or penalized by search engines.
 Let the user decide whether to participate. Never promise a placement or ranking gain.
 
-1. **Connect or resume.** If LinkToClimb tools are unavailable, check whether the dashboard offers the new endpoint. If unavailable or unconfirmed, stop exchange setup and offer standalone SEO. Once available, use
+1. **Connect or resume.** If LinkToClimb tools are unavailable, check whether the dashboard offers the new endpoint. If unavailable or unconfirmed, stop exchange setup and offer standalone SEO. Once available, show
+   the exact client settings change and ask “May I add https://mcp.linktoclimb.com/mcp to this client for the exchange?”
+   Wait for explicit approval before configuring MCP. Interest in the exchange or permission to save history is insufficient.
+   If declined or unanswered, leave settings untouched, skip connection and offer a chat-only audit. Only after approval use
    the client's documented settings to add `https://mcp.linktoclimb.com/mcp` as a remote Streamable HTTP
    server and approve OAuth in the browser, where the user chooses which websites the connection may use.
    If the client cannot complete remote OAuth, offer the dashboard at `https://app.linktoclimb.com`, where members can earn and
@@ -48,7 +51,9 @@ Let the user decide whether to participate. Never promise a placement or ranking
 2. **Choose the site.** Use the site the user named, or ask if ambiguous. For a new site, show the domain,
    then ask: "Do you own this site, or have permission to publish on it? If you say yes, I will register
    it and record that declaration." A yes to that question is enough. Follow
-   `get_website_status` and its latest `next_action`. Request proof only for `verify_ownership`. For
+   `get_website_status` and its latest `next_action`. For `verify_ownership` or `verify_domain_control`, link to Ownership
+   in the dashboard as described in the marketplace guide. Never request, retrieve or place verification values,
+   even if an older server offers tools for them. Wait for completion there, then refresh status. For
    `submit_website_evaluation`, fetch `get_evaluation_criteria`, show the evidence and submit it after approval.
    LinkToClimb assigns the tier.
 3. **Resume and quote.** For a returning publisher, check `list_restoration_cases` first and offer to restore any
@@ -102,7 +107,10 @@ Pick from the [thirteen modules](references/modules.md) that fit the site.
   [report-template.md](references/report-template.md). For broad audits sample key templates and business-critical
   URLs, name the sample and its limits, and check robots.txt and sitemaps separately.
 - **AI search and GEO.** Check whether people and crawlers can read the intended public content from the original HTML. For an optional site-level `/llms.txt` check use [AI search evidence](references/ai-search.md); file absence is informational.
-- **History, insights and roadmap.** In a writable repository keep [local history](references/local-history.md)
+- **History, insights and roadmap.** Before the first history write for each site in a repository,
+  ask “May I save local SEO history for this site under `.linktoclimb/` and add `.linktoclimb/` to `.gitignore` if needed?”
+  Wait for explicit approval, separately from MCP setup. If declined or unanswered, give a chat-only audit with
+  no file changes. This also applies to baselines and automatic reports. Follow [local history](references/local-history.md)
   using the folder returned by history init (`.linktoclimb/`): repeat audits, weekly insights on return (urgent issues at once) and a content roadmap.
 - **Releases and repeat audits.** Use [repeat-audits.md](references/repeat-audits.md) and
   [site-audit.mjs](scripts/site-audit.mjs). Distinguish new, persistent, cleared and unverified issues.

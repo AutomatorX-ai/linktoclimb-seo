@@ -1,4 +1,8 @@
-LinkToClimb Team · v0.8.7
+LinkToClimb Team · v0.8.8
+
+Ownership verification stays in your dashboard. Open Ownership in your website settings, complete the check there and ask your agent to refresh the status. Keep verification values out of chat.
+
+Your agent now asks before connecting the exchange server and before saving history for each website in a repository. You can decline either and get an audit in chat. If you use the history script directly, run `history.mjs init <domain> --approve-history` once before the first save.
 
 Watch Garden Guides find an article idea, earn credits and request a backlink. The README walkthrough uses the actual dashboard with simulated activity. See when credits are held and where to find the published link after verification.
 
