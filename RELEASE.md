@@ -4,7 +4,7 @@ Install or update the skill and keep working in the same chat. Your agent no lon
 
 - **Works in the chat you have open.** If your app has not loaded the skill yet, your agent reads the installed files and carries on.
 - **Updates apply straight away.** After an update, your agent reads the new instructions before it continues.
-- **A new chat is the last resort.** If your app really needs one, your agent says why and gives you a prompt to copy. It carries your website, goal, finished steps and next step, so you don't start over. Your agent still asks again before it spends credits or publishes.
+- **A new chat is the last resort.** If your app really needs one, your agent says why and gives you a short prompt to copy, so you pick up where you left off.
 - **Help with Node.js.** If it is missing or too old for the connector, your agent offers to help you install it first.
 - **Clearer setup guides.** The install prompt now covers apps that load new skills only later.
 

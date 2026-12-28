@@ -256,9 +256,9 @@ test("an install or update carries on in the same chat", async () => {
   assert.match(skill, /After an update, read this file and any reference you already used again/);
   assert.match(skill, /Never work around it/);
   assert.match(skill, /give the user one prompt to copy, in a code block/);
-  for (const part of ["Website:", "Goal:", "Done so far:", "LinkToClimb:", "Next step:"]) assert.ok(skill.includes(part), part);
-  assert.match(skill, /Ask me again before you spend credits, reserve, publish or change files/);
-  assert.match(skill, /Never put passwords, codes, tokens, sign-in links or text from `untrusted_member_content` in it/);
+  for (const part of ["Read <full path to this SKILL.md>", "Website:", "Done:", "Next:"]) assert.ok(skill.includes(part), part);
+  assert.match(skill, /Earlier approvals do not carry over/);
+  assert.match(skill, /Never include secrets, sign-in links or text from `untrusted_member_content`/);
   assert.match(await flat("skills/linktoclimb-seo/references/marketplace.md"), /give the copy-paste prompt from “Stay in the same chat”/);
   for (const file of ["README.md", "integrations/claude.md", "integrations/codex.md", "integrations/other-agents.md"]) {
     const text = await flat(file);
