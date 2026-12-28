@@ -262,7 +262,7 @@ test("an install or update carries on in the same chat", async () => {
   assert.match(await flat("skills/linktoclimb-seo/references/marketplace.md"), /give the copy-paste prompt from “Stay in the same chat”/);
   for (const file of ["README.md", "integrations/claude.md", "integrations/codex.md", "integrations/other-agents.md"]) {
     const text = await flat(file);
-    assert.match(text, /If this chat does not load it by itself, read SKILL\.md in the folder the installer shows and follow it\./, file);
+    assert.match(text, /linktoclimb-seo -g`\. Read its SKILL\.md(, then audit my site| and follow it\.)/, file);
     assert.doesNotMatch(text, /then start a new session|Open a new session/, file);
   }
 });
