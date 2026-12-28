@@ -9,16 +9,18 @@ current documentation; these are general setup options, not a claim that each ho
 If your client is supported by the skills installer and can run commands, paste this prompt into it:
 
 ```text
-Install the LinkToClimb SEO skill by running `npx skills add AutomatorX-ai/linktoclimb-seo -g`. Then audit my site and show me the first three things worth fixing.
+Install the LinkToClimb SEO skill by running `npx skills add AutomatorX-ai/linktoclimb-seo -g`. If this chat does not load it by itself, read SKILL.md in the folder the installer shows and follow it. Then audit my site and show me the first three things worth fixing.
 ```
 
-Or install it from a terminal, choose your client if asked, then start a new session:
+Or install it from a terminal and choose your client if asked:
 
 ```bash
 npx skills add AutomatorX-ai/linktoclimb-seo -g
 ```
 
 The `-g` installs it once for all your projects. Leave it out to install in the current project only.
+
+If a chat you already had open does not know the skill, ask it to read `SKILL.md` in the folder the installer showed. You do not need a new session.
 
 Otherwise, unpack the standalone skill ZIP from [GitHub Releases](https://github.com/automatorx-ai/linktoclimb-seo/releases)
 or copy `skills/linktoclimb-seo` from a checkout into the skills location documented by your client. Keep `SKILL.md`,

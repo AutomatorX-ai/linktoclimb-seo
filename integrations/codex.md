@@ -8,16 +8,18 @@
 Paste this prompt into Codex:
 
 ```text
-Install the LinkToClimb SEO skill by running `npx skills add AutomatorX-ai/linktoclimb-seo -g`. Then audit my site and show me the first three things worth fixing.
+Install the LinkToClimb SEO skill by running `npx skills add AutomatorX-ai/linktoclimb-seo -g`. If this chat does not load it by itself, read SKILL.md in the folder the installer shows and follow it. Then audit my site and show me the first three things worth fixing.
 ```
 
-Or install it from a terminal, then start a new session:
+Or install it from a terminal:
 
 ```bash
 npx skills add AutomatorX-ai/linktoclimb-seo -g --agent codex
 ```
 
 The `-g` installs it once for all your projects. Leave it out to install in the current project only.
+
+If a chat you already had open does not know the skill, ask it to read `SKILL.md` in the folder the installer showed. You do not need a new session.
 
 Or copy the whole skill folder from a checkout into your personal skills folder:
 

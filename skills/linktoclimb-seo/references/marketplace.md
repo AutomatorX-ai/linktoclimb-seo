@@ -26,7 +26,8 @@ Refresh the account after acceptance. Never accept on behalf of a member.
 
 [scripts/connect.mjs](../scripts/connect.mjs) signs in once and calls the LinkToClimb tools from any chat that can run
 commands with Node 20 or later and has a browser on the same computer. It changes no client settings, so nothing needs
-a reload or a restart. Resolve its path from the skill folder.
+a reload or a restart. Resolve its path from the skill folder, even if the client has not loaded the skill itself.
+If Node is missing or older than version 20, say so and offer to help install it before you try the client route.
 
 1. `node connect.mjs status` shows whether this computer is already connected. If it is, do not sign in again.
 2. After the user chooses “Open in browser”, run `node connect.mjs login` in the background, so the chat stays usable.
@@ -63,7 +64,8 @@ settings unchanged and offer a chat-only audit.
 2. When it finishes, check for the LinkToClimb tools and continue with `get_account`.
 3. If it is connected but this chat has no LinkToClimb tools, the client loads them later. Say so plainly and give the one
    step it needs: `/reload-mcp` in Hermes, `linktoclimb` under `/mcp` in the Claude Code terminal, or a reopened chat
-   elsewhere. Do not sign in again.
+   elsewhere. Do not sign in again. If the user would rather stay in this chat and you can run commands here, offer the
+   connector above instead, and say that it needs its own approval in the browser.
 4. On `insufficient_scope`, the connection was approved before one approval covered everything. Reconnect once.
 5. Never run `claude mcp remove` as cleanup or troubleshooting without asking. It can also clear the saved sign-in.
 

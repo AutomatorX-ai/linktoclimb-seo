@@ -1,16 +1,16 @@
-LinkToClimb Team · v0.9.0
+LinkToClimb Team · v0.9.1
 
-Connect LinkToClimb once and use it straight away in the same chat. Your agent asks first, opens the page where you sign in or sign up, and carries on when you approve. That one approval covers everything the exchange needs.
+Install or update the skill and keep working in the same chat. Your agent no longer asks for a new session just because the skill is new.
 
-- **No reload.** The skill has its own connector, so your agent no longer changes your app's settings or asks you to restart the chat. It needs Node.js 20 or later and a browser on the same computer. Elsewhere, your agent uses your app's own connection.
-- **One sign-in for this computer.** Other agents on your computer that use the skill share it. It is saved in a file only your user account can read. You can disconnect it under AI Agents in your LinkToClimb dashboard, or ask your agent to disconnect this computer.
-- **Your agent waits for the website check.** Most finish within a few minutes, so it keeps looking for up to three minutes before asking you to come back.
-- **Fewer questions.** The warning that you can't swap your website later now comes with the question about submitting it.
-- **Better audits of JavaScript sites.** Pages with almost no text before JavaScript runs are now flagged first, and your agent checks an article as well as your main pages.
+- **Works in the chat you have open.** If your app has not loaded the skill yet, your agent reads the installed files and carries on.
+- **Updates apply straight away.** After an update, your agent reads the new instructions before it continues.
+- **A new chat is the last resort.** If your app really needs one, your agent says why and gives you the request to paste there.
+- **Help with Node.js.** If it is missing or too old for the connector, your agent offers to help you install it first.
+- **Clearer setup guides.** The install prompt now covers apps that load new skills only later.
 
-Your agent still asks before it reserves a request, holds credits or publishes.
+Some apps limit commands or internet access, and chats that run on another computer cannot use the connector. There, your agent uses your app's own connection, which may need a reload.
 
-Update with `npx skills update linktoclimb-seo -g`, then start a new session. Leave out `-g` if you installed it in one project.
+To update in an open chat, ask your agent: “Run `npx skills update linktoclimb-seo -g`, then read the updated SKILL.md and continue.” Leave out `-g` if you installed it in one project.
 
 Free credit is not always available, and a request does not guarantee a backlink. Compensated followed links can carry
 search penalties. Review each placement before participating. SEO workflows work without a LinkToClimb account.
