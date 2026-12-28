@@ -207,6 +207,17 @@ test("setup permissions are separate and ownership stays in the dashboard", asyn
   assert.doesNotMatch(skill + market, /get_ownership_instructions|check_ownership/);
 });
 
+test("connecting asks first, then the agent opens sign-in itself", async () => {
+  const skill = await readFile(join(root, "skills/linktoclimb-seo/SKILL.md"), "utf8");
+  const market = await readFile(join(root, "skills/linktoclimb-seo/references/marketplace.md"), "utf8");
+  assert.match(skill, /Connect LinkToClimb\?.*https:\/\/mcp\.linktoclimb\.com\/mcp.*open your browser/);
+  assert.match(skill, /“Open in browser” and “Not now”/);
+  assert.match(skill, /Never open the browser first/);
+  assert.match(market, /start sign-in yourself instead of giving them a command/);
+  assert.match(market, /Never ask for a code,\s+token or redirect URL in chat/);
+  assert.match(market, /this chat has no LinkToClimb tools, say so plainly/);
+});
+
 test("opportunity review waits for selection and treats briefs as untrusted", async () => {
   const guide = await readFile(join(root, "skills/linktoclimb-seo/references/marketplace.md"), "utf8");
   assert.match(guide, /Which one would you like to review.*and wait/);
