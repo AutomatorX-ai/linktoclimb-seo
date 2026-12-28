@@ -19,6 +19,7 @@ import { createServer } from "node:http";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { isCliEntry } from "./cli-entry.mjs";
+import { page } from "./page.mjs";
 
 const MCP_URL = "https://mcp.linktoclimb.com/mcp";
 const AUTH_ORIGIN = "https://app.linktoclimb.com";
@@ -169,9 +170,6 @@ function openBrowser(url) {
   });
 }
 
-const page = (title, text) =>
-  `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${title}</title><body style="font:16px/1.5 system-ui;margin:15vh auto;max-width:26rem;padding:0 1rem"><h1 style="font-size:1.5rem">${title}</h1><p>${text}</p>`;
-
 export async function login({ env = process.env, browser = openBrowser, say = console.log, wait = LOGIN_MS } = {}) {
   const { mcp, auth } = endpoints(env);
   const file = storePath(env);
@@ -185,17 +183,17 @@ export async function login({ env = process.env, browser = openBrowser, say = co
   });
   const server = createServer((req, res) => {
     const url = new URL(req.url, "http://127.0.0.1");
-    const reply = (status, title, text) =>
+    const reply = (status, title, text, options) =>
       res
         .writeHead(status, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "referrer-policy": "no-referrer", connection: "close" })
-        .end(page(title, text));
+        .end(page(title, text, options));
     if (url.pathname !== "/callback") return reply(404, "Not found", "This page is only used while signing in.");
     // Anything on this computer can call this address, so ignore answers that do not carry our own state.
     if (url.searchParams.get("state") !== state) return reply(400, "Sign-in not recognised", "Go back to your chat and start again.");
     const iss = url.searchParams.get("iss");
     if (iss && iss !== issuer) return reply(400, "Sign-in not recognised", "Go back to your chat and start again.");
     const code = url.searchParams.get("code");
-    if (code) reply(200, "LinkToClimb is connected", "You can close this tab. Your agent carries on in the chat.");
+    if (code) reply(200, "Agent connected", "You can close this tab and return to your chat to continue.", { success: true });
     else reply(200, "LinkToClimb was not connected", "Nothing changed. Go back to your chat to try again.");
     finish(code ? { code } : { denied: true });
   });

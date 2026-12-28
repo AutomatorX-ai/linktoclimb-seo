@@ -1,16 +1,9 @@
-LinkToClimb Team · v0.9.1
+LinkToClimb Team · v0.9.2
 
-Install or update the skill and keep working in the same chat. Your agent no longer asks for a new session just because the skill is new.
+The page you see after signing in now looks like LinkToClimb and celebrates the connection.
 
-- **Works in the chat you have open.** If your app has not loaded the skill yet, your agent reads the installed files and carries on.
-- **Updates apply straight away.** After an update, your agent reads the new instructions before it continues.
-- **A new chat is the last resort.** If your app really needs one, your agent says why and gives you a short prompt to copy, so you pick up where you left off.
-- **Help with Node.js.** If it is missing or too old for the connector, your agent tells you and links to the official download.
-- **Clearer setup guides.** The install prompt now covers apps that load new skills only later.
-
-Some apps limit commands or internet access, and chats that run on another computer cannot use the connector. There, your agent uses your app's own connection, which may need a reload.
-
-To update in an open chat, ask your agent: “Run `npx skills update linktoclimb-seo -g`, then read the updated SKILL.md and continue.” Leave out `-g` if you installed it in one project.
+- **A branded sign-in result.** After you approve access, the page in your browser shows the LinkToClimb logo and colours, a green check mark and “Agent connected”, with a short burst of confetti. If your device asks for reduced motion, the confetti stays off.
+- **The same for errors.** If the sign-in is declined or not recognised, the page uses the same design and tells you to go back to your chat.
 
 Free credit is not always available, and a request does not guarantee a backlink. Compensated followed links can carry
 search penalties. Review each placement before participating. SEO workflows work without a LinkToClimb account.
