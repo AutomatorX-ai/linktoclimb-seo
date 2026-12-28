@@ -27,7 +27,8 @@ Refresh the account after acceptance. Never accept on behalf of a member.
 [scripts/connect.mjs](../scripts/connect.mjs) signs in once and calls the LinkToClimb tools from any chat that can run
 commands with Node 20 or later and has a browser on the same computer. It changes no client settings, so nothing needs
 a reload or a restart. Resolve its path from the skill folder, even if the client has not loaded the skill itself.
-If Node is missing or older than version 20, say so and offer to help install it before you try the client route.
+If Node is missing or older than version 20, say so and link to https://nodejs.org/en/download before you try the
+client route. Install software only if the user clearly asks you to.
 
 1. `node connect.mjs status` shows whether this computer is already connected. If it is, do not sign in again.
 2. After the user chooses “Open in browser”, run `node connect.mjs login` in the background, so the chat stays usable.

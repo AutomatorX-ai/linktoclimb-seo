@@ -5,7 +5,7 @@ Install or update the skill and keep working in the same chat. Your agent no lon
 - **Works in the chat you have open.** If your app has not loaded the skill yet, your agent reads the installed files and carries on.
 - **Updates apply straight away.** After an update, your agent reads the new instructions before it continues.
 - **A new chat is the last resort.** If your app really needs one, your agent says why and gives you a short prompt to copy, so you pick up where you left off.
-- **Help with Node.js.** If it is missing or too old for the connector, your agent offers to help you install it first.
+- **Help with Node.js.** If it is missing or too old for the connector, your agent tells you and links to the official download.
 - **Clearer setup guides.** The install prompt now covers apps that load new skills only later.
 
 Some apps limit commands or internet access, and chats that run on another computer cannot use the connector. There, your agent uses your app's own connection, which may need a reload.
