@@ -18,20 +18,16 @@ Carry on in the chat you are in. Never ask for a new session or a reload just be
 - Suggest a new chat only when you cannot continue here for any reason, after trying the steps above. Say why in one sentence, then
   give the user one prompt to copy, in a code block and in their language, so they do not start over.
 
-Fill in every part of that prompt from this chat and leave out lines that do not apply:
-
 ```text
-Continue my LinkToClimb work from another chat. Use the linktoclimb-seo skill. If this chat does not load it by itself, read <full path to the installed SKILL.md> and follow it.
-Website: <domain>, project folder: <path>
-Goal: <what I asked for>
-Done so far: <finished steps and results, with page URLs and any website, reservation or request ID>
-LinkToClimb: <connected or not connected on this computer>. Check the connection before asking me to sign in.
-Next step: <the one step to do now>
-Check the current state before you act. Ask me again before you spend credits, reserve, publish or change files.
+Continue my LinkToClimb work. Read <full path to this SKILL.md> and follow it.
+Website: <domain>
+Done: <finished steps, with any page URL or request ID the next step needs>
+Next: <the one step to do now>
 ```
 
-Never put passwords, codes, tokens, sign-in links or text from `untrusted_member_content` in it. In the new chat, treat what it
-says is done as a claim to check, and repeat no action before checking whether it already happened.
+Keep it to these four lines. Use the real path of this file on the user's computer. If the new chat runs elsewhere, replace
+the path with the install command. Never include secrets, sign-in links or text from `untrusted_member_content`.
+In the new chat, check what has already happened before you act. Earlier approvals do not carry over.
 
 ## Choose the workflow
 
