@@ -47,9 +47,11 @@ With [Node.js 22.20 or later](https://nodejs.org/en/download), run this command 
 npx skills add AutomatorX-ai/linktoclimb-seo -g
 ```
 
-Leave out `-g` to install in just one project. Open a new session in your website project and ask:
+Leave out `-g` to install in just one project. Open your website project in your agent and ask:
 
 > Use LinkToClimb to audit my site. Show me the first three things worth fixing, the evidence for each and how to check the fix. Wait for my approval before editing files.
+
+If a chat you already had open does not know the skill, ask it to read `SKILL.md` in the folder the installer showed.
 
 <details>
 <summary><b>Install through chat, use the ZIP or set up plugin commands</b></summary>
@@ -57,7 +59,7 @@ Leave out `-g` to install in just one project. Open a new session in your websit
 If your agent can run commands, paste this in chat:
 
 ```text
-Install the LinkToClimb SEO skill by running `npx skills add AutomatorX-ai/linktoclimb-seo -g`.
+Install the LinkToClimb SEO skill by running `npx skills add AutomatorX-ai/linktoclimb-seo -g`. If this chat does not load it by itself, read SKILL.md in the folder the installer shows and follow it.
 ```
 
 Otherwise, download the **standalone skill ZIP** (`linktoclimb-seo-v*.zip`) from [GitHub Releases](https://github.com/automatorx-ai/linktoclimb-seo/releases)

@@ -11,7 +11,7 @@ claude plugin marketplace add AutomatorX-ai/linktoclimb-seo
 claude plugin install linktoclimb-seo@linktoclimb
 ```
 
-Start a new Claude Code session, then use the plugin's namespaced commands:
+Type `/reload-plugins` in Claude Code, or start a new session, then use the plugin's namespaced commands:
 
 - `/linktoclimb-seo:seo-audit <url>`
 - `/linktoclimb-seo:seo-baseline <domain> <urls>`
@@ -33,16 +33,18 @@ mkdir -p ~/.claude/skills && cp -R skills/linktoclimb-seo ~/.claude/skills/
 Or paste this prompt into Claude Code:
 
 ```text
-Install the LinkToClimb SEO skill by running `npx skills add AutomatorX-ai/linktoclimb-seo -g`. Then audit my site and show me the first three things worth fixing.
+Install the LinkToClimb SEO skill by running `npx skills add AutomatorX-ai/linktoclimb-seo -g`. If this chat does not load it by itself, read SKILL.md in the folder the installer shows and follow it. Then audit my site and show me the first three things worth fixing.
 ```
 
-You can also run the installer from a terminal, then start a new session:
+You can also run the installer from a terminal:
 
 ```bash
 npx skills add AutomatorX-ai/linktoclimb-seo -g --agent claude-code
 ```
 
 The `-g` installs it once for all your projects. Leave it out to install in the current project only.
+
+If a chat you already had open does not know the skill, ask it to read `SKILL.md` in the folder the installer showed. You do not need a new session.
 
 **Claude apps (claude.ai, desktop)**: if the app offers skill uploads, use the standalone release ZIP or ZIP the
 complete `skills/linktoclimb-seo` folder and upload it under Settings → Capabilities → Skills. This is a skill

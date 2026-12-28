@@ -249,6 +249,19 @@ test("one sign-in covers the exchange and works in the same chat", async () => {
   assert.match(market, /every 30 seconds for up to 3 minutes/);
 });
 
+test("an install or update carries on in the same chat", async () => {
+  const flat = async (file) => (await readFile(join(root, file), "utf8")).replace(/\s+/g, " ");
+  const skill = await flat("skills/linktoclimb-seo/SKILL.md");
+  assert.match(skill, /Never ask for a new session or a reload just because the skill was installed or updated/);
+  assert.match(skill, /After an update, read this file and any reference you already used again/);
+  assert.match(skill, /Never work around it/);
+  for (const file of ["README.md", "integrations/claude.md", "integrations/codex.md", "integrations/other-agents.md"]) {
+    const text = await flat(file);
+    assert.match(text, /If this chat does not load it by itself, read SKILL\.md in the folder the installer shows and follow it\./, file);
+    assert.doesNotMatch(text, /then start a new session|Open a new session/, file);
+  }
+});
+
 test("a page that needs JavaScript is flagged, an ordinary short page is not", async () => {
   const shell = '<title>App</title><div id="root"></div><script type="module" src="/app.js"></script>';
   assert.equal(auditHtml(shell, "https://garden.example/").needs_javascript, true);

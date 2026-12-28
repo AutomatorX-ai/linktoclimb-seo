@@ -6,6 +6,18 @@ license: MIT
 
 # LinkToClimb
 
+## Just installed or updated
+
+Carry on in the chat you are in. Never ask for a new session or a reload just because the skill was installed or updated.
+
+- If the client has not loaded the skill, read this file and the references you need straight from the folder the
+  installer printed. The folder differs by client. Run the scripts from there too.
+- After an update, read this file and any reference you already used again before you continue. Earlier copies in the
+  chat are out of date.
+- If the client blocks a command, the network or the browser, use its normal permission request. Never work around it.
+- Suggest a new chat only when you cannot read the installed files or the client itself needs one. Say why in one
+  sentence, and give the user the request to paste there so they do not start over.
+
 ## Choose the workflow
 
 When the user's goal is unclear (for example they just open LinkToClimb or ask how to start), name the site if you
