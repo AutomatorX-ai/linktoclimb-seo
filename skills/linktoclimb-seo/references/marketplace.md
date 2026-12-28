@@ -22,6 +22,27 @@ receives the authorization automatically. On expiry or `insufficient_scope`, rec
 For `legal_acceptance_required`, use `get_account` and offer its `legal.review_url` for personal review.
 Refresh the account after acceptance. Never accept on behalf of a member.
 
+After the user chooses “Open in browser”, start sign-in yourself instead of giving them a command:
+
+1. Use the client's own connect action if you can call it. Otherwise run its documented login command in the
+   background, so the chat stays usable. Allow about ten minutes.
+2. In Claude Code the command is `claude mcp login linktoclimb`, run from the project where the server was added. It
+   needs a terminal. If your shell has none, macOS and Linux can supply one from bash or zsh:
+   - macOS: `script -q /dev/null claude mcp login linktoclimb < <(sleep 600)`
+   - Linux: `script -qec "claude mcp login linktoclimb" /dev/null < <(sleep 600)`
+3. Say the sign-in page is open in the browser and that you will continue when it is approved. Never ask for a code,
+   token or redirect URL in chat, and never repeat the authorization URL.
+4. When the command finishes, check the connection with the client, for example `claude mcp get linktoclimb`. If the
+   LinkToClimb tools are available, continue with `get_account`.
+5. If it is connected but this chat has no LinkToClimb tools, say so plainly: the client loads them when the chat
+   reopens. Ask the user to reopen this chat (in the Claude Code terminal, exit and run `claude --continue`), to
+   reconnect `linktoclimb` from the client's MCP settings, or to start a new chat and say “continue with
+   LinkToClimb”. Do not sign in again.
+6. Never run `claude mcp remove` as cleanup or troubleshooting without asking. It can also clear the saved sign-in.
+
+If the browser cannot open, as in a remote or cloud session, or sign-in fails or times out, explain it once. Offer to
+try again or give the client's own sign-in step for the user to run.
+
 Complete the rest in chat. Read `get_onboarding_status` and `list_websites`, reuse existing sites and
 follow each next action through assessment. External DNS or CMS changes may require the owner.
 Inspect live tool schemas first. If an action is unavailable on an older server, explain what needs

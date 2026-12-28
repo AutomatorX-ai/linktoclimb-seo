@@ -1,8 +1,8 @@
-LinkToClimb Team · v0.8.11
+LinkToClimb Team · v0.8.12
 
-Your agent now handles backlink requests using available credits only. It shows how many links your balance covers and asks before committing credits. If you're short, it can help you find relevant articles to publish and earn credits.
+Connecting LinkToClimb now starts from the chat. Your agent asks first, naming the address it will add. Choose “Open in browser” and it adds the connection and opens the page where you sign in or sign up. When you approve, it carries on. There are no codes or links to paste.
 
-The skill no longer offers top-ups, compares paid placements or prepares checkout links. For billing questions, use the LinkToClimb dashboard.
+In Claude Code, an open chat may need reopening before the LinkToClimb tools appear. Your agent tells you if so. Where it can't open a browser, such as a remote session, it gives you the manual sign-in step.
 
 Update with `npx skills update linktoclimb-seo -g`, then start a new session. Leave out `-g` if you installed it in one project.
 
