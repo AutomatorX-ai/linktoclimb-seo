@@ -65,7 +65,8 @@ settings unchanged and offer a chat-only audit.
 3. If it is connected but this chat has no LinkToClimb tools, the client loads them later. Say so plainly and give the one
    step it needs: `/reload-mcp` in Hermes, `linktoclimb` under `/mcp` in the Claude Code terminal, or a reopened chat
    elsewhere. Do not sign in again. If the user would rather stay in this chat and you can run commands here, offer the
-   connector above instead, and say that it needs its own approval in the browser.
+   connector above instead, and say that it needs its own approval in the browser. When only a new or reopened chat
+   will do, give the copy-paste prompt from “Stay in the same chat” in SKILL.md with it.
 4. On `insufficient_scope`, the connection was approved before one approval covered everything. Reconnect once.
 5. Never run `claude mcp remove` as cleanup or troubleshooting without asking. It can also clear the saved sign-in.
 
