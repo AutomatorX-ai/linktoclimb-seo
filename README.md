@@ -59,7 +59,7 @@ If a chat you already had open does not know the skill, ask it to read `SKILL.md
 If your agent can run commands, paste this in chat:
 
 ```text
-Install the LinkToClimb SEO skill by running `npx skills add AutomatorX-ai/linktoclimb-seo -g`. If this chat does not load it by itself, read SKILL.md in the folder the installer shows and follow it.
+Install the LinkToClimb SEO skill by running `npx skills add AutomatorX-ai/linktoclimb-seo -g`. Read its SKILL.md and follow it.
 ```
 
 Otherwise, download the **standalone skill ZIP** (`linktoclimb-seo-v*.zip`) from [GitHub Releases](https://github.com/automatorx-ai/linktoclimb-seo/releases)

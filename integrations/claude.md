@@ -33,7 +33,7 @@ mkdir -p ~/.claude/skills && cp -R skills/linktoclimb-seo ~/.claude/skills/
 Or paste this prompt into Claude Code:
 
 ```text
-Install the LinkToClimb SEO skill by running `npx skills add AutomatorX-ai/linktoclimb-seo -g`. If this chat does not load it by itself, read SKILL.md in the folder the installer shows and follow it. Then audit my site and show me the first three things worth fixing.
+Install the LinkToClimb SEO skill by running `npx skills add AutomatorX-ai/linktoclimb-seo -g`. Read its SKILL.md, then audit my site and show me the first three things worth fixing.
 ```
 
 You can also run the installer from a terminal:

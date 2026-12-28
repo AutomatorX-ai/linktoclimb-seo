@@ -9,7 +9,7 @@ current documentation; these are general setup options, not a claim that each ho
 If your client is supported by the skills installer and can run commands, paste this prompt into it:
 
 ```text
-Install the LinkToClimb SEO skill by running `npx skills add AutomatorX-ai/linktoclimb-seo -g`. If this chat does not load it by itself, read SKILL.md in the folder the installer shows and follow it. Then audit my site and show me the first three things worth fixing.
+Install the LinkToClimb SEO skill by running `npx skills add AutomatorX-ai/linktoclimb-seo -g`. Read its SKILL.md, then audit my site and show me the first three things worth fixing.
 ```
 
 Or install it from a terminal and choose your client if asked:
