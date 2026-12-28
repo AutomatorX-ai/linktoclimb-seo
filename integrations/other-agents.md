@@ -33,7 +33,17 @@ In a chat-only client, supply the skill instructions, relevant reference files a
 
 ## 2. Connect for optional backlink exchange
 
-Once the [dashboard](https://app.linktoclimb.com) confirms exchange access, use a client with remote Streamable HTTP MCP and browser-based OAuth. Skill loading and MCP authentication are separate client capabilities.
+If your agent can run commands on your computer, ask it to connect LinkToClimb. It asks first, then opens the sign-in
+page in your browser and carries on in the same chat. You approve once, and there are no settings to change and nothing
+to reload. This needs Node.js 20 or later and a browser on that computer. We tested it on macOS against a local copy of
+LinkToClimb, not in every client.
+
+The sign-in is saved for your user account in `~/.config/linktoclimb/` (`%APPDATA%\linktoclimb` on Windows). To
+remove it, ask your agent to disconnect this computer, or disconnect “LinkToClimb skill” under AI Agents in the dashboard.
+
+### Use your client's own connection instead
+
+For a client that cannot run commands, use one with remote Streamable HTTP MCP and browser-based OAuth. Skill loading and MCP authentication are separate client capabilities.
 
 | Setting | Value |
 |---|---|
@@ -43,6 +53,8 @@ Once the [dashboard](https://app.linktoclimb.com) confirms exchange access, use 
 | Authentication | OAuth through the client's connection or sign-in action |
 
 Enter those values using the client's documented MCP settings or configuration format. Start the client's sign-in action, then verify the LinkToClimb domain and review permissions and website access in the browser. Choose Google or an email code when offered. Enter codes only in the browser and keep passwords and tokens out of chat and configuration files.
+
+Some clients load new tools only later. In Hermes type `/reload-mcp`. Elsewhere, reopen the chat if the tools are missing.
 
 After consent, ask the agent to check your LinkToClimb account and exchange rules before taking action. If authorization expires, reconnect from the client. You can revoke the connection in the LinkToClimb dashboard.
 

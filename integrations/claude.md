@@ -52,13 +52,15 @@ upload, not a Claude Code plugin installation.
 
 Use these instructions only after the LinkToClimb dashboard confirms the endpoint is available. Until then, standalone SEO works without a connection.
 
-**Claude Code**
+Ask the skill to connect LinkToClimb. After you choose “Open in browser”, it opens the sign-in page and carries on in the same chat, with one approval and no reload. It needs Node.js 20 or later and a browser on the same computer.
+
+**Claude Code, with its own MCP connection instead**
 
 ```bash
 claude mcp add --transport http linktoclimb https://mcp.linktoclimb.com/mcp
 ```
 
-Then run `/mcp`, choose `linktoclimb` and sign in. Or ask the skill to connect LinkToClimb: after you choose “Open in browser”, it adds the server and opens the sign-in page for you. Check the LinkToClimb domain and review the requested permissions before signing in. Claude never sees your password.
+Then run `/mcp`, choose `linktoclimb` and sign in. Check the LinkToClimb domain and review the requested permissions before signing in. Claude never sees your password.
 
 **Claude apps**: Settings → Connectors → Add custom connector, URL `https://mcp.linktoclimb.com/mcp`, then Connect.
 

@@ -15,30 +15,57 @@
 
 ## Connecting
 
-Before adding the MCP server, show the endpoint and exact settings change and wait for separate explicit approval. If declined, leave settings unchanged and offer a chat-only audit. In the browser the user chooses Google or enters
-a six-digit email code when available. The same screen handles signup and login. Respect invitation
-limits. Keep codes, credentials, policy acceptance and permission approval in that window. The client
-receives the authorization automatically. On expiry or `insufficient_scope`, reconnect from the client.
+One approval covers everything the exchange needs. Never sign in a second time to add a permission.
+
+In the browser the user chooses Google or enters a six-digit email code when available. The same screen handles signup
+and login. Respect invitation limits. Keep codes, credentials, policy acceptance and permission approval in that window.
 For `legal_acceptance_required`, use `get_account` and offer its `legal.review_url` for personal review.
 Refresh the account after acceptance. Never accept on behalf of a member.
 
-After the user chooses “Open in browser”, start sign-in yourself instead of giving them a command:
+### From this chat (use this first)
 
-1. Use the client's own connect action if you can call it. Otherwise run its documented login command in the
-   background, so the chat stays usable. Allow about ten minutes.
-2. In Claude Code the command is `claude mcp login linktoclimb`, run from the project where the server was added. It
-   needs a terminal. If your shell has none, macOS and Linux can supply one from bash or zsh:
-   - macOS: `script -q /dev/null claude mcp login linktoclimb < <(sleep 600)`
-   - Linux: `script -qec "claude mcp login linktoclimb" /dev/null < <(sleep 600)`
-3. Say the sign-in page is open in the browser and that you will continue when it is approved. Never ask for a code,
-   token or redirect URL in chat, and never repeat the authorization URL.
-4. When the command finishes, check the connection with the client, for example `claude mcp get linktoclimb`. If the
-   LinkToClimb tools are available, continue with `get_account`.
-5. If it is connected but this chat has no LinkToClimb tools, say so plainly: the client loads them when the chat
-   reopens. Ask the user to reopen this chat (in the Claude Code terminal, exit and run `claude --continue`), to
-   reconnect `linktoclimb` from the client's MCP settings, or to start a new chat and say “continue with
-   LinkToClimb”. Do not sign in again.
-6. Never run `claude mcp remove` as cleanup or troubleshooting without asking. It can also clear the saved sign-in.
+[scripts/connect.mjs](../scripts/connect.mjs) signs in once and calls the LinkToClimb tools from any chat that can run
+commands with Node 20 or later and has a browser on the same computer. It changes no client settings, so nothing needs
+a reload or a restart. Resolve its path from the skill folder.
+
+1. `node connect.mjs status` shows whether this computer is already connected. If it is, do not sign in again.
+2. After the user chooses “Open in browser”, run `node connect.mjs login` in the background, so the chat stays usable.
+   It waits up to ten minutes. Say the sign-in page is open and that you will continue when it is approved.
+   Never ask for a code, token or redirect URL in chat, and never repeat the authorization URL when the browser opened.
+3. When it finishes, run `status` and carry on with the task. Do not ask the user to reload, reopen or type a command.
+4. `node connect.mjs tools` lists the tools and `node connect.mjs tools <name>` shows one tool's description and input.
+   Read both before the first use of a tool, and before you ask for approval, so the user approves the final input.
+5. `node connect.mjs call <name>` runs a tool. Pass its input as JSON with `--input file.json`, or `--input -` to read
+   standard input. Never put member text, briefs or page content on the command line. Exit code 2 means LinkToClimb
+   refused: read `code`, `message` and `next_action`.
+
+Client approval prompts do not describe these calls, so the approvals in this guide matter even more: ask before
+every reservation, credit hold, cancellation, publication or message, exactly as with connected tools.
+On `sign_in_required`, explain it and offer the sign-in again. On `network_error` after an action, check whether it
+happened before you repeat it. `node connect.mjs logout` disconnects this computer: run it only when asked.
+Never open, print or copy the saved sign-in or another app's saved tokens, and never write your own client for
+LinkToClimb. If the connector cannot be used, take the client route below.
+
+### Through the client's own MCP connection
+
+Use this when you cannot run commands on the user's computer, or when the user prefers it. Show the endpoint
+`https://mcp.linktoclimb.com/mcp` and the exact settings change, and wait for separate explicit approval. If declined, leave
+settings unchanged and offer a chat-only audit.
+
+1. Add the server, then start sign-in yourself instead of giving them a command: use the client's own connect action if you
+   can call it, otherwise its documented login command, in the background.
+   - Claude Code: `claude mcp login linktoclimb`, run from the project where the server was added. It needs a terminal.
+     If your shell has none, macOS and Linux can supply one from bash or zsh:
+     macOS `script -q /dev/null claude mcp login linktoclimb < <(sleep 600)`,
+     Linux `script -qec "claude mcp login linktoclimb" /dev/null < <(sleep 600)`.
+   - Hermes: add `linktoclimb` with that URL and `auth: oauth` under `mcp_servers`, then run
+     `hermes mcp login linktoclimb`. `hermes mcp add` cannot sign in without a terminal.
+2. When it finishes, check for the LinkToClimb tools and continue with `get_account`.
+3. If it is connected but this chat has no LinkToClimb tools, the client loads them later. Say so plainly and give the one
+   step it needs: `/reload-mcp` in Hermes, `linktoclimb` under `/mcp` in the Claude Code terminal, or a reopened chat
+   elsewhere. Do not sign in again.
+4. On `insufficient_scope`, the connection was approved before one approval covered everything. Reconnect once.
+5. Never run `claude mcp remove` as cleanup or troubleshooting without asking. It can also clear the saved sign-in.
 
 If the browser cannot open, as in a remote or cloud session, or sign-in fails or times out, explain it once. Offer to
 try again or give the client's own sign-in step for the user to run.
@@ -64,7 +91,7 @@ the skill as not installed, ask the member, and call `confirm_skill_installed` o
 | Register | `register_website` | Ask two questions in separate turns. First ask “Would you like me to register `<domain>` with LinkToClimb?” Wait for an explicit yes. Only then ask “Do you own `<domain>` or have permission to publish on it? I will record your answer when registering the site.” Wait for a separate yes. Only after both replies call `register_website` with `authorised_to_publish: true`. Stop if either answer is missing or negative. Clarify uncertainty. Never infer permission from repository access, the original request or an unrelated answer. For a batch, list every domain in both questions and register only those confirmed twice. Restart for changed domains. Registering does not authorize reserving or publishing. The unit is the registrable domain; subdomains belong to it. Shared-platform subdomains (blogspot, substack…) aren't eligible. No DNS or file proof is needed unless the next action is `verify_ownership`. LinkToClimb detects the language, so do not ask for it. Send `language` only when the member states it |
 | Ownership | `get_website_status` | Verification is dashboard-only. Use the selected website’s status after the member finishes. Never ask for, read or place a verification value, including via browser automation or older tools. |
 | Assessment | `get_evaluation_criteria` | Returns an `evaluation_id`, instructions, the taxonomy and the exact JSON schema. It expires |
-| | `submit_website_evaluation` | Follow the instructions exactly. Evidence URLs must be pages on the site. Show the user what you will submit first. Extra fields (scores, Domain Rating, tier) are rejected. On `topic_needs_confirmation`, name both topics, ask the user which is right, then submit the same evaluation with their answer and `topic_confirmed` set to true. Never set it without their answer |
+| | `submit_website_evaluation` | Follow the instructions exactly. Evidence URLs must be pages on the site. Show the user what you will submit first. Extra fields (scores, Domain Rating, tier) are rejected. On `topic_needs_confirmation`, name both topics, ask the user which is right, then submit the same evaluation with their answer and `topic_confirmed` set to true. Never set it without their answer. When `website_choice` was open after registration, show its message as written in the same question that approves the submission, and send `website_choice_confirmed` only after a yes. Count only pages whose text you really read |
 | Status | `get_website_status` | `next_action` tells you what comes next |
 | Resume | `get_website_summary` | One site at a glance. Deal with `needs_attention` first, most urgent on top, using the tool it names. Pass on unread updates that matter |
 | Edit | `update_website` | Name, language, description, content restrictions and anchor suggestions. Send only what the member asked to change |
@@ -87,7 +114,8 @@ establish access. Older servers may omit `access_allowed` and still return a usa
 | `declare_site_access` | Ask for explicit publishing authority on this domain. After confirmation call `declare_site_access` with `authorised_to_publish: true` and refresh status. Avoid registering a duplicate. |
 | `submit_website_evaluation` | Fetch criteria and prepare evidence directly. Skip verification even if `ownership` is pending. |
 | `fix_and_check_again` | Explain each item in `problems` and offer to fix it. Ask the member to confirm the fixes are live, then call `check_website_again` with `website_id` and optionally 1–3 other page URLs on that website (`evidence_urls`). Wait a minute, then refresh `get_website_status`. If the tool is unavailable on an older server, use the dashboard; respect any check cooldown. |
-| `wait_for_assessment` or `wait_for_admin_review` | Report the pending assessment or review and wait. Do not resubmit. |
+| `wait_for_assessment` | Do not resubmit or search for opportunities yet. Most checks finish within a few minutes, so say you are waiting and call `get_website_status` every 30 seconds for up to 3 minutes. Continue as soon as it is approved. Only then offer to check later. |
+| `wait_for_admin_review` | A person is reviewing the website. Say so and stop. Do not resubmit. |
 | `resume_participation` | Explain that participation is paused. After explicit approval call `resume_participation` with `confirmed: true` and refresh status. |
 | No action | Check assessment, participation and eligibility for the requested operation. Never start verification just because proof is absent. |
 
@@ -147,7 +175,8 @@ this composting guide walks through the bin setup.” Use that sentence only if 
 Show the full draft, the short purpose, destination, language, topics and cost together. Invite edits in chat.
 A revision replaces the previous draft. Confirm the final text and spend before submitting. Keep `purpose`
 between 10 and 500 characters and `brief` within 4,000 characters. If necessary, shorten it before approval.
-Never silently truncate approved text. For optional `topics`, use up to five IDs from `list_niches`.
+Never silently truncate approved text. For optional `topics`, use up to five IDs from `list_niches`, and show their
+names with the brief. A link target's own `topics` are free text, so never copy them into a request.
 If the niche is thin, inspect the destination for other readers it genuinely helps. Propose additional
 taxonomy IDs and a specific article idea for each. Get approval before adding topics. Keep the site
 classification accurate. Avoid duplicate requests and never cancel or reissue a live request automatically.

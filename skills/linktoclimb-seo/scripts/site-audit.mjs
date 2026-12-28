@@ -180,6 +180,8 @@ export function snapshot(pages, robots = {}) {
     if (/\b(noindex|none)\b/i.test(directives)) add(p, "Indexing directive", directives, "First");
     if (!p.title) add(p, "Missing title", "Empty or absent title element", "First");
     if (!p.meta_description) add(p, "Missing description", "No description in source");
+    if (p.needs_javascript)
+      add(p, "Almost no text in source", `${p.word_count} words and no links before JavaScript runs. Check the rendered page`, "First");
     if (!p.h1.some(Boolean)) add(p, "Missing main heading", "No non-empty H1 in source");
     if (p.canonical_count > 1) add(p, "Multiple canonicals", String(p.canonical_count), "First");
     if (p.canonical_count && p.canonical_url !== p.url)
