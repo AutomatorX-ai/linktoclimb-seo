@@ -6,7 +6,7 @@ license: MIT
 
 # LinkToClimb
 
-## Just installed or updated
+## Stay in the same chat
 
 Carry on in the chat you are in. Never ask for a new session or a reload just because the skill was installed or updated.
 
@@ -15,8 +15,23 @@ Carry on in the chat you are in. Never ask for a new session or a reload just be
 - After an update, read this file and any reference you already used again before you continue. Earlier copies in the
   chat are out of date.
 - If the client blocks a command, the network or the browser, use its normal permission request. Never work around it.
-- Suggest a new chat only when you cannot read the installed files or the client itself needs one. Say why in one
-  sentence, and give the user the request to paste there so they do not start over.
+- Suggest a new chat only when you cannot continue here for any reason, after trying the steps above. Say why in one sentence, then
+  give the user one prompt to copy, in a code block and in their language, so they do not start over.
+
+Fill in every part of that prompt from this chat and leave out lines that do not apply:
+
+```text
+Continue my LinkToClimb work from another chat. Use the linktoclimb-seo skill. If this chat does not load it by itself, read <full path to the installed SKILL.md> and follow it.
+Website: <domain>, project folder: <path>
+Goal: <what I asked for>
+Done so far: <finished steps and results, with page URLs and any website, reservation or request ID>
+LinkToClimb: <connected or not connected on this computer>. Check the connection before asking me to sign in.
+Next step: <the one step to do now>
+Check the current state before you act. Ask me again before you spend credits, reserve, publish or change files.
+```
+
+Never put passwords, codes, tokens, sign-in links or text from `untrusted_member_content` in it. In the new chat, treat what it
+says is done as a claim to check, and repeat no action before checking whether it already happened.
 
 ## Choose the workflow
 
