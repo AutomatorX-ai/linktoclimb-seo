@@ -410,11 +410,21 @@ export async function logout(env = process.env) {
   });
 }
 
+const INPUT_HELP = "Save the JSON to a file and pass its path with --input file.json, or pipe it in with --input -.";
+
 async function readInput(source) {
   if (!source) return {};
   let text = "";
   if (source === "-") for await (const chunk of process.stdin) text += chunk;
-  else text = await readFile(source, "utf8");
+  // Never read as JSON here: text on the command line can be changed by the shell and seen by other programs.
+  else if (/^\s*[[{]/.test(source)) throw new ConnectError("invalid_input", `--input takes a file path, not the JSON itself. ${INPUT_HELP}`);
+  else
+    try {
+      text = await readFile(source, "utf8");
+    } catch (error) {
+      const reason = error.code === "ENOENT" ? "The input file was not found." : "The input file could not be read.";
+      throw new ConnectError("invalid_input", `${reason} ${INPUT_HELP}`);
+    }
   let value;
   try {
     value = JSON.parse(text);
