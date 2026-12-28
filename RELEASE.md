@@ -1,9 +1,10 @@
-LinkToClimb Team · v0.9.2
+LinkToClimb Team · v0.9.3
 
-The page you see after signing in now looks like LinkToClimb and celebrates the connection.
+Say no to any backlink request that does not suit your website, and get a clear answer when your agent sends a tool the wrong input.
 
-- **A branded sign-in result.** After you approve access, the page in your browser shows the LinkToClimb logo and colours, a green check mark and “Agent connected”, with a short burst of confetti. If your device asks for reduced motion, the confetti stays off.
-- **The same for errors.** If the sign-in is declined or not recognised, the page uses the same design and tells you to go back to your chat.
+- **Decline any request you are shown.** Your agent now knows it can decline requests on your own topics too, not only the ones outside them. A declined request is hidden from that website for 30 days and costs nothing.
+- **Clear input errors.** When the connector gets JSON where it expects a file, or cannot find or read the file, it says so and explains what to do. Before, it only said “The command failed.”
+- **A shorter install prompt.** The setup guides ask your agent to read SKILL.md first.
 
 Free credit is not always available, and a request does not guarantee a backlink. Compensated followed links can carry
 search penalties. Review each placement before participating. SEO workflows work without a LinkToClimb account.

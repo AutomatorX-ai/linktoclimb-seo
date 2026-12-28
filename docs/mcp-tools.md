@@ -49,7 +49,7 @@ tools answer `buying_off` without a link. Earning credits, existing orders, rece
 - Up to three requests outside the usual topic, with `match_reason: "cross_niche"`. Send
   `include_cross_niche: false` to leave them out. To reserve one, get the publisher's approval of a specific article
   and send `cross_niche` with both topics unchanged, `article_angle`, `reason` and `publisher_approved: true`.
-  Record a poor fit with `decline_opportunity`.
+  Record a poor fit with `decline_opportunity`. It works for every listed request.
 - Requests from the pool directly below, marked `from_lower_pool`. `reward` shows what the website earns. Reserve
   with `lower_pool_approved: true` after the publisher agrees.
 - `free_credit` or `reserved_credit`, when the website may claim credit. Call `claim_free_credit` only after the
@@ -87,7 +87,7 @@ Older servers may omit these fields and tools.
 | `cancel_request` | marketplace:write | Cancel a request |
 | `find_opportunities` | marketplace:read | Find publishing opportunities |
 | `get_opportunity_details` | marketplace:read | Review one publishing opportunity |
-| `decline_opportunity` | marketplace:write | Decline a suggestion |
+| `decline_opportunity` | marketplace:write | Decline a request |
 | `claim_free_credit` | marketplace:write | Claim free credit |
 | `reserve_opportunity` | marketplace:write | Reserve an opportunity |
 | `get_editorial_standards` | marketplace:read | Get editorial standards |

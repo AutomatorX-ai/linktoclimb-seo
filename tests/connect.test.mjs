@@ -156,6 +156,22 @@ test("the command reads input from a pipe and reports refusals", async () => {
   assert.equal((await run(["call", "refuse"], "")).code, 2);
   assert.equal(JSON.parse((await run(["call", "echo", "--input", "-"], "[1]")).stderr).code, "invalid_input");
   assert.equal(JSON.parse((await run(["call", "echo", '{"a":1}'], "")).stderr).code, "usage");
+  // JSON passed straight to --input, a missing file and a folder each say what to do instead.
+  for (const [source, words] of [
+    ['{"secret":"value"}', /takes a file path, not the JSON itself/],
+    [' [1]', /takes a file path, not the JSON itself/],
+    ["no-such-file.json", /was not found/],
+    [".", /could not be read/],
+  ]) {
+    const { code, stdout, stderr } = await run(["call", "echo", "--input", source], "");
+    const failed = JSON.parse(stderr);
+    assert.equal(code, 1);
+    assert.equal(stdout, "");
+    assert.equal(failed.code, "invalid_input");
+    assert.match(failed.message, words);
+    assert.match(failed.message, /--input file\.json, or pipe it in with --input -/);
+    assert.doesNotMatch(stderr, /secret/);
+  }
 });
 
 test("replies are read from JSON and event streams", () => {
