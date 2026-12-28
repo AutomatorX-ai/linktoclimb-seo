@@ -1,10 +1,12 @@
-LinkToClimb Team · v0.9.3
+LinkToClimb Team · v0.9.4
 
-Say no to any backlink request that does not suit your website, and get a clear answer when your agent sends a tool the wrong input.
+See what each backlink opportunity is about before you open it.
 
-- **Decline any request you are shown.** Your agent now knows it can decline requests on your own topics too, not only the ones outside them. A declined request is hidden from that website for 30 days and costs nothing.
-- **Clear input errors.** When the connector gets JSON where it expects a file, or cannot find or read the file, it says so and explains what to do. Before, it only said “The command failed.”
-- **A shorter install prompt.** The setup guides ask your agent to read SKILL.md first.
+- **The article wanted.** Each opportunity your agent lists can now start with a short title for the article the request asks for, so two requests on the same topic are easy to tell apart.
+- **What you would link to.** A second line says what the linked page offers. LinkToClimb writes both lines. The website and the requester’s own text still appear only after you choose one.
+- **Plain words for the match.** Your agent says “strong match” or “good match” instead of showing codes.
+
+When LinkToClimb has no description for a request yet, your agent shows its topics as before.
 
 Free credit is not always available, and a request does not guarantee a backlink. Compensated followed links can carry
 search penalties. Review each placement before participating. SEO workflows work without a LinkToClimb account.
