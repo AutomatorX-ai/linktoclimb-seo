@@ -40,7 +40,9 @@ Claude Code slash commands. See the [Codex plugin setup docs](https://developers
 
 Use these instructions only after the LinkToClimb dashboard confirms the endpoint is available. Until then, standalone SEO works without a connection.
 
-Add the server to `~/.codex/config.toml`:
+Ask the skill to connect LinkToClimb. After you choose “Open in browser”, it opens the sign-in page and carries on in the same chat, with one approval and no reload. It needs Node.js 20 or later and a browser on the same computer.
+
+To use Codex's own MCP connection instead, add the server to `~/.codex/config.toml`:
 
 ```toml
 [mcp_servers.linktoclimb]

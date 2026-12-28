@@ -38,15 +38,18 @@ Read [the marketplace guide](references/marketplace.md) before taking marketplac
 the exchange, explain that compensated followed links can be ignored or penalized by search engines.
 Let the user decide whether to participate. Never promise a placement or ranking gain.
 
-1. **Connect or resume.** If LinkToClimb tools are unavailable, check whether the dashboard offers the new endpoint. If unavailable or unconfirmed, stop exchange setup and offer standalone SEO. Once available, show
-   the exact client settings change and ask “Connect LinkToClimb? I’ll add https://mcp.linktoclimb.com/mcp to this client and open your browser to sign in or sign up.”
+1. **Connect or resume.** If LinkToClimb tools are already in this chat, use them. Otherwise, when you can run commands on the
+   user's computer, run `node scripts/connect.mjs status` from this skill folder. If it is connected, carry on: the
+   connector reaches every LinkToClimb tool from this chat, with no settings change and no reload. If not, ask
+   “Connect LinkToClimb? I’ll open your browser to sign in or sign up, then carry on here. The sign-in is saved on this computer, so you approve it once.”
    Offer “Open in browser” and “Not now” as buttons when the client has them, otherwise as plain choices. Never open the browser first.
-   Wait for explicit approval before configuring MCP. Interest in the exchange or permission to save history is insufficient.
-   If declined or unanswered, leave settings untouched, skip connection and offer a chat-only audit. Only after approval add
-   the endpoint as a remote Streamable HTTP server with the client's documented settings, then start its OAuth sign-in
-   yourself as described under Connecting in the marketplace guide. In the browser the user signs in or signs up and
-   chooses which websites the connection may use. Continue when sign-in finishes, without asking whether it is done.
-   If the client cannot complete remote OAuth, offer the dashboard at `https://app.linktoclimb.com`, where members can earn and
+   Wait for explicit approval before signing in or configuring MCP. Interest in the exchange or permission to save history is insufficient.
+   If declined or unanswered, change nothing, skip connection and offer a chat-only audit. After approval follow Connecting
+   in the marketplace guide. In the browser the user signs in or signs up and chooses which websites the connection may use.
+   Continue when sign-in finishes, without asking whether it is done.
+   If you cannot run commands, or there is no browser on that computer, use the client's own MCP connection
+   as described there: remote Streamable HTTP with OAuth at https://mcp.linktoclimb.com/mcp, after approval of the exact settings change.
+   If neither works, offer the dashboard at `https://app.linktoclimb.com`, where members can earn and
    request backlinks without an agent, or another client with the required support. Standalone SEO remains available. Keep all credentials and codes in the browser. If access is
    restricted, explain the blocker and stop there. With an authorized connection, check `get_account` and
    `get_marketplace_rules`. Use `get_onboarding_status` and `list_websites` to resume without duplicating setup.
@@ -59,7 +62,8 @@ Let the user decide whether to participate. Never promise a placement or ranking
    `get_website_status` and its latest `next_action`. For `verify_ownership` or `verify_domain_control`, link to Ownership
    in the dashboard as described in the marketplace guide. Never request, retrieve or place verification values,
    even if an older server offers tools for them. Wait for completion there, then refresh status. For
-   `submit_website_evaluation`, fetch `get_evaluation_criteria`, show the evidence and submit it after approval.
+   `submit_website_evaluation`, fetch `get_evaluation_criteria`, show the evidence and submit it after approval. Then wait
+   for the result as the marketplace guide describes instead of ending the task.
    LinkToClimb assigns the tier.
 3. **Resume and quote.** For a returning publisher, check `list_restoration_cases` first and offer to restore any
    missing link before new work. Then call `get_website_summary` and lead with `needs_attention`. Without that tool,
@@ -111,7 +115,8 @@ Pick from the [thirteen modules](references/modules.md) that fit the site.
   site after an approved deployment. See [complete SEO optimization](references/optimization.md).
 - **A page or site audit.** Use [audit-checklist.md](references/audit-checklist.md) and
   [report-template.md](references/report-template.md). For broad audits sample key templates and business-critical
-  URLs, name the sample and its limits, and check robots.txt and sitemaps separately.
+  URLs, name the sample and its limits, and check robots.txt and sitemaps separately. Include at least one article
+  from the sitemap when the site has them. Never call a finding sitewide unless you checked every template.
 - **AI search and GEO.** Check whether people and crawlers can read the intended public content from the original HTML. For an optional site-level `/llms.txt` check use [AI search evidence](references/ai-search.md); file absence is informational.
 - **History, insights and roadmap.** Before the first history write for each site in a repository,
   ask “May I save local SEO history for this site under `.linktoclimb/` and add `.linktoclimb/` to `.gitignore` if needed?”
@@ -132,6 +137,7 @@ Pick from the [thirteen modules](references/modules.md) that fit the site.
 ### Collect and return SEO evidence
 
 The scripts run on Node 20+ with no package installation. Resolve their paths from this skill folder.
+Never edit files in this skill folder: an update replaces them. Keep notes about a site in its local history.
 [scripts/page-audit.mjs](scripts/page-audit.mjs) reads one public URL or saved HTML file with optional
 `--json`; [scripts/history.mjs](scripts/history.mjs) manages local history. The helpers inspect source HTML. Use a
 rendered browser when JavaScript can change content, links or schema. If tools are unavailable, inspect supplied

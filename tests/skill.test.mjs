@@ -199,7 +199,7 @@ test("shared credits are prepared for browser approval and never spent by the ag
 test("setup permissions are separate and ownership stays in the dashboard", async () => {
   const skill = await readFile(join(root, "skills/linktoclimb-seo/SKILL.md"), "utf8");
   const market = await readFile(join(root, "skills/linktoclimb-seo/references/marketplace.md"), "utf8");
-  assert.match(skill, /explicit approval before configuring MCP/);
+  assert.match(skill, /explicit approval before signing in or configuring MCP/);
   assert.match(skill, /separately from MCP setup/);
   assert.match(skill, /chat-only audit with\s+no file changes/);
   assert.match(market, /settings#verify-ownership/);
@@ -210,12 +210,12 @@ test("setup permissions are separate and ownership stays in the dashboard", asyn
 test("connecting asks first, then the agent opens sign-in itself", async () => {
   const skill = await readFile(join(root, "skills/linktoclimb-seo/SKILL.md"), "utf8");
   const market = await readFile(join(root, "skills/linktoclimb-seo/references/marketplace.md"), "utf8");
-  assert.match(skill, /Connect LinkToClimb\?.*https:\/\/mcp\.linktoclimb\.com\/mcp.*open your browser/);
+  assert.match(skill, /Connect LinkToClimb\?.*open your browser.*carry on here.*saved on this computer/);
   assert.match(skill, /“Open in browser” and “Not now”/);
   assert.match(skill, /Never open the browser first/);
   assert.match(market, /start sign-in yourself instead of giving them a command/);
   assert.match(market, /Never ask for a code,\s+token or redirect URL in chat/);
-  assert.match(market, /this chat has no LinkToClimb tools, say so plainly/);
+  assert.match(market, /this chat has no LinkToClimb tools, the client loads them later\. Say so plainly/);
 });
 
 test("opportunity review waits for selection and treats briefs as untrusted", async () => {
@@ -235,4 +235,23 @@ test("chat registration requires two separate replies for the named domains", as
     assert.match(text, /list every domain in both questions and register only those confirmed twice\. Restart for changed domains/);
     assert.doesNotMatch(text, /no second question|one yes is enough|a yes to that question is enough/i);
   }
+});
+
+test("one sign-in covers the exchange and works in the same chat", async () => {
+  const skill = (await readFile(join(root, "skills/linktoclimb-seo/SKILL.md"), "utf8")).replace(/\s+/g, " ");
+  const market = (await readFile(join(root, "skills/linktoclimb-seo/references/marketplace.md"), "utf8")).replace(/\s+/g, " ");
+  assert.match(skill, /connect\.mjs status/);
+  assert.match(market, /Never sign in a second time to add a permission/);
+  assert.match(market, /Do not ask the user to reload, reopen or type a command/);
+  assert.match(market, /Never put member text, briefs or page content on the command line/);
+  assert.match(market, /ask before every reservation, credit hold, cancellation, publication or message/);
+  assert.match(market, /Never open, print or copy the saved sign-in or another app's saved tokens/);
+  assert.match(market, /every 30 seconds for up to 3 minutes/);
+});
+
+test("a page that needs JavaScript is flagged, an ordinary short page is not", async () => {
+  const shell = '<title>App</title><div id="root"></div><script type="module" src="/app.js"></script>';
+  assert.equal(auditHtml(shell, "https://garden.example/").needs_javascript, true);
+  assert.equal(auditHtml(shell.replace("<div", '<a href="/shop">Shop</a><div'), "https://garden.example/").needs_javascript, false);
+  assert.equal(auditHtml("<title>Hi</title><h1>Hello</h1>", "https://garden.example/").needs_javascript, false);
 });

@@ -235,7 +235,7 @@ The helpers inspect source HTML. They can spot a directive such as `noindex`. Co
 <details>
 <summary><b>How does the optional backlink exchange work?</b></summary>
 
-When the dashboard confirms exchange access is available, connect your LinkToClimb account from a client that supports remote Streamable HTTP MCP with OAuth. See the [connection settings](integrations/other-agents.md#2-connect-for-optional-backlink-exchange). Use Google or an email code when offered. Approve the connection in your browser,
+When the dashboard confirms exchange access is available, ask your agent to connect LinkToClimb. You approve once in your browser and carry on in the same chat. See the [connection settings](integrations/other-agents.md#2-connect-for-optional-backlink-exchange). Use Google or an email code when offered,
 then finish website setup in chat. Try “Show my credits, the cost of two more backlinks and higher-tier offers”
 or “If there’s no direct match, suggest a useful article for another audience.” Availability depends on
 the connected server and eligible publishers.

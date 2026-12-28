@@ -17,6 +17,13 @@ Record facts with the URL they came from. "Not found" is a valid finding; a gues
 | Images | Images without `alt`; very large images | Missing alt text on meaningful images; decorative images with keyword-stuffed alt |
 | Mobile and basics | `<meta name="viewport">`, `lang` attribute | Missing viewport, wrong language |
 
+## Pages built with JavaScript
+
+`page-audit.mjs` and `site-audit.mjs` read the original HTML. When they report almost no text in the source, open the page in a
+rendered browser before you judge its headings, content or links. Report both facts: what the visitor sees, and that
+some crawlers and AI tools may see an empty page. Different templates can behave differently, so check an article as
+well as the home page before you describe the pattern.
+
 ## Site level
 
 - **robots.txt** — check applicable crawler rules and whether important resources are blocked. A missing file alone is not a defect.

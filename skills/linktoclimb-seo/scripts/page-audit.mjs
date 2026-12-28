@@ -126,6 +126,7 @@ export function auditHtml(html, pageUrl) {
       .replace(/<style[\s\S]*?<\/style>/gi, " ")
       .replace(/<[^>]+>/g, " "),
   );
+  const words = text ? text.split(" ").length : 0;
   const description = metaByName("description");
   const robots = metas
     .filter((t) => /^(robots|googlebot)$/i.test(attr(t, "name") ?? ""))
@@ -146,7 +147,9 @@ export function auditHtml(html, pageUrl) {
     viewport: Boolean(metaByName("viewport")),
     h1: headings.filter((h) => h.level === 1).map((h) => h.text),
     outline: headings.map((h) => `${"  ".repeat(h.level - 1)}h${h.level} ${h.text}`),
-    word_count: text ? text.split(" ").length : 0,
+    word_count: words,
+    // An app shell: scripts to run, but hardly any text and no links until they do.
+    needs_javascript: words < 50 && internal + external === 0 && /<script\b[^>]*\ssrc\s*=/i.test(source),
     links: { internal, external, nofollow_or_sponsored: nofollow.length },
     images: {
       total: images.length,
