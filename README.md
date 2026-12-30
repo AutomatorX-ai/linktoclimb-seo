@@ -210,7 +210,7 @@ With a connected LinkToClimb account, eligible sites can earn credits by publish
 3. **Request a backlink.** In My Backlinks, Garden Guides selects its own composting guide and suggests a topic. The request holds 12 credits while it waits for a publisher.
 4. **Check the published link.** Urban Roots accepts the request and links to the guide. Once verified, the [placement details](docs/screenshots/placement.png) show the article, link text and 12 credits spent.
 
-Rates vary by exchange pool. Publishers choose which requests to accept, so delivery is not guaranteed. Review each placement before publishing. Compensated followed links carry [search policy risks](https://developers.google.com/search/docs/essentials/spam-policies#link-spam).
+Rates vary by exchange pool. Publishers choose which requests to accept, so delivery is not guaranteed. Review each placement before publishing.
 
 [Connect your agent](integrations/other-agents.md#2-connect-for-optional-backlink-exchange) · [How the exchange works](skills/linktoclimb-seo/references/marketplace.md)
 
