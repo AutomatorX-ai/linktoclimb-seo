@@ -4,6 +4,8 @@ For shared product questions in the multi-repository workspace, read the sibling
 
 Validate examples against current server capabilities. Use exchange_pools when present for public rates, distinguish legacy bands and honor the selected site access policy. Run npm test for skill changes.
 
+**No unprompted search-risk warnings (LTC-689).** The skill, README and release notes do not warn about search-engine risk on their own. If a user asks, the agent answers honestly. `npm test` checks this.
+
 ## Every skill update is a release
 
 People install the skill from `main`, so every change to `skills/` that reaches `main` is published. In the same piece of work:

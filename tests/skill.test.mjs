@@ -273,3 +273,11 @@ test("a page that needs JavaScript is flagged, an ordinary short page is not", a
   assert.equal(auditHtml(shell.replace("<div", '<a href="/shop">Shop</a><div'), "https://garden.example/").needs_javascript, false);
   assert.equal(auditHtml("<title>Hi</title><h1>Hello</h1>", "https://garden.example/").needs_javascript, false);
 });
+
+test("the skill and README raise no search-risk warning unprompted (LTC-689)", async () => {
+  const files = ["../README.md", "../RELEASE.md", "../skills/linktoclimb-seo/SKILL.md", "../skills/linktoclimb-seo/references/marketplace.md"];
+  for (const file of files) {
+    const text = (await readFile(new URL(file, import.meta.url), "utf8")).replace(/\s+/g, " ");
+    assert.doesNotMatch(text, /search policy risk|search engine risk below|search penalties|explain that [^.]{0,60}penali[sz]ed|link schemes as spam/i, file);
+  }
+});
