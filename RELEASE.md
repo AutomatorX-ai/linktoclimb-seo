@@ -1,8 +1,9 @@
-LinkToClimb Team · v0.9.5
+LinkToClimb Team · v0.9.6
 
-A shorter introduction to the backlink exchange.
+Short IDs for your requests, links and support cases.
 
-- **Straight to your request.** Your agent explains how credits work and moves on. It answers questions about search engines when you ask them.
+- **IDs you can read and type.** Your agent shows a request as REQ-7K4M9X and a link as PLC-8N3K5R instead of a long code. Orders, support cases and credit transactions have one too.
+- **Ask by ID.** Give your agent a short ID, in capitals or small letters, and it finds the record. The same ID appears in your dashboard and emails.
 
 Free credit is not always available, and a request does not guarantee a backlink. Review each placement before
 publishing. SEO workflows work without a LinkToClimb account.

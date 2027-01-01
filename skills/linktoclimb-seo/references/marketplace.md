@@ -105,6 +105,14 @@ the skill as not installed, ask the member, and call `confirm_skill_installed` o
 Many responses include a `next_action`. Errors have a stable `code`, a `message` and often a `next_action`; relay
 them to the user in plain words.
 
+### Name records by their short ID
+
+Results can carry a short ID beside each long one: `request_ref` (REQ-7K4M9X), `placement_ref` (PLC-8N3K5R),
+`order_ref` (ORD-6M8K4P), `case_ref` (CAS-9X5R3T) and `transaction_ref` (TXN-4H7M2K). Show the user only the short ID,
+and accept it from them in any case. Tools take it wherever they ask for a request, placement, order or case ID.
+Never show a long ID. Name websites by domain and pages by address. If a server returns no short ID, describe the
+record by its page and date.
+
 ## Follow the selected site's access policy
 
 After registration or when resuming, call `get_website_status` for the selected website ID. In-house sites
@@ -341,7 +349,8 @@ offer. If the field is missing, the credit pays for one request.
    brief and refresh the quote.
 3. Show the pages, full briefs and total cost together. One approval can cover all of them. Then add any new targets
    and submit with `create_backlink_requests`, or `create_backlink_request` for a single page.
-4. Report each created or failed request, any credit left and its expiry date. The user can use the rest later.
+4. Report each created request with its `request_ref`, each failed one, any credit left and its expiry date. The user
+   can use the rest later.
 
 Submitting a request does not guarantee a backlink. Never say when one will arrive.
 
