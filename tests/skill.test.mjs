@@ -72,7 +72,7 @@ test("marketplace instructions use documented MCP tools", async () => {
   for (const file of ["SKILL.md", "references/marketplace.md"]) {
     const guide = await readFile(join(root, "skills/linktoclimb-seo", file), "utf8");
     for (const [, name] of guide.matchAll(/`((?:get|list|submit|register|create|check|add|cancel|request|find|reserve|release|subscribe)_\w+)`/g)) {
-      if (name !== "request_id") assert.ok(names.has(name), name); // Input field, not a tool.
+      if (!["request_id", "request_ref"].includes(name)) assert.ok(names.has(name), name); // Fields, not tools.
     }
   }
 });

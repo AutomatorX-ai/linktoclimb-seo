@@ -10,6 +10,9 @@ behaviour and compatibility, not internal rules.
 ## Conventions
 
 - Every result is JSON. Most include `next_action`, a stable string telling the agent what to do next.
+- Records people refer to have a short ID beside the UUID: `request_ref` (`REQ-7K4M9X`), `placement_ref` (`PLC-8N3K5R`),
+  `order_ref` (`ORD-6M8K4P`), `case_ref` (`CAS-9X5R3T`) and `transaction_ref` (`TXN-4H7M2K`). Tools accept either form, and
+  the short one in any case. Show people the short one. Older servers omit these fields.
 - Errors: `{ "code", "message", "retryable", "next_action"? , "details"? }`. Codes are stable; messages may change.
 - Common codes: `insufficient_scope`, `legal_acceptance_required`, `not_found` (also returned for other people's
   resources), `validation_failed`, `ownership_required`, `site_access_not_declared`, `ownership_not_verified`, `evaluation_stale`, `evidence_off_site`,
